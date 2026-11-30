@@ -97,9 +97,9 @@ function fxAudioCtxGet() {
 }
 
 /* ============ 2. ESTADO ============ */
-const VERSION = 'v27.0.0';
+const VERSION = 'v28.0.0';
 /* Limite lido antes de REBIRTH_TIERS existir; precisa bater com a lista de ciclos. */
-const REBIRTH_MAX = 8;
+const REBIRTH_MAX = 11;
 const STORAGE_KEY = 'geekieHubState_v22';
 const LEGACY_KEYS = ['geekieHubState_v20', 'geekieHubState_v194'];
 /* Contas continuam na mesma chave: trocar de versão não desloga ninguém. */
@@ -110,7 +110,7 @@ const SEEN_KEY = 'geekieHubSeenVersion_v22';
 const DEFAULT_STATE = {
   session: null,
   xp: 0, coins: 25, title: 'Novato',
-  pageTitle: 'Geekie Study Hub v27.0.0', font: 'Poppins', icon: 'fa-graduation-cap',
+  pageTitle: 'Geekie Study Hub v28.0.0', font: 'Poppins', icon: 'fa-graduation-cap',
   themesOwned: ['default'], theme: 'default',
   petsOwned: [], pet: null, petEnergy: {}, petFed: {},
   focusByDate: {}, subjectMinutes: {}, subjectGoals: {}, customSubjects: [],
@@ -176,7 +176,7 @@ function loadState() {
   s.streakShields = clamp(Number(s.streakShields) || 0, 0, 5);
   s.xpEarned = Math.max(0, Number(s.xpEarned) || 0);
   s.coinsEarned = Math.max(0, Number(s.coinsEarned) || 0);
-  if (['Geekie Study Hub v26.0.0', 'Geekie Study Hub v25.0.0', 'Geekie Study Hub v24.0.0', 'Geekie Study Hub v23.0.0', 'Geekie Study Hub v22.3.0', 'Geekie Study Hub v22.2.0', 'Geekie Study Hub v22.1.0', 'Geekie Study Hub v22.0.0', 'Geekie Study Hub v21.0.0', 'Geekie Study Hub v20.1.0'].indexOf(s.pageTitle) !== -1) s.pageTitle = DEFAULT_STATE.pageTitle;
+  if (['Geekie Study Hub v27.0.0', 'Geekie Study Hub v26.0.0', 'Geekie Study Hub v25.0.0', 'Geekie Study Hub v24.0.0', 'Geekie Study Hub v23.0.0', 'Geekie Study Hub v22.3.0', 'Geekie Study Hub v22.2.0', 'Geekie Study Hub v22.1.0', 'Geekie Study Hub v22.0.0', 'Geekie Study Hub v21.0.0', 'Geekie Study Hub v20.1.0'].indexOf(s.pageTitle) !== -1) s.pageTitle = DEFAULT_STATE.pageTitle;
   if (s.themesOwned.indexOf('default') === -1) s.themesOwned.unshift('default');
   return s;
 }
@@ -210,11 +210,11 @@ const TABS = [
   { id: 'diary', title: 'Diário', icon: 'fa-book', group: 'Estudo', kicker: 'Reflexão', desc: 'Entradas por dia com humor, busca e exportação em markdown.', tips: ['O humor aparece no resumo de cada entrada.', 'Exporte tudo em .md para guardar fora do navegador.'] },
   { id: 'chat', title: 'Chat IA', icon: 'fa-comments', group: 'Inteligência', kicker: 'Tutor local', desc: 'Tutor que explica, resolve, resume e cria revisão — offline.', tips: ['Troque o modo para mudar o formato da resposta.', 'Salve uma resposta como nota ou flashcard.'] },
   { id: 'commands', title: 'Comandos', icon: 'fa-terminal', group: 'Inteligência', kicker: 'Ctrl + K', desc: 'Terminal do hub com 30 comandos, autocomplete e histórico.', tips: ['Tab completa, ↑/↓ navegam o histórico.', 'Ctrl+K abre a paleta de qualquer aba.'] },
-  { id: 'store', title: 'Loja', icon: 'fa-store', group: 'Progresso', kicker: 'Temas', desc: 'Dezenove temas com wallpaper próprio, favoritos e dois boosts consumíveis.', tips: ['Cada tema tem um wallpaper animado e um gráfico com a paleta dele.', 'Favoritar deixa o tema no filtro Favoritos e no topo da loja.', 'Temas de Rebirth só aparecem depois do renascimento.'] },
+  { id: 'store', title: 'Loja', icon: 'fa-store', group: 'Progresso', kicker: 'Temas', desc: 'Vinte e dois temas com wallpaper próprio, paleta de gráfico, favoritos e dois boosts consumíveis.', tips: ['Cada tema tem wallpaper, três cores de gráfico e ficha completa no preview.', 'Favoritar deixa o tema no filtro Favoritos e no topo da loja.', 'Temas de Rebirth só aparecem depois do renascimento — são onze ciclos.'] },
   { id: 'titles', title: 'Títulos', icon: 'fa-crown', group: 'Progresso', kicker: 'Status', desc: 'Títulos liberados por XP e equipáveis na topbar.', tips: ['Você mantém o título ao subir de nível.', 'O próximo título mostra quanto falta.'] },
   { id: 'pets', title: 'Pets', icon: 'fa-paw', group: 'Progresso', kicker: 'Companhia', desc: 'Pets com energia, alimentação e renda passiva de moedas.', tips: ['Alimentar custa moedas e mantém o bônus.', 'Cada pet rende um valor diferente por tick.'] },
   { id: 'journey', title: 'Trilha', icon: 'fa-map', group: 'Progresso', kicker: 'Evolução', desc: 'Doze níveis, quinze marcos, dezenove conquistas e escudos de sequência.', tips: ['Marque marcos para resgatar moedas e XP.', 'Conquistas são automáticas, inclusive as do baú, dos críticos e dos talentos.', 'Compre escudos para não perder a sequência em um dia corrido.'] },
-  { id: 'rebirth', title: 'Rebirth', icon: 'fa-rocket', group: 'Progresso', kicker: 'Renascimento', desc: 'Renascimentos com foguete, multiplicador permanente e oito pacotes cósmicos exclusivos.', tips: ['Renascer zera XP e moedas, mas mantém temas, pets, títulos, boosts, sequência e talentos.', 'Cada renascimento dá +30% em XP e moedas, para sempre.', 'Cada nível desbloqueia um tema, um título e um pet que não existem em outro lugar.'] },
+  { id: 'rebirth', title: 'Rebirth', icon: 'fa-rocket', group: 'Progresso', kicker: 'Renascimento', desc: 'Onze ciclos com foguete, multiplicador permanente e pacotes cósmicos exclusivos.', tips: ['Renascer zera XP e moedas, mas mantém temas, pets, títulos, boosts, sequência e talentos.', 'Cada renascimento dá +30% em XP e moedas, até x4,3 nos onze ciclos.', 'Cada ciclo desbloqueia um tema, um título e um pet que não existem em outro lugar.'] },
   { id: 'clicker', title: 'Clicker', icon: 'fa-hand-pointer', group: 'Progresso', kicker: 'Energia', desc: 'Núcleo 3.0 com 12 melhorias, críticos, núcleo dourado, talentos de prestígio, cinco trocas e marcos.', tips: ['Críticos dão 6x energia e o núcleo dourado dá 5x produção por 20s.', 'Prestígio rende +15% permanente e núcleos para gastar em talentos.', 'A energia acumula offline por até 10min (+5min por prestígio, máx. 2h).'] },
   { id: 'rewards', title: 'Recompensas', icon: 'fa-gift', group: 'Progresso', kicker: 'Códigos', desc: 'Campanhas com códigos, expiração e histórico de resgates.', tips: ['Cada código vale uma vez por conta.', 'O código não diferencia maiúsculas.'] },
   { id: 'notes', title: 'Notas', icon: 'fa-note-sticky', group: 'Ferramentas', kicker: 'Escrita', desc: 'Notas com busca, tags, autosave e exportação em markdown.', tips: ['Ctrl+S salva a nota atual.', 'Tags ajudam a filtrar pela busca.'] },
@@ -227,7 +227,7 @@ const TABS = [
   { id: 'geekie', title: 'Portal Geekie', icon: 'fa-graduation-cap', group: 'Extras', kicker: 'Portal', desc: 'O Geekie One embutido, com recarregar e tela cheia.', tips: ['Se bloquear o iframe, use Nova aba.', 'Os atalhos abrem portais em nova aba.'] },
   { id: 'google', title: 'Google', icon: 'fa-google', brand: true, group: 'Extras', kicker: 'Busca', desc: 'Google embutido mais atalhos para Classroom, Drive e YouTube.', tips: ['A busca embutida pode bloquear; use os atalhos.', 'Tela cheia amplia a área.'] },
   { id: 'events', title: 'Eventos', icon: 'fa-calendar-day', group: 'Extras', kicker: 'Calendário', desc: 'Evento de cada mês com progresso por XP e recompensa.', tips: ['O mês atual é destacado.', 'A recompensa é liberada por nível de evento.'] },
-  { id: 'devlog', title: 'Dev Log', icon: 'fa-code-branch', group: 'Extras', kicker: 'Versões', desc: 'Histórico de versões com filtros, busca e atalho para as 3 últimas.', tips: ['Filtre por correção, novidade ou interface.', 'A v27.0.0 documenta os três novos Rebirths, a coleção cósmica e os cinco códigos novos.', 'Ctrl+Shift+D abre as 3 últimas em um painel flutuante; Ctrl+Shift+G vai direto ao Rebirth.', 'Ctrl+B alterna a nav bar compacta e não interfere na nav bar da central.'] }
+  { id: 'devlog', title: 'Dev Log', icon: 'fa-code-branch', group: 'Extras', kicker: 'Versões',     desc: 'Histórico de versões com filtros, busca e atalho para as 3 últimas.', tips: ['Filtre por correção, novidade ou interface.', 'A v28.0.0 documenta os ciclos 9 a 11, os previews completos, os gráficos por tema e os cinco códigos novos.', 'Ctrl+Shift+D abre as 3 últimas em um painel flutuante; Ctrl+Shift+G vai direto ao Rebirth.', 'Ctrl+B alterna a nav bar compacta e não interfere na nav bar da central.'] }
 ];
 const TAB_MAP = Object.fromEntries(TABS.map((t) => [t.id, t]));
 const GROUPS = ['Hoje', 'Estudo', 'Inteligência', 'Progresso', 'Ferramentas', 'Extras'];
@@ -264,7 +264,10 @@ const THEMES = [
   { id: 'singularity', name: 'Singularidade', price: 0, a: '#e879f9', b: '#6366f1', rebirth: 5, wall: 'Horizonte de eventos em magenta e índigo' },
   { id: 'eclipse', name: 'Eclipse', price: 0, a: '#fb7185', b: '#818cf8', rebirth: 6, wall: 'Coroa de luz sobre disco negro' },
   { id: 'andromeda', name: 'Andrômeda', price: 0, a: '#22d3ee', b: '#a855f7', rebirth: 7, wall: 'Braços de galáxia em ciano e violeta' },
-  { id: 'bigbang', name: 'Big Bang', price: 0, a: '#fbbf24', b: '#f97316', rebirth: 8, wall: 'Explosão primordial em ouro e laranja' }
+  { id: 'bigbang', name: 'Big Bang', price: 0, a: '#fbbf24', b: '#f97316', rebirth: 8, wall: 'Explosão primordial em ouro e laranja' },
+  { id: 'vialactea', name: 'Via Láctea', price: 0, a: '#e2e8f0', b: '#6366f1', c: '#a5b4fc', rebirth: 9, wall: 'Espiral de estrelas em prata e azul' },
+  { id: 'multiverso', name: 'Multiverso', price: 0, a: '#22c55e', b: '#e879f9', c: '#5eead4', rebirth: 10, wall: 'Camadas paralelas em verde e magenta' },
+  { id: 'hiperespaco', name: 'Hiperespaço', price: 0, a: '#f472b6', b: '#38bdf8', c: '#c4b5fd', rebirth: 11, wall: 'Grade de dobra em rosa e ciano' }
 ];
 const PETS = [
   { id: 'neko', name: 'Neko', emoji: '🐱', price: 40, income: 1 },
@@ -281,7 +284,10 @@ const PETS = [
   { id: 'prisma', name: 'Prisma', emoji: '💠', price: 0, income: 38, rebirth: 5 },
   { id: 'lunar', name: 'Lunar', emoji: '🌘', price: 0, income: 46, rebirth: 6 },
   { id: 'nova', name: 'Nova', emoji: '🌟', price: 0, income: 55, rebirth: 7 },
-  { id: 'quark', name: 'Quark', emoji: '⚛️', price: 0, income: 66, rebirth: 8 }
+  { id: 'quark', name: 'Quark', emoji: '⚛️', price: 0, income: 66, rebirth: 8 },
+  { id: 'eter', name: 'Éter', emoji: '🌠', price: 0, income: 78, rebirth: 9 },
+  { id: 'eco', name: 'Eco', emoji: '🌀', price: 0, income: 92, rebirth: 10 },
+  { id: 'taquion', name: 'Táquion', emoji: '🛰️', price: 0, income: 108, rebirth: 11 }
 ];
 const REBIRTH_TIERS = [
   { n: 1, name: 'Faísca', icon: 'fa-bolt', req: 2500, color: '#38bdf8', theme: 'nebula', title: 'Faísca Cósmica', pet: 'astro', blurb: 'A primeira ignição: poeira estelar vira combustível.' },
@@ -291,7 +297,10 @@ const REBIRTH_TIERS = [
   { n: 5, name: 'Singularidade', icon: 'fa-atom', req: 24000, color: '#e879f9', theme: 'singularity', title: 'Lenda do Cosmos', pet: 'prisma', blurb: 'O horizonte de eventos coroa a última viagem.' },
   { n: 6, name: 'Eclipse', icon: 'fa-moon', req: 36000, color: '#fb7185', theme: 'eclipse', title: 'Guardião do Eclipse', pet: 'lunar', blurb: 'A nave cruza a sombra e volta com a coroa de luz.' },
   { n: 7, name: 'Andrômeda', icon: 'fa-meteor', req: 52000, color: '#22d3ee', theme: 'andromeda', title: 'Cartógrafo Galáctico', pet: 'nova', blurb: 'Um salto entre braços de galáxia abre novos mapas.' },
-  { n: 8, name: 'Big Bang', icon: 'fa-explosion', req: 75000, color: '#fbbf24', theme: 'bigbang', title: 'Arquiteto do Cosmos', pet: 'quark', blurb: 'Do primeiro instante nasce um universo inteiro de estudo.' }
+  { n: 8, name: 'Big Bang', icon: 'fa-explosion', req: 75000, color: '#fbbf24', theme: 'bigbang', title: 'Arquiteto do Cosmos', pet: 'quark', blurb: 'Do primeiro instante nasce um universo inteiro de estudo.' },
+  { n: 9, name: 'Via Láctea', icon: 'fa-star', req: 105000, color: '#a5b4fc', theme: 'vialactea', title: 'Navegador Estelar', pet: 'eter', blurb: 'A poeira da espiral vira mapa: cada braço guarda um atalho.' },
+  { n: 10, name: 'Multiverso', icon: 'fa-layer-group', req: 145000, color: '#e879f9', theme: 'multiverso', title: 'Curador de Realidades', pet: 'eco', blurb: 'Duas versões de você estudam em paralelo e uma delas descansa.' },
+  { n: 11, name: 'Hiperespaço', icon: 'fa-bolt', req: 200000, color: '#f472b6', theme: 'hiperespaco', title: 'Piloto do Hiperespaço', pet: 'taquion', blurb: 'A dobra fecha o último ciclo: estudo em velocidade impossível.' }
 ];
 const REBIRTH_TITLES = REBIRTH_TIERS.map((r) => ({ title: r.title, xp: 0, rebirth: r.n, icon: r.icon }));
 const SUBJECTS = ['Matemática', 'Português', 'Biologia', 'Química', 'Física', 'História', 'Geografia', 'Inglês'];
@@ -2518,11 +2527,14 @@ function renderStore() {
     const owned = state.themesOwned.includes(t.id);
     const equipped = state.theme === t.id;
     const locked = themeLocked(t);
+    const pat = 'tp-pat-' + (THEMES.indexOf(t) % 6);
+    const bars = [34, 58, 44, 78, 63, 90, 70, 96];
     return '<div class="theme-card' + (equipped ? ' equipped' : '') + (locked ? ' locked' : '') + (isFav('themes', t.id) ? ' is-fav' : '') + '" data-theme-card="' + t.id + '">' +
-      '<div class="theme-preview" data-preview="' + (locked ? '' : t.id) + '" style="--t-a:' + t.a + ';--t-b:' + t.b + '">' +
+      '<div class="theme-preview ' + pat + '" data-preview="' + (locked ? '' : t.id) + '" style="--t-a:' + t.a + ';--t-b:' + t.b + ';--t-c:' + (t.c || t.a) + '">' +
         '<span class="tp-name">' + esc(t.name) + '</span>' +
-        '<span class="tp-chart" aria-hidden="true">' + [38, 62, 48, 84, 70, 92].map((h) => '<i style="height:' + h + '%"></i>').join('') + '</span>' +
-        '<span class="tp-wall">wallpaper</span>' +
+        '<span class="tp-chart" aria-hidden="true">' + bars.map((h, i) => '<i style="height:' + h + '%;--i:' + i + '"></i>').join('') + '</span>' +
+        '<span class="tp-wall"><i class="fa-solid fa-image"></i> ' + esc(t.wall || 'gradiente da paleta') + '</span>' +
+        '<span class="tp-palette" aria-hidden="true"><i style="background:' + t.a + '"></i><i style="background:' + t.b + '"></i><i style="background:' + (t.c || t.b) + '"></i></span>' +
       '</div>' +
       '<div class="theme-name">' + esc(t.name) + (equipped ? ' <i class="fa-solid fa-circle-check" style="color:var(--primary)"></i>' : '') + favButton('themes', t.id, t.name) + '</div>' +
       '<div class="theme-meta"><span>' + (locked ? '<span class="theme-price"><i class="fa-solid fa-rocket"></i> Rebirth ' + t.rebirth + '</span>' : owned ? 'adquirido · wallpaper' : '<span class="theme-price"><i class="fa-solid fa-coins"></i> ' + t.price + '</span>') + '</span></div>' +
@@ -4078,7 +4090,12 @@ const REWARDS = [
   { code: 'ANDROMEDA27', label: 'Andrômeda v27', coins: 720, xp: 540, energy: 18000, hint: '18.000 de energia para o núcleo', expires: '2029-06-30' },
   { code: 'LUNAR27', label: 'Lunar v27', coins: 600, xp: 420, energy: 12000, hint: '12.000 de energia e moedas para a coleção', expires: '2029-06-30' },
   { code: 'HORIZONTE27', label: 'Horizonte v27', coins: 780, xp: 640, theme: 'aurora', shield: 1, hint: 'Tema Aurora liberado com bônus de campanha', expires: '2029-06-30' },
-  { code: 'BIGBANG27', label: 'Big Bang v27', coins: 900, xp: 900, shield: 2, hint: 'Maior pacote público da campanha', expires: '2029-06-30' }
+  { code: 'BIGBANG27', label: 'Big Bang v27', coins: 900, xp: 900, shield: 2, hint: 'Maior pacote público da campanha', expires: '2029-06-30' },
+  { code: 'VIALACTEA28', label: 'Via Láctea v28', coins: 950, xp: 850, energy: 22000, hint: 'Estreia da v28: 22.000 de energia e um pacote prateado', expires: '2029-12-31' },
+  { code: 'MULTIVERSO28', label: 'Multiverso v28', coins: 1100, xp: 900, shield: 2, hint: 'Duas realidades de recompensa: moedas, XP e dois escudos', expires: '2029-12-31' },
+  { code: 'HIPER28', label: 'Hiperespaço v28', coins: 1250, xp: 1000, energy: 30000, hint: '30.000 de energia direto no núcleo', expires: '2029-12-31' },
+  { code: 'COSMOS28', label: 'Cosmos v28', coins: 1600, xp: 1400, theme: 'sunset', hint: 'Pacote de coleção com o tema Pôr do Sol', expires: '2030-06-30' },
+  { code: 'ETERNO28', label: 'Eterno v28', coins: 2000, xp: 2000, shield: 3, hint: 'Maior pacote público da campanha', expires: '2030-06-30' }
 ];
 function rewardPool() { return REWARDS.concat(Array.isArray(state.customCodes) ? state.customCodes : []); }
 function renderRewards() {
@@ -4145,6 +4162,50 @@ function bindRewards() {
 
 /* ============ 33. DEV LOG ============ */
 const DEVLOG = [
+  {
+    version: 'v28.0.0', date: '2026-11-30', type: 'feature', title: 'Rebirth vai a onze ciclos: Via Láctea, Multiverso e Hiperespaço',
+    items: [
+      'A escada de renascimento ganha os ciclos 9, 10 e 11, com requisitos de 105.000, 145.000 e 200.000 XP.',
+      'Cada ciclo entrega o pacote completo e exclusivo: tema com wallpaper, título e pet que só existem depois do renascimento.',
+      'Os novos pets Éter, Eco e Táquion rendem 78, 92 e 108 moedas por tick, já com o multiplicador de Rebirth aplicado.',
+      'Com os onze ciclos o multiplicador permanente chega a x4,3 em XP e moedas; o progresso salvo continua válido.'
+    ]
+  },
+  {
+    version: 'v28.0.0', date: '2026-11-30', type: 'feature', title: 'Previews de item com ficha completa',
+    items: [
+      'Tema: ficha com wallpaper, três cores da paleta, ciclo de origem, mini gráfico animado e estado de favorito.',
+      'Pet: renda por tick e por hora já com o multiplicador de Rebirth, nível com XP restante, próximo nível e barra de energia.',
+      'Título: origem, requisito e barra de progresso do XP que falta; card de Rebirth lista tema, título, pet e renda do pet.',
+      'Marco mostra quanto falta, conquista mostra o requisito e campanha mostra os dias restantes antes de expirar.'
+    ]
+  },
+  {
+    version: 'v28.0.0', date: '2026-11-30', type: 'style', title: 'Gráficos e interface de tema refeitos',
+    items: [
+      'Cada um dos 22 temas ganhou paleta de três cores para os gráficos e um wallpaper próprio para o card da Loja.',
+      'O gráfico de foco ganhou linhas de meta e de média, valores em cada barra, brilho na barra de hoje e legenda de paleta.',
+      'O donut de matérias passou a usar as três cores do tema, com anel interno, percentuais e total de minutos no centro.',
+      'Cards da Loja mostram o wallpaper em padrão próprio, mini gráfico colorido e o ciclo de Rebirth que libera o tema.'
+    ]
+  },
+  {
+    version: 'v28.0.0', date: '2026-11-30', type: 'feature', title: 'Resumo v28 e terceira ação em todas as 29 abas',
+    items: [
+      'Cada aba ganhou uma faixa de resumo com três indicadores calculados na hora, além do radar e da segunda ação que já existiam.',
+      'A terceira ação é contextual: alterna 7/30 dias nas estatísticas, filtra Rebirth em Títulos e Loja, cria nota, restaura o título e mais.',
+      'Novos comandos: resumo (indicadores da aba atual), reliquias (conteúdo exclusivo de Rebirth) e v28 (notas da versão).',
+      'A faixa de resumo se atualiza ao trocar de aba, depois de cada ação e a cada 20 segundos, sem recriar o DOM.'
+    ]
+  },
+  {
+    version: 'v28.0.0', date: '2026-11-30', type: 'feature', title: 'Cinco códigos novos: Via Láctea, Multiverso, Hiper, Cosmos e Eterno',
+    items: [
+      'VIALACTEA28, MULTIVERSO28, HIPER28, COSMOS28 e ETERNO28 entram no catálogo com moedas, XP, energia e escudos.',
+      'O catálogo público passa a ter 37 campanhas; os códigos continuam sem liberar tema, título ou pet de Rebirth.',
+      'O Dev Log recebeu as cinco entradas da v28 e o painel de Ctrl+Shift+D passa a mostrar as três últimas.'
+    ]
+  },
   {
     version: 'v27.0.0', date: '2026-11-26', type: 'feature', title: 'Três novos Rebirths: Eclipse, Andrômeda e Big Bang',
     items: [
@@ -7018,6 +7079,10 @@ function v25MilestonePreview(card) {
       '<div class="ip-body"><b class="ip-name">' + esc(m.label) + '</b>' +
       '<span class="ip-sub">' + Math.min(value, m.goal) + ' de ' + m.goal + ' · ' + Math.round(pct) + '%</span>' +
       '<div class="ip-meter"><span style="width:' + pct + '%"></span></div>' +
+      '<div class="ip-rows">' +
+        '<div class="ip-row"><span>Falta</span><b>' + (claimed ? 'já resgatado' : ready ? 'nada — pronto' : money(m.goal - value) + ' para ' + esc(m.type)) + '</b></div>' +
+        '<div class="ip-row"><span>Recompensa</span><b>+' + m.coins + ' moedas e +' + m.xp + ' XP</b></div>' +
+      '</div>' +
       '<div class="ip-tags">' + v25Tag('+' + m.coins + ' moedas', 'gold') + v25Tag('+' + m.xp + ' XP') + v25Tag(claimed ? 'resgatado' : ready ? 'pronto' : 'em curso', ready ? 'gold' : '') + '</div></div></div>'
   };
 }
@@ -7032,6 +7097,7 @@ function v25AchPreview(card) {
       '<div class="ip-ach-art"><i class="fa-solid ' + a.icon + '"></i><span class="ip-ach-ring"></span></div>' +
       '<div class="ip-body"><b class="ip-name">' + esc(a.label) + '</b>' +
       '<span class="ip-sub">' + (unlocked ? 'Conquista desbloqueada' : 'Ainda bloqueada — continue progredindo') + '</span>' +
+      '<div class="ip-rows"><div class="ip-row"><span>Requisito</span><b>' + esc(a.desc || a.hint || 'critério da conquista') + '</b></div></div>' +
       '<div class="ip-tags">' + v25Tag(unlocked ? 'desbloqueada' : 'bloqueada', unlocked ? 'gold' : '') + '</div></div></div>'
   };
 }
@@ -7046,13 +7112,15 @@ function v25RewardPreview(card) {
   if (r.energy) tags.push(v25Tag('+' + money(r.energy) + ' ⚡', 'gold'));
   if (r.theme) tags.push(v25Tag('tema ' + adminThemeName(r.theme)));
   if (r.shield) tags.push(v25Tag('+' + r.shield + ' escudo'));
+  const days = r.expires ? Math.ceil((new Date(r.expires + 'T23:59:59') - Date.now()) / 86400000) : null;
   return {
     key: 'reward:' + r.code,
     html: '<div class="ip-card ip-reward">' +
       '<div class="ip-reward-head"><span class="ip-code">' + esc(r.code) + '</span>' + v25Tag(used ? 'resgatado' : expired ? 'expirado' : 'ativo', used ? '' : expired ? 'danger' : 'gold') + '</div>' +
       '<p class="ip-reward-hint">' + esc(r.hint || r.label || 'Campanha do hub') + '</p>' +
       '<div class="ip-tags">' + tags.join('') + '</div>' +
-      (r.expires ? '<span class="ip-sub">expira em ' + prettyDate(r.expires) + '</span>' : '') + '</div>'
+      '<div class="ip-rows"><div class="ip-row"><span>Validade</span><b>' + (r.expires ? prettyDate(r.expires) : 'sem prazo') + '</b></div>' +
+      '<div class="ip-row"><span>Situação</span><b>' + (used ? 'já resgatado nesta conta' : expired ? 'expirado' : days !== null ? days + ' dia(s) restantes' : 'disponível') + '</b></div></div></div>'
   };
 }
 function v25BuildItemPreview(card) {
@@ -7634,6 +7702,12 @@ function v26Pips(a, b) {
 function v26FavRow(kind, id, label) {
   return '<div class="ip-fav-row">' + favButton(kind, id, label) + '<span>' + (isFav(kind, id) ? 'Nos seus favoritos' : 'Favoritar ' + esc(label || '')) + '</span></div>';
 }
+/* v28: mini gráfico do tema, usado no preview e nos cards. */
+function v28Spark(a, b, c) {
+  const bars = [40, 66, 50, 82, 60, 94, 72, 100];
+  return '<span class="ip-spark" aria-hidden="true" style="--ip-a:' + a + ';--ip-b:' + b + ';--ip-c:' + (c || b) + '">' +
+    bars.map((h) => '<i style="height:' + h + '%"></i>').join('') + '</span>';
+}
 v25ThemePreview = function (card) {
   const t = THEMES.find((x) => x.id === card.dataset.themeCard);
   if (!t) return null;
@@ -7643,12 +7717,14 @@ v25ThemePreview = function (card) {
   return {
     key: 'theme:' + t.id,
     html: '<div class="ip-card ip-theme" style="--ip-a:' + t.a + ';--ip-b:' + t.b + '">' +
-      '<div class="ip-theme-art"><span class="ip-theme-orb"></span><span class="ip-sheen"></span><span class="ip-art-caption">' + esc(t.name) + '</span></div>' +
+      '<div class="ip-theme-art"><span class="ip-theme-orb"></span><span class="ip-sheen"></span><span class="ip-art-caption">' + esc(t.name) + '</span>' + v28Spark(t.a, t.b, t.c) + '</div>' +
       '<div class="ip-body"><b class="ip-name">' + esc(t.name) + '</b>' +
       '<span class="ip-sub">' + (equipped ? 'Em uso agora neste hub' : owned ? 'Na coleção, pronto para equipar' : locked ? 'Exclusivo de quem renasce' : 'Disponível na Loja') + '</span>' +
       '<div class="ip-rows">' +
         '<div class="ip-row"><span>Wallpaper</span><b>' + esc(t.wall || 'Gradiente animado da paleta') + '</b></div>' +
         '<div class="ip-row"><span>Paleta</span><b>' + v26Pips(t.a, t.b) + ' ' + t.a + ' · ' + t.b + '</b></div>' +
+        '<div class="ip-row"><span>Gráficos</span><b>' + esc(t.c || t.b) + ' no donut e nas barras</b></div>' +
+        '<div class="ip-row"><span>Ciclo</span><b>' + (t.rebirth ? 'Rebirth ' + t.rebirth + ' · ' + esc((REBIRTH_TIERS.find((r) => r.n === t.rebirth) || {}).name || '') : 'sem Rebirth') + '</b></div>' +
         '<div class="ip-row"><span>Origem</span><b>' + (t.rebirth ? 'Rebirth ' + t.rebirth : t.price ? money(t.price) + ' moedas' : 'tema inicial') + '</b></div>' +
       '</div>' +
       '<div class="ip-tags">' + v25Tag(owned ? 'adquirido' : locked ? 'Rebirth ' + t.rebirth : money(t.price) + ' moedas', owned ? '' : locked ? 'danger' : 'gold') + v25Tag(equipped ? 'equipado' : locked ? 'renasça para liberar' : 'clique para ' + (owned ? 'equipar' : 'comprar')) + '</div>' +
@@ -7666,19 +7742,23 @@ v25PetPreview = function (card) {
   const xp = Number((state.petXp || {})[p.id]) || 0;
   const nextXp = 60 - (xp % 60);
   const locked = petLocked(p);
+  const total = Math.round(income * rebirthMultiplier());
+  const nextIncome = Math.round(p.income * (1 + level * 0.15) * rebirthMultiplier());
   return {
     key: 'pet:' + p.id,
     html: '<div class="ip-card ip-pet">' +
       '<div class="ip-pet-art"><span class="ip-pet-emoji">' + p.emoji + '</span><span class="ip-pet-ring"></span></div>' +
       '<div class="ip-body"><b class="ip-name">' + esc(p.name) + '</b>' +
-      '<span class="ip-sub">' + (owned ? 'Nível ' + level + ' · +' + income + ' moedas a cada 5s' : locked ? 'Exclusivo do Rebirth ' + p.rebirth : money(p.price) + ' moedas para adotar') + '</span>' +
+      '<span class="ip-sub">' + (owned ? 'Nível ' + level + ' · +' + total + ' moedas a cada 5s' : locked ? 'Exclusivo do Rebirth ' + p.rebirth : money(p.price) + ' moedas para adotar') + '</span>' +
       '<div class="ip-rows">' +
-        '<div class="ip-row"><span>Renda</span><b>' + income + '/5s · ' + money(income * 720) + '/h</b></div>' +
-        '<div class="ip-row"><span>Nível</span><b>' + level + '/10 · faltam ' + nextXp + ' XP de pet</b></div>' +
+        '<div class="ip-row"><span>Renda</span><b>' + total + '/5s · ' + money(total * 720) + '/h</b></div>' +
+        '<div class="ip-row"><span>Com Rebirth</span><b>x' + rebirthMultiplier().toFixed(1).replace('.0', '') + ' aplicado</b></div>' +
+        '<div class="ip-row"><span>Nível</span><b>' + level + '/10 · faltam ' + nextXp + ' XP</b></div>' +
+        '<div class="ip-row"><span>Próx. nível</span><b>+' + Math.max(0, nextIncome - total) + ' moedas/tick</b></div>' +
         '<div class="ip-row"><span>Origem</span><b>' + (p.rebirth ? 'Rebirth ' + p.rebirth : 'Loja de pets') + '</b></div>' +
       '</div>' +
       '<div class="ip-meter"><span style="width:' + (owned ? energy : 0) + '%"></span></div>' +
-      '<span class="ip-sub">' + (owned ? 'energia ' + Math.round(energy) + '/100' : 'renda base ' + p.income + ' moedas/5s') + '</span>' +
+      '<span class="ip-sub">' + (owned ? 'energia ' + Math.round(energy) + '/100 · ' + nextXp + ' XP para o nível ' + Math.min(10, level + 1) : 'renda base ' + p.income + ' moedas/5s') + '</span>' +
       '<div class="ip-tags">' + v25Tag(owned ? (active ? 'acompanhando' : 'na coleção') : locked ? 'bloqueado' : 'disponível', owned ? '' : locked ? 'danger' : 'gold') + v25Tag(owned ? 'alimentar 15' : 'adotar', owned ? '' : 'gold') + '</div>' +
       v26FavRow('pets', p.id, p.name) + '</div></div>'
   };
@@ -7698,7 +7778,9 @@ v25TitlePreview = function (card) {
       '<div class="ip-rows">' +
         '<div class="ip-row"><span>Origem</span><b>' + (l.source === 'rebirth' ? 'Rebirth ' + l.rebirth : 'Progressão por XP') + '</b></div>' +
         '<div class="ip-row"><span>Requisito</span><b>' + (l.source === 'rebirth' ? 'renascer ' + l.rebirth + 'x' : money(l.xp) + ' XP') + '</b></div>' +
+        '<div class="ip-row"><span>Progresso</span><b>' + (l.source === 'rebirth' ? state.rebirths + '/' + l.rebirth + ' ciclos' : money(state.xp) + '/' + money(l.xp) + ' XP') + '</b></div>' +
       '</div>' +
+      '<div class="ip-meter"><span style="width:' + (unlocked ? 100 : l.source === 'rebirth' ? clamp((state.rebirths / l.rebirth) * 100, 0, 100) : clamp((state.xp / l.xp) * 100, 0, 100)) + '%"></span></div>' +
       '<div class="ip-tags">' + v25Tag(l.source === 'rebirth' ? 'exclusivo' : money(l.xp) + ' XP', 'gold') + v25Tag(equipped ? 'equipado' : unlocked ? 'pronto para equipar' : 'bloqueado') + '</div>' +
       v26FavRow('titles', l.title, l.title) + '</div></div>'
   };
@@ -7721,7 +7803,8 @@ function v26RebirthPreview(card) {
         '<div class="ip-row"><span>Requisito</span><b>' + money(r.req) + ' XP</b></div>' +
         '<div class="ip-row"><span>Tema</span><b>' + (theme ? esc(theme.name) : '—') + '</b></div>' +
         '<div class="ip-row"><span>Título</span><b>' + esc(r.title) + '</b></div>' +
-        '<div class="ip-row"><span>Pet</span><b>' + (pet ? pet.emoji + ' ' + esc(pet.name) : '—') + '</b></div>' +
+        '<div class="ip-row"><span>Pet</span><b>' + (pet ? pet.emoji + ' ' + esc(pet.name) + ' · ' + Math.round(pet.income * rebirthMultiplier()) + '/tick' : '—') + '</b></div>' +
+        '<div class="ip-row"><span>Pacote</span><b>tema, título e pet exclusivos</b></div>' +
       '</div>' +
       '<div class="ip-meter"><span style="width:' + pct + '%"></span></div>' +
       '<div class="ip-tags">' + v25Tag(done ? 'concluído' : current ? Math.round(pct) + '% · ' + money(Math.max(0, r.req - state.xp)) + ' XP restante' : 'bloqueado', done ? 'gold' : '') + v25Tag('+' + Math.round(r.n * 30) + '% permanente') + '</div></div></div>'
@@ -8117,6 +8200,242 @@ function initV27() {
   buildV27Badges();
   v27PaintCollection();
 }
+
+/* ============================================================
+   v28.0.0 — RESUMO POR ABA, GRÁFICOS TEMÁTICOS E RELÍQUIAS
+   ============================================================ */
+/* ---------- 40-A. Métricas reais de cada aba ---------- */
+function v28ActivePet() { return PETS.find((p) => p.id === state.pet) || null; }
+function v28MonthMinutes(month) {
+  return Object.entries(state.focusByDate || {}).reduce((sum, [k, v]) => (parseKey(k).getMonth() === month ? sum + (Number(v) || 0) : sum), 0);
+}
+function v28TopMood() {
+  const counts = {};
+  Object.values(state.diary || {}).forEach((e) => { const m = (e && e.mood) || '🙂'; counts[m] = (counts[m] || 0) + 1; });
+  const keys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+  return keys.length ? keys[0] + ' (' + counts[keys[0]] + 'x)' : 'sem registros';
+}
+const V28_METRICS = {
+  hoje: () => [fmtMinutes(Number(state.focusByDate[dateKey()]) || 0) + ' de foco hoje', dueCards().length + ' revisão(ões) devida(s)', v25OpenGoals() + ' meta(s) aberta(s)'],
+  timer: () => [(state.pomoSessions || 0) + ' ciclo(s) concluído(s)', 'ciclo ' + (state.pomoCycle || 1) + ' de ' + (state.pomoConfig.cycles || 4), state.pomoConfig.focus + 'min foco · ' + state.pomoConfig.short + 'min pausa'],
+  goals: () => [v25OpenGoals() + ' aberta(s)', (state.totalGoalsDone || 0) + ' concluída(s) no total', v25LateGoals().length + ' atrasada(s)'],
+  flashcards: () => [dueCards().length + ' devida(s)', (state.decks[state.deck] || []).length + ' card(s) em ' + state.deck, (state.flashStats.good || 0) + ' revisão(ões) boa(s)'],
+  quiz: () => { const q = v25QuizStats(); return [q.pct + '% de precisão', q.n + ' quiz(zes) concluído(s)', 'recorde ' + state.quizBest + ' acerto(s)']; },
+  subjects: () => { const m = Object.values(state.subjectMinutes || {}).filter((v) => v > 0).length; const total = Object.values(state.subjectMinutes || {}).reduce((a, b) => a + (Number(b) || 0), 0); return [fmtMinutes(total) + ' acumulados', m + ' matéria(s) com tempo', (state.subjectLog || []).length + ' sessão(ões) no histórico']; },
+  planner: () => [v25WeekBlocks() + ' de 42 blocos', 'semana exibida ' + (state.plannerWeek || '—'), (state.reviewQueue ? state.reviewQueue.length : 0) + ' item(ns) na fila'],
+  stats: () => { let week = 0; for (let i = 0; i < 7; i++) week += Number(state.focusByDate[dateKey(addDays(new Date(), -i))]) || 0; return [fmtMinutes(week) + ' em 7 dias', activeDaysSet().size + ' dia(s) ativo(s)', computeStreak() + ' dia(s) de sequência']; },
+  diary: () => [Object.keys(state.diary || {}).length + ' entrada(s)', Object.keys(state.diaryDrafts || {}).length + ' rascunho(s)', 'humor ' + v28TopMood()],
+  chat: () => { const msgs = state.chatHistory || []; const words = msgs.reduce((a, m) => a + String(m.content || '').trim().split(/\s+/).filter(Boolean).length, 0); return [msgs.length + ' mensagem(ns)', money(words) + ' palavras', 'tutor local offline']; },
+  commands: () => [(state.commandHistory || []).length + ' comando(s) usados', Object.keys(COMMANDS || {}).length + ' comando(s) disponíveis', 'Ctrl+K abre a paleta'],
+  store: () => [state.themesOwned.length + '/' + THEMES.length + ' tema(s)', favCount('themes') + ' favorito(s)', money(state.coins) + ' moedas'],
+  titles: () => [titlePool().length + ' título(s)', REBIRTH_TITLES.length + ' exclusivo(s) de Rebirth', 'equipado: ' + state.title],
+  pets: () => { const p = v28ActivePet(); return [state.petsOwned.length + '/' + PETS.length + ' pet(s)', petIncome() + ' moedas/5s agora', p ? p.name + ' nível ' + petLevel(p.id) : 'nenhum pet ativo']; },
+  journey: () => [v25Achieved() + '/' + ACHIEVEMENTS.length + ' conquista(s)', v25ReadyMilestones().length + ' marco(s) pronto(s)', (LEVELS.findIndex((l) => l.title === levelInfo(state.xp).cur.title) + 1) + '/' + LEVELS.length + ' nível(is)'],
+  rebirth: () => { const r = rebirthTier(); return [state.rebirths + '/' + REBIRTH_TIERS.length + ' ciclo(s)', 'multiplicador x' + rebirthMultiplier().toFixed(1).replace('.0', ''), r ? money(Math.max(0, r.req - state.xp)) + ' XP para ' + r.name : 'todos os ciclos concluídos']; },
+  clicker: () => [money(Math.floor(state.clicker.points || 0)) + ' ⚡ armazenados', money(clickerRate()) + ' ⚡/s', 'prestígio ' + (state.clicker.prestige || 0)],
+  rewards: () => [v25ActiveRewards().length + ' código(s) ativo(s)', state.redeemed.length + ' resgatado(s)', REWARDS.length + ' campanha(s) públicas'],
+  notes: () => [Object.keys(state.notes).length + ' nota(s)', money(v25NotesWords()) + ' palavra(s)', 'autosave a cada alteração'],
+  ambient: () => [v25ActiveLayers() + ' camada(s) ativa(s)', 'volume ' + state.ambient.master + '%', 'áudio gerado no navegador'],
+  keysounds: () => ['estilo ' + state.keySounds.style, 'volume ' + state.keySounds.volume + '%', state.keySounds.on ? 'som de teclado ativo' : 'som de teclado desligado'],
+  calculator: () => [(calc.history || []).length + ' cálculo(s) no histórico', calc.history && calc.history[0] ? calc.history[0].expr + ' = ' + calc.history[0].result : 'nenhum cálculo ainda', 'teclado numérico ativo'],
+  chars: () => [state.charsFav.length + ' favorito(s)', (state.recentChars || []).length + ' recente(s)', (state.charCopies || 0) + ' cópia(s) feitas'],
+  title: () => [state.pageTitle, 'fonte ' + state.font, 'ícone ' + String(state.icon || '').replace('fa-', '')],
+  password: () => [(typeof passHistory !== 'undefined' && passHistory.length ? passHistory.length : 0) + ' senha(s) nesta sessão', 'geração 100% local', 'PIN, senha e passphrase'],
+  geekie: () => ['zoom ' + ((state.portalZoom || {}).geekie || 100) + '%', 'iframe carregado sob demanda', 'atalhos de portal ativos'],
+  google: () => ['zoom ' + ((state.portalZoom || {}).google || 100) + '%', '4 atalhos externos', 'busca embutida opcional'],
+  events: () => { const m = v28MonthMinutes(eventMonth); return [EVENTS[eventMonth].emoji + ' ' + EVENTS[eventMonth].name, 'nível ' + Math.min(5, Math.floor(m / 60) + 1) + '/5', fmtMinutes(m) + ' de foco no mês']; },
+  devlog: () => [DEVLOG.length + ' entrada(s)', VERSION, DEVLOG.filter((e) => e.version === 'v28.0.0').length + ' da v28']
+};
+function v28MetricValues(id) {
+  const fn = V28_METRICS[id];
+  if (!fn) return [];
+  try { return (fn() || []).slice(0, 3).map((v) => String(v)); } catch (e) { return []; }
+}
+
+/* ---------- 40-B. Faixa de resumo com terceira ação ---------- */
+const v28CopySummary = (id) => {
+  const values = v28MetricValues(id);
+  v24Copy((TAB_MAP[id] ? TAB_MAP[id].title : id) + ' · ' + values.join(' · '), 'Resumo da aba copiado.');
+};
+const V28_ACTIONS = {
+  hoje: { label: 'Resumo do dia', icon: 'fa-copy', run: () => runV24Action('day-summary') },
+  timer: { label: 'Foco de 50 min', icon: 'fa-hourglass-half', run: () => runV24Action('focus-50') },
+  goals: { label: 'Exportar .md', icon: 'fa-file-arrow-down', run: () => runV24Action('goals-export') },
+  flashcards: { label: 'Exportar CSV', icon: 'fa-file-csv', run: () => runV24Action('flash-export') },
+  quiz: { label: 'Copiar placar', icon: 'fa-copy', run: () => runV24Action('quiz-copy') },
+  subjects: { label: 'Copiar sessões', icon: 'fa-copy', run: () => runV24Action('subjects-copy') },
+  planner: { label: 'Copiar semana', icon: 'fa-copy', run: () => runV24Action('planner-copy') },
+  stats: { label: 'Alternar 7/30 dias', icon: 'fa-arrows-left-right', run: () => v28ToggleStatsRange() },
+  diary: { label: 'Copiar diário', icon: 'fa-copy', run: () => runV24Action('diary-copy') },
+  chat: { label: 'Copiar resumo', icon: 'fa-copy', run: () => v28CopySummary('chat') },
+  commands: { label: 'Resumo no terminal', icon: 'fa-terminal', run: () => runCommand('resumo') },
+  store: { label: 'Filtrar bloqueados', icon: 'fa-lock', run: () => v28StoreFilter('locked') },
+  titles: { label: 'Filtrar Rebirth', icon: 'fa-rocket', run: () => v28TitleFilter('rebirth') },
+  pets: { label: 'Feed em todos', icon: 'fa-bowl-food', run: () => runV24Action('pets-feed-all') },
+  journey: { label: 'Copiar trilha', icon: 'fa-copy', run: () => runV24Action('journey-copy') },
+  rebirth: { label: 'Copiar coleção', icon: 'fa-copy', run: () => { const c = v27Collection(); v24Copy('Coleção cósmica · ' + c.themes + '/' + c.total + ' temas · ' + c.titles + '/' + c.total + ' títulos · ' + c.pets + '/' + c.total + ' pets · ciclo ' + state.rebirths + '/' + c.total, 'Coleção copiada.'); } },
+  clicker: { label: 'Copiar núcleo', icon: 'fa-copy', run: () => runV24Action('clicker-copy') },
+  rewards: { label: 'Copiar histórico', icon: 'fa-clipboard-list', run: () => v28CopySummary('rewards') },
+  notes: { label: 'Nova nota', icon: 'fa-plus', run: () => { const b = $('#noteNewBtn'); if (b) b.click(); else runV24Action('notes-export'); } },
+  ambient: { label: 'Silenciar mix', icon: 'fa-volume-xmark', run: () => runV24Action('ambient-stop') },
+  keysounds: { label: 'Testar estilo', icon: 'fa-keyboard', run: () => runV24Action('keysound-random') },
+  calculator: { label: 'Copiar histórico', icon: 'fa-copy', run: () => runV24Action('calc-copy') },
+  chars: { label: 'Copiar favoritos', icon: 'fa-star', run: () => runV24Action('chars-copy-favs') },
+  title: { label: 'Restaurar padrão', icon: 'fa-rotate-left', run: () => { const b = $('#titleResetBtn'); if (b) b.click(); } },
+  password: { label: 'Copiar última', icon: 'fa-key', run: () => runV24Action('pass-copy') },
+  geekie: { label: 'Nova aba', icon: 'fa-up-right-from-square', run: () => runV24Action('portal-open') },
+  google: { label: 'Nova aba', icon: 'fa-up-right-from-square', run: () => runV24Action('portal-open') },
+  events: { label: 'Copiar evento', icon: 'fa-copy', run: () => runV24Action('event-copy') },
+  devlog: { label: 'Ver só a v28', icon: 'fa-filter', run: () => v28DevlogFilter() }
+};
+function v28ToggleStatsRange() {
+  statsDays = statsDays === 7 ? 30 : 7;
+  $$('#statsRange .chip').forEach((c) => c.classList.toggle('active', Number(c.dataset.days) === statsDays));
+  renderStats();
+  toast('Estatísticas em ' + statsDays + ' dias.', 'fa-chart-simple');
+}
+function v28StoreFilter(filter) {
+  switchTab('store');
+  storeFilter = filter;
+  $$('#storeFilters .chip').forEach((c) => c.classList.toggle('active', c.dataset.filter === filter));
+  renderStore();
+  toast(filter === 'locked' ? 'Mostrando os temas ainda não adquiridos.' : 'Filtro da Loja atualizado.', 'fa-store');
+}
+function v28TitleFilter(filter) {
+  switchTab('titles');
+  titleFilter = filter;
+  $$('#titleFilters .chip').forEach((c) => c.classList.toggle('active', c.dataset.filter === filter));
+  renderTitles();
+  toast(filter === 'rebirth' ? 'Só os títulos exclusivos de Rebirth.' : 'Filtro de títulos atualizado.', 'fa-crown');
+}
+function v28DevlogFilter() {
+  switchTab('devlog');
+  const search = $('#devlogSearch');
+  if (search) { search.value = 'v28'; search.dispatchEvent(new Event('input', { bubbles: true })); }
+  toast('Dev Log filtrado pela v28.', 'fa-code-branch');
+}
+function v28PaintStrip(id) {
+  const page = document.getElementById('page-' + (id || state.currentTab));
+  if (!page) return;
+  const row = $('[data-v28-strip]', page);
+  if (!row) return;
+  const values = v28MetricValues(id || state.currentTab);
+  $$('[data-v28-metric]', row).forEach((el, i) => {
+    const next = values[i] || '—';
+    if (el.textContent !== next) el.textContent = next;
+  });
+}
+function v28PaintStrips() { $$('[data-v28-strip]').forEach((row) => v28PaintStrip(row.dataset.v28Strip)); }
+function buildV28Strips() {
+  $$('.page[data-tab]').forEach((page) => {
+    const id = page.dataset.tab;
+    const meta = V28_ACTIONS[id];
+    if (!meta || $('[data-v28-strip]', page)) return;
+    const anchor = $('.v25-insight', page) || $('.v24-quickbar', page);
+    if (!anchor || !anchor.parentNode) return;
+    const row = document.createElement('div');
+    row.className = 'v28-strip';
+    row.dataset.v28Strip = id;
+    row.innerHTML = '<span class="v28-strip-label"><i class="fa-solid fa-wave-square"></i> Resumo v28</span>' +
+      '<div class="v28-metrics">' +
+        '<span class="v28-metric"><i class="fa-solid fa-circle-dot"></i><b data-v28-metric>—</b></span>' +
+        '<span class="v28-metric"><i class="fa-solid fa-circle-dot"></i><b data-v28-metric>—</b></span>' +
+        '<span class="v28-metric"><i class="fa-solid fa-circle-dot"></i><b data-v28-metric>—</b></span>' +
+      '</div>' +
+      '<button class="btn btn-ghost btn-sm v28-strip-action" type="button" data-v28-action="' + id + '"><i class="fa-solid ' + meta.icon + '"></i> ' + esc(meta.label) + '</button>';
+    anchor.parentNode.insertBefore(row, anchor.nextSibling);
+    v28PaintStrip(id);
+  });
+}
+function bindV28() {
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-v28-action]');
+    if (!b || b.disabled) return;
+    const meta = V28_ACTIONS[b.dataset.v28Action];
+    if (!meta) return;
+    try { meta.run(b); } catch (err) { console.warn('Geekie v28:', err); toast('Não foi possível executar essa ação agora.', 'fa-triangle-exclamation', true); }
+  });
+}
+const v28SwitchBase = switchTab;
+switchTab = function (id, opts) {
+  v28SwitchBase(id, opts);
+  v28PaintStrip(id);
+  if (id === 'stats') v28PaintCharts();
+};
+
+/* ---------- 40-C. Gráfico de foco com meta, média e paleta tripla ---------- */
+const v28RenderStatsBase = renderStats;
+renderStats = function () {
+  v28RenderStatsBase();
+  v28PaintCharts();
+};
+RENDERERS.stats = renderStats;
+function v28PaintCharts() {
+  const chart = $('#weeklyChart');
+  if (!chart) return;
+  const theme = THEMES.find((t) => t.id === state.theme) || THEMES[0];
+  const series = seriesFocus(statsDays);
+  const max = Math.max(60, Math.max.apply(null, series.map((s) => s.minutes)));
+  const total = series.reduce((a, b) => a + b.minutes, 0);
+  const avg = total / statsDays;
+  chart.classList.add('v26-chart', 'v28-chart');
+  chart.style.setProperty('--chart-a', theme.a);
+  chart.style.setProperty('--chart-b', theme.b);
+  chart.style.setProperty('--chart-c', theme.c || theme.b);
+  chart.style.setProperty('--goal-y', clamp((STATS_GOAL / max) * 100, 0, 100).toFixed(1) + '%');
+  chart.style.setProperty('--avg-y', clamp((avg / max) * 100, 0, 100).toFixed(1) + '%');
+  chart.dataset.goal = STATS_GOAL + 'min';
+  chart.dataset.avg = 'média ' + fmtMinutes(avg);
+  chart.innerHTML = series.map((s, i) => {
+    const h = Math.max(3, Math.round((s.minutes / max) * 150));
+    return '<div class="bar-col"><span class="bar-value">' + (s.minutes ? Math.round(s.minutes) : '') + '</span>' +
+      '<div class="bar-fill' + (s.key === dateKey() ? ' today' : '') + '" style="height:' + h + 'px;--bar-i:' + i + '" title="' + esc(prettyDate(s.key)) + ': ' + fmtMinutes(s.minutes) + '" data-value="' + fmtMinutes(s.minutes) + '"></div>' +
+      '<span class="bar-label">' + esc(s.label) + '</span></div>';
+  }).join('') + '<span class="v28-avg-line" aria-hidden="true"></span><span class="v28-avg-tag">' + fmtMinutes(avg) + '</span>';
+  const donut = $('#subjectDonut');
+  if (donut && !donut.classList.contains('empty')) {
+    const entries = Object.entries(state.subjectMinutes || {}).filter(([, m]) => m > 0);
+    const sum = entries.reduce((a, [, m]) => a + m, 0);
+    donut.innerHTML = '<span class="donut-center"><b>' + fmtMinutes(sum) + '</b><i>no total</i></span>';
+  } else if (donut) {
+    const stale = $('.donut-center', donut);
+    if (stale) stale.remove();
+  }
+}
+const v28ApplyThemeBase = applyTheme;
+applyTheme = function (id) {
+  v28ApplyThemeBase(id);
+  try { v28PaintCharts(); v28PaintStrips(); } catch (e) { /* sem gráfico montado */ }
+};
+
+/* ---------- 40-D. Comandos e inicialização ---------- */
+function registerV28Commands() {
+  if (typeof COMMANDS !== 'object' || !COMMANDS) return;
+  Object.assign(COMMANDS, {
+    resumo: { desc: 'Mostra o resumo v28 da aba atual', run: () => { const id = state.currentTab || 'hoje'; const values = v28MetricValues(id); return (TAB_MAP[id] ? TAB_MAP[id].title : id) + ': ' + (values.length ? values.join(' · ') : 'sem indicadores para esta aba.'); } },
+    reliquias: { desc: 'Lista o conteúdo exclusivo de cada ciclo de Rebirth', run: () => { switchTab('rebirth'); return REBIRTH_TIERS.map((r) => 'Ciclo ' + r.n + ' · ' + r.name + ': ' + ((THEMES.find((t) => t.id === r.theme) || {}).name || '—') + ' · ' + r.title + ' · ' + ((PETS.find((p) => p.id === r.pet) || {}).emoji || '') + ' ' + ((PETS.find((p) => p.id === r.pet) || {}).name || '—')).join('\n'); } },
+    v28: { desc: 'Mostra as notas da versão v28.0.0', run: () => 'v28.0.0 · ' + DEVLOG.filter((e) => e.version === 'v28.0.0').length + ' entradas: ciclos 9 a 11 (Via Láctea, Multiverso, Hiperespaço), previews completos, gráficos por tema, resumo e terceira ação em todas as abas, 5 códigos novos e ' + REBIRTH_TIERS.length + ' ciclos de Rebirth.' }
+  });
+}
+const v28PaintTopbarBase = paintTopbar;
+paintTopbar = function () {
+  v28PaintTopbarBase();
+  v28PaintStrip(state.currentTab || 'hoje');
+};
+function initV28() {
+  if (initV28.ready) return;
+  initV28.ready = true;
+  buildV28Strips();
+  bindV28();
+  registerV28Commands();
+  v28PaintCharts();
+  setInterval(() => { if (!document.hidden) v28PaintStrip(state.currentTab || 'hoje'); }, 20000);
+}
+const v28BootBase = boot;
+boot = function () {
+  v28BootBase();
+  initV28();
+};
 
 /* Compatibilidade: o rodapé do núcleo v24 é mantido como marcador. */
 

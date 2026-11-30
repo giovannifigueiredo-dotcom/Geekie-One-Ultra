@@ -2,7 +2,7 @@
 
 Hub de estudos em **3 arquivos** (HTML, CSS e JS), sem build e sem dependências locais — só os ícones e as fontes vêm de CDN.
 
-Versão atual: **v27.0.0**
+Versão atual: **v28.0.0**
 
 ```
 index.html
@@ -49,6 +49,55 @@ python3 -m http.server 3000
 ```
 
 Login: crie uma conta local, entre com ela ou clique em **Entrar como convidado**. Nada é enviado para servidor.
+
+---
+
+## O que mudou na v28.0.0
+
+### 1. Rebirth vai a onze ciclos: Via Láctea, Multiverso e Hiperespaço
+
+| Ciclo | XP exigido | Tema | Título | Pet |
+| --- | --- | --- | --- | --- |
+| **9 · Via Láctea** | 105.000 | Via Láctea | Navegador Estelar | 🌠 Éter |
+| **10 · Multiverso** | 145.000 | Multiverso | Curador de Realidades | 🌀 Eco |
+| **11 · Hiperespaço** | 200.000 | Hiperespaço | Piloto do Hiperespaço | 🛰️ Táquion |
+
+- A escada passa de oito para **onze ciclos**; o progresso salvo continua válido e o próximo ciclo aparece sozinho.
+- Cada novo ciclo entrega **um tema, um título e um pet exclusivos**, disponíveis só depois do renascimento correspondente.
+- Éter, Eco e Táquion rendem **78, 92 e 108 moedas por tick**, já com o multiplicador de Rebirth aplicado.
+- Com os onze ciclos o multiplicador permanente chega a **x4,3** (11 × +30%) em XP e moedas.
+- Botão, histórico, pílula da topbar, cards e contador da aba falam em **11 renascimentos**.
+
+### 2. Previews de item com ficha completa
+
+- **Tema:** wallpaper, três cores da paleta, a cor usada nos gráficos, o ciclo de Rebirth que libera o tema, origem/preço, mini gráfico animado e favorito.
+- **Pet:** renda por tick e por hora com o multiplicador de Rebirth, quanto o próximo nível adiciona, nível com XP restante, energia e origem.
+- **Título:** origem, requisito, progresso atual e barra animada até liberar.
+- **Rebirth:** requisito, tema, título, pet com renda por tick e o resumo do pacote exclusivo.
+- **Marco, conquista e campanha:** quanto falta, requisito e dias restantes até expirar.
+- Todos os previews continuam abrindo por mouse, caneta ou foco de teclado, com troca lateral suave.
+
+### 3. Gráficos e interface de tema refeitos
+
+- Os **22 temas** têm agora paleta de **três cores** (`--chart-a`, `--chart-b`, `--chart-c`), usada no gráfico de foco, no donut e nos cards.
+- O gráfico de foco ganhou **linha de meta**, **linha de média** com etiqueta, **valor em cada barra**, brilho na barra de hoje e cores do tema equipado.
+- O **donut por matéria** recebeu anel interno e o total de minutos no centro, mantendo a legenda com percentuais.
+- Cada card da Loja mostra o **wallpaper do tema** em um dos seis padrões (estrelas, anéis, malha, brilho, pétalas e raios), a legenda do wallpaper, três amostras da paleta e um **mini gráfico de oito barras** com as cores do tema.
+- Os três temas novos têm wallpapers em camadas: **espiral de estrelas**, **camadas paralelas** e **grade de dobra**.
+
+### 4. Resumo v28 e terceira ação em todas as 29 abas
+
+- Cada aba ganhou uma **faixa de resumo** com **três indicadores calculados na hora**, somando-se ao radar v25 e à segunda ação v26.
+- A faixa se atualiza ao trocar de aba, a cada 20 segundos e sempre que a topbar é repintada (XP, moedas, renascimento, boost).
+- A **terceira ação** é contextual: alterna 7/30 dias nas Estatísticas, filtra bloqueados na Loja, filtra Rebirth nos Títulos, filtra a v28 no Dev Log, cria nota, restaura o título, copia histórico/coleção e mais.
+- Novos comandos: **`resumo`** (indicadores da aba atual), **`reliquias`** (tema, título e pet de cada ciclo) e **`v28`** (notas da versão). O terminal passa a **38 comandos**.
+
+### 5. Cinco códigos, Dev Log e README
+
+- Entram `VIALACTEA28`, `MULTIVERSO28`, `HIPER28`, `COSMOS28` e `ETERNO28`; o catálogo vai a **37 códigos públicos**.
+- Nenhum código libera tema, título ou pet de Rebirth.
+- O Dev Log recebeu **5 entradas v28.0.0**; o atalho `Ctrl+Shift+D` e o cartão de novidades abrem na v28.
+- Este README foi atualizado com os onze ciclos, os previews, os gráficos, os comandos e a tabela de códigos.
 
 ---
 
@@ -392,7 +441,7 @@ Cada aba recebeu uma barra de **Ações rápidas** no fim da página, com atalho
 
 ## As 29 abas
 
-Todas as 29 abas têm **Ações rápidas** (v24), um **radar contextual** (v25) com indicador ao vivo e **duas ações** (v26) que resolvem a próxima tarefa.
+Todas as 29 abas têm **Ações rápidas** (v24), um **radar contextual** (v25) com indicador ao vivo, **duas ações** (v26) que resolvem a próxima tarefa e, na v28, uma **faixa de resumo** com três indicadores ao vivo mais uma terceira ação contextual.
 
 | Aba | O que faz |
 | --- | --- |
@@ -407,13 +456,13 @@ Todas as 29 abas têm **Ações rápidas** (v24), um **radar contextual** (v25) 
 | **Diário** | Entrada por dia com rascunho automático, humor, busca, resumo de humor e exportação markdown |
 | **Chat IA** | Tutor local com modos, matéria, resposta progressiva, ações por mensagem e filtro da conversa |
 | **Comandos** | Terminal com 35 comandos, autocomplete, histórico e ajuda |
-| **Loja** | **Dezenove temas** com wallpaper próprio e mini gráfico, favoritos, dois boosts consumíveis, preview ao vivo e **cartão flutuante animado** |
-| **Títulos** | Doze títulos por XP + **oito títulos de Rebirth**, filtro Rebirth, favoritos e **preview de coroa/XP/estado** |
-| **Pets** | Sete pets comuns + **oito pets de Rebirth**, adoção, energia, alimentação, nível, renda passiva, favoritos e **preview completo** |
+| **Loja** | **Vinte e dois temas** com wallpaper e paleta de três cores, mini gráfico, favoritos, dois boosts consumíveis, preview completo e **cartão flutuante animado** |
+| **Títulos** | Doze títulos por XP + **onze títulos de Rebirth**, filtro Rebirth, favoritos e **preview com origem, requisito e progresso** |
+| **Pets** | Sete pets comuns + **onze pets de Rebirth**, adoção, energia, alimentação, nível, renda passiva com multiplicador, favoritos e **preview completo** |
 | **Trilha** | Doze níveis, quinze marcos resgatáveis e dezenove conquistas, com **preview de progresso e recompensas** |
-| **Rebirth** | Oito ciclos, botão com confirmação, animação de foguete, multiplicador permanente, reset só de XP/moedas, coleção cósmica, conteúdo exclusivo e histórico |
+| **Rebirth** | Onze ciclos, botão com confirmação, animação de foguete, multiplicador permanente, reset só de XP/moedas, coleção cósmica, conteúdo exclusivo e histórico |
 | **Clicker** | Núcleo 3.0 com doze melhorias, combo, críticos, núcleo dourado, talentos, cinco trocas, marcos, prestígio e renda offline |
-| **Recompensas** | **Trinta e dois** códigos com status, expiração, histórico, cópia por cartão, **preview de prêmios**, energia de núcleo e códigos personalizados fora do catálogo público |
+| **Recompensas** | **Trinta e sete** códigos com status, expiração, histórico, cópia por cartão, **preview de prêmios**, energia de núcleo e códigos personalizados fora do catálogo público |
 | **Notas** | Busca, tags, autosave, fixar, duplicar, contagem de palavras, estatísticas e exportação `.md` |
 | **Sons ambiente** | Seis camadas (chuva, ruído, ondas, lareira, vento, café), cinco presets, volume geral e timer |
 | **Som de teclado** | Sete estilos, volume e campo de teste |
@@ -473,7 +522,7 @@ Cada subida de nível rende **15 + nível × 10 moedas**; a cada três níveis, 
 
 ## Comandos
 
-Digite `ajuda` para listar, ou `ajuda <comando>` para detalhar. São **35 comandos**.
+Digite `ajuda` para listar, ou `ajuda <comando>` para detalhar. São **38 comandos**.
 
 | Comando | O que faz |
 | --- | --- |
@@ -503,6 +552,9 @@ Digite `ajuda` para listar, ou `ajuda <comando>` para detalhar. São **35 comand
 | `rebirth` | Abre o Rebirth e mostra ciclo, XP e multiplicador |
 | `favoritos` | Abre a Loja no filtro de favoritos |
 | `wallpaper` | Mostra o wallpaper e a paleta do tema equipado |
+| `resumo` | Mostra o resumo v28 da aba atual |
+| `reliquias` | Lista tema, título e pet de cada ciclo de Rebirth |
+| `v28` | Resume as novidades da versão atual |
 | `zen` / `animacoes on\|off` | Modo Zen e preferência de movimento |
 | `data` / `sobre` | Data/hora e informações da versão |
 | `perfil` / `conquistas` | Resumo do perfil e conquistas |
@@ -545,8 +597,13 @@ Digite `ajuda` para listar, ou `ajuda <comando>` para detalhar. São **35 comand
 | `LUNAR27` | +600 moedas, +420 XP e 12.000 ⚡ | 30/06/2029 |
 | `HORIZONTE27` | +780 moedas, +640 XP, tema Aurora e 1 escudo | 30/06/2029 |
 | `BIGBANG27` | +900 moedas, +900 XP e 2 escudos | 30/06/2029 |
+| `VIALACTEA28` | +950 moedas, +850 XP e 22.000 ⚡ | 31/12/2029 |
+| `MULTIVERSO28` | +1.100 moedas, +900 XP e 2 escudos | 31/12/2029 |
+| `HIPER28` | +1.250 moedas, +1.000 XP e 30.000 ⚡ | 31/12/2029 |
+| `COSMOS28` | +1.600 moedas, +1.400 XP e tema Pôr do Sol | 30/06/2030 |
+| `ETERNO28` | +2.000 moedas, +2.000 XP e 3 escudos | 30/06/2030 |
 
-São **32 códigos públicos**. Um resgate por conta, sem diferenciar maiúsculas, com expiração validada na data local. Códigos personalizados criados na central **não aparecem nesta tabela nem no catálogo público**; só podem ser resgatados por quem souber o texto e são removíveis na seção **Códigos**.
+São **37 códigos públicos**. Um resgate por conta, sem diferenciar maiúsculas, com expiração validada na data local. Códigos personalizados criados na central **não aparecem nesta tabela nem no catálogo público**; só podem ser resgatados por quem souber o texto e são removíveis na seção **Códigos**.
 
 ## Atalhos
 
@@ -621,8 +678,24 @@ São **32 códigos públicos**. Um resgate por conta, sem diferenciar maiúscula
 | **39-F** | **Atalhos, comandos e init v26**; wrapper do `renderStats`, da topbar e de `runV24Action` |
 | **39-G–39-H** | Estilos de wallpaper, favoritos, cards, Rebirth, foguete, responsivo e movimento reduzido |
 | **39-I** | **Coleção cósmica v27**, badge do multiplicador em todas as abas, comandos `ciclo`/`colecao` e init v27 |
+| **40-A–40-D** | **v28**: métricas reais por aba, faixa de resumo com terceira ação, gráfico de foco com meta/média/valores, donut com total, comandos `resumo`/`reliquias`/`v28` e init v28 |
 
 ## Últimas atualizações
+
+### v28.0.0 — Rebirth em onze ciclos
+Via Láctea (105.000 XP), Multiverso (145.000 XP) e Hiperespaço (200.000 XP) entram na escada, cada um com tema, título e pet exclusivos. O multiplicador permanente chega a x4,3.
+
+### v28.0.0 — Previews de item com ficha completa
+Tema com wallpaper, três cores, ciclo e mini gráfico; pet com renda real, próximo nível e XP restante; título com barra de progresso; Rebirth e campanhas com pacote e validade.
+
+### v28.0.0 — Gráficos e interface de tema refeitos
+Paleta de três cores nos 22 temas, linhas de meta e média no gráfico de foco, valores nas barras, total no centro do donut e wallpapers próprios nos cards da Loja.
+
+### v28.0.0 — Resumo v28 e terceira ação nas 29 abas
+Faixa com três indicadores ao vivo por aba e uma terceira ação contextual, além dos comandos `resumo`, `reliquias` e `v28`.
+
+### v28.0.0 — Cinco códigos novos
+`VIALACTEA28`, `MULTIVERSO28`, `HIPER28`, `COSMOS28` e `ETERNO28`; catálogo com 37 códigos públicos, sem liberar conteúdo de Rebirth.
 
 ### v27.0.0 — Três novos Rebirths
 Eclipse (36.000 XP), Andrômeda (52.000 XP) e Big Bang (75.000 XP) entram na escada, cada um com um tema, um título e um pet exclusivos. O multiplicador permanente passa a chegar a x3,4.
@@ -736,7 +809,9 @@ Spotlight, magnético, ripple, glow pulsante, borda gradiente, pulso no danger e
 - As pílulas de boost ficam ocultas abaixo de 1220px para não espremer a topbar; os boosts continuam ativos.
 - O Rebirth é **destrutivo para XP e moedas** por decisão de design: a confirmação dupla existe justamente para evitar clique acidental. Temas, pets, títulos, boosts, escudos, sequência e talentos são preservados.
 - Os temas, títulos e pets de Rebirth não aparecem em códigos promocionais; a única forma de obtê-los é renascer no ciclo correspondente.
-- O multiplicador de Rebirth é linear (+30% por ciclo, até +240% com os oito ciclos) e se soma multiplicativamente ao foguinho, aos boosts e aos talentos — por isso os números podem crescer rápido no fim da coleção.
+- A faixa de resumo v28 lê o estado a cada 20 s e a cada repintura da topbar; números que dependem do relógio (como o timer do Pomodoro) podem levar até 20 s para refletir uma mudança feita fora do hub.
+- A linha de média e os valores das barras usam a mesma escala do gráfico (mínimo de 60 min); com semanas muito cheias, a meta e a média ficam próximas da base.
+- O multiplicador de Rebirth é linear (+30% por ciclo, até +330% com os onze ciclos) e se soma multiplicativamente ao foguinho, aos boosts e aos talentos — por isso os números podem crescer rápido no fim da coleção.
 - Wallpapers usam `background` em camadas e `color-mix`; navegadores muito antigos mostram apenas o gradiente base, sem quebrar o layout.
 - A animação do foguete respeita `prefers-reduced-motion` e a preferência interna de movimento; nesse modo ela dura menos de 1,5 s e mantém o reset e o feedback.
 - Favoritos ficam no `localStorage` (chave `geekieHubState_v22`); limpar os dados do navegador apaga a lista junto com o progresso.

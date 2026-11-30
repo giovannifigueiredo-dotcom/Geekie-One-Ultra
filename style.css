@@ -2899,3 +2899,170 @@ body.reduce-motion .rebirth-launch.run .rl-clouds span { animation-duration: .8s
   .tp-chart i, #rebirthBtn.armed, .rl-stars i, .rl-constellation path { animation: none !important; }
   .rebirth-launch.run .rl-rocket-wrap { animation-duration: .8s; }
 }
+
+/* ============================================================
+   v28.0.0 — TEMAS, GRÁFICOS E RESUMO POR ABA
+   ============================================================ */
+html[data-theme="vialactea"] {
+  --primary: #c7d2fe; --primary-2: #6366f1; --accent: #e2e8f0; --violet: #a5b4fc; --primary-ink: #080a1c;
+  --chart-a: #e2e8f0; --chart-b: #6366f1; --chart-c: #a5b4fc; --wall-opacity: .88;
+  --wall-bg:
+    radial-gradient(ellipse 60% 26% at 50% 52%, rgba(226, 232, 240, .22), transparent 70%),
+    radial-gradient(ellipse 38% 14% at 34% 44%, rgba(165, 180, 252, .34), transparent 72%),
+    radial-gradient(ellipse 44% 16% at 70% 64%, rgba(99, 102, 241, .32), transparent 74%),
+    radial-gradient(1.6px 1.6px at 12% 18%, rgba(255, 255, 255, .9), transparent 100%),
+    radial-gradient(1.3px 1.3px at 68% 22%, rgba(255, 255, 255, .8), transparent 100%),
+    radial-gradient(1.4px 1.4px at 86% 78%, rgba(255, 255, 255, .7), transparent 100%),
+    radial-gradient(1.2px 1.2px at 28% 84%, rgba(255, 255, 255, .6), transparent 100%);
+}
+html[data-theme="multiverso"] {
+  --primary: #22c55e; --primary-2: #e879f9; --accent: #5eead4; --violet: #a855f7; --primary-ink: #06140a;
+  --chart-a: #22c55e; --chart-b: #e879f9; --chart-c: #5eead4; --wall-opacity: .86;
+  --wall-bg:
+    repeating-linear-gradient(115deg, rgba(34, 197, 94, .12) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(65deg, rgba(232, 121, 249, .1) 0 2px, transparent 2px 62px),
+    radial-gradient(50% 44% at 16% 8%, rgba(34, 197, 94, .34), transparent 70%),
+    radial-gradient(52% 46% at 84% 92%, rgba(232, 121, 249, .34), transparent 72%),
+    radial-gradient(40% 36% at 52% 50%, rgba(94, 234, 212, .18), transparent 74%);
+}
+html[data-theme="hiperespaco"] {
+  --primary: #f472b6; --primary-2: #38bdf8; --accent: #c4b5fd; --violet: #818cf8; --primary-ink: #170610;
+  --chart-a: #f472b6; --chart-b: #38bdf8; --chart-c: #c4b5fd; --wall-opacity: .9;
+  --wall-bg:
+    repeating-linear-gradient(90deg, rgba(56, 189, 248, .12) 0 1px, transparent 1px 52px),
+    repeating-linear-gradient(0deg, rgba(244, 114, 182, .12) 0 1px, transparent 1px 52px),
+    radial-gradient(40% 60% at 50% 108%, rgba(196, 181, 253, .38), transparent 72%),
+    radial-gradient(50% 44% at 14% 6%, rgba(244, 114, 182, .3), transparent 70%),
+    radial-gradient(54% 48% at 88% 90%, rgba(56, 189, 248, .3), transparent 72%);
+}
+
+/* ---------- Loja: wallpaper, paleta e mini gráfico por tema ---------- */
+.theme-preview { isolation: isolate; }
+.theme-preview::before {
+  content: ''; position: absolute; inset: 0; z-index: 1; opacity: .85; pointer-events: none;
+}
+.tp-pat-0::before {
+  background:
+    radial-gradient(1.5px 1.5px at 18% 26%, rgba(255, 255, 255, .9), transparent 100%),
+    radial-gradient(1.4px 1.4px at 64% 18%, rgba(255, 255, 255, .8), transparent 100%),
+    radial-gradient(1.3px 1.3px at 82% 64%, rgba(255, 255, 255, .7), transparent 100%),
+    radial-gradient(1.5px 1.5px at 34% 78%, rgba(255, 255, 255, .6), transparent 100%),
+    radial-gradient(ellipse 40% 22% at 30% 40%, rgba(255, 255, 255, .18), transparent 72%);
+}
+.tp-pat-1::before {
+  background:
+    repeating-radial-gradient(circle at 78% 14%, rgba(255, 255, 255, .2) 0 1px, transparent 1px 22px),
+    radial-gradient(ellipse 44% 26% at 24% 82%, rgba(255, 255, 255, .18), transparent 72%);
+}
+.tp-pat-2::before {
+  background:
+    repeating-linear-gradient(68deg, rgba(255, 255, 255, .12) 0 2px, transparent 2px 24px),
+    radial-gradient(60% 40% at 50% 108%, rgba(255, 255, 255, .24), transparent 72%);
+}
+.tp-pat-3::before {
+  background:
+    linear-gradient(118deg, transparent 32%, rgba(255, 255, 255, .26) 48%, transparent 64%),
+    radial-gradient(ellipse 32% 20% at 72% 30%, rgba(255, 255, 255, .2), transparent 72%);
+}
+.tp-pat-4::before {
+  background:
+    radial-gradient(ellipse 7px 4px at 22% 30%, rgba(255, 255, 255, .5), transparent 100%),
+    radial-gradient(ellipse 6px 3px at 62% 22%, rgba(255, 255, 255, .42), transparent 100%),
+    radial-gradient(ellipse 7px 4px at 44% 72%, rgba(255, 255, 255, .36), transparent 100%),
+    radial-gradient(52% 46% at 50% 108%, rgba(255, 255, 255, .2), transparent 72%);
+}
+.tp-pat-5::before {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 54%, rgba(255, 255, 255, .16) 0 2deg, transparent 2deg 26deg),
+    radial-gradient(circle at 50% 54%, rgba(255, 255, 255, .3) 0 6%, transparent 34%);
+}
+.theme-preview .tp-name, .theme-preview .tp-chart, .theme-preview .tp-wall, .theme-preview .tp-palette { z-index: 3; }
+.tp-wall {
+  position: absolute; left: 10px; bottom: 8px; right: 60px; z-index: 3;
+  font-size: .54rem; font-weight: 600; line-height: 1.2; letter-spacing: .2px;
+  color: rgba(6, 12, 20, .78); text-shadow: 0 1px 0 rgba(255, 255, 255, .35);
+  display: flex; align-items: center; gap: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.tp-wall i { opacity: .7; }
+.tp-palette { position: absolute; left: 10px; top: 30px; display: inline-flex; gap: 3px; }
+.tp-palette i { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .45); }
+.tp-chart { bottom: 26px; height: 38px; }
+.tp-chart i { width: 5px; background: linear-gradient(180deg, #fff, rgba(255, 255, 255, .45)); }
+.theme-card.equipped .theme-preview { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .55), 0 8px 24px -14px var(--t-a); }
+
+/* ---------- Gráfico de foco v28 ---------- */
+.v28-chart { position: relative; padding-top: 14px; }
+.v28-chart .bar-fill {
+  background: linear-gradient(180deg, var(--chart-a), color-mix(in srgb, var(--chart-c, var(--chart-b)) 82%, transparent));
+}
+.v28-chart .bar-fill.today {
+  background: linear-gradient(180deg, var(--chart-c, var(--chart-a)), var(--chart-b));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--chart-c, var(--chart-a)) 45%, transparent);
+}
+.v28-chart .bar-value { font-size: .56rem; font-family: var(--mono); color: var(--muted); min-height: 11px; }
+.v28-avg-line {
+  position: absolute; left: 0; right: 0; bottom: var(--avg-y, 30%); z-index: 2; pointer-events: none;
+  border-top: 1px solid color-mix(in srgb, var(--chart-c, var(--primary)) 70%, transparent);
+  opacity: .9;
+}
+.v28-avg-tag {
+  position: absolute; left: 0; bottom: calc(var(--avg-y, 30%) + 2px); z-index: 2;
+  font-size: .52rem; font-family: var(--mono); color: color-mix(in srgb, var(--chart-c, var(--primary)) 85%, #fff);
+  background: color-mix(in srgb, var(--surface) 78%, transparent); padding: 0 4px; border-radius: 3px;
+  pointer-events: none;
+}
+.v28-chart::after { content: 'meta ' attr(data-goal); }
+
+/* ---------- Donut v28 ---------- */
+.donut-center {
+  position: absolute; inset: 23%; z-index: 2; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1px; text-align: center; pointer-events: none;
+}
+.donut-center b { font-size: .68rem; font-family: var(--mono); color: var(--text); line-height: 1.15; }
+.donut-center i { font-size: .5rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-style: normal; }
+
+/* ---------- Preview: ficha e mini gráfico ---------- */
+.ip-spark { position: absolute; right: 10px; bottom: 8px; z-index: 2; display: flex; align-items: flex-end; gap: 3px; height: 30px; }
+.ip-spark i {
+  display: block; width: 4px; border-radius: 2px;
+  background: linear-gradient(180deg, var(--ip-a), color-mix(in srgb, var(--ip-c, var(--ip-b)) 85%, transparent));
+  box-shadow: 0 0 6px color-mix(in srgb, var(--ip-a) 45%, transparent);
+}
+.ip-card:hover .ip-spark i { animation: tpBar 1.2s var(--ease) infinite alternate; }
+.ip-card:hover .ip-spark i:nth-child(2n) { animation-delay: .16s; }
+.ip-card .ip-spark { animation: ipFade .4s var(--ease); }
+@keyframes ipFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Faixa de resumo v28 ---------- */
+.v28-strip {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px;
+  margin-top: 8px; padding: 9px 12px; border-radius: 11px;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--chart-a, var(--primary)) 10%, transparent), transparent 62%), var(--surface-2, rgba(255, 255, 255, .02));
+  border: 1px solid color-mix(in srgb, var(--chart-c, var(--primary)) 22%, transparent);
+}
+.v28-strip-label {
+  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
+  font-size: .55rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: color-mix(in srgb, var(--chart-c, var(--primary)) 80%, #fff);
+}
+.v28-metrics { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; flex: 1 1 240px; min-width: 0; }
+.v28-metric {
+  display: inline-flex; align-items: center; gap: 6px; min-width: 0;
+  font-size: .7rem; color: var(--muted);
+}
+.v28-metric i { font-size: .44rem; color: color-mix(in srgb, var(--chart-a, var(--primary)) 75%, transparent); }
+.v28-metric b {
+  font-family: var(--mono); font-size: .68rem; font-weight: 600; color: var(--text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 230px;
+}
+.v28-strip-action { flex: 0 0 auto; padding: 5px 9px; font-size: .64rem; }
+@media (max-width: 860px) {
+  .v28-strip { padding: 8px 10px; gap: 6px 10px; }
+  .v28-metric b { max-width: 150px; }
+  .v28-strip-action { width: 100%; justify-content: center; }
+}
+body.reduce-motion .ip-card:hover .ip-spark i,
+body.reduce-motion .ip-card .ip-spark { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ip-card:hover .ip-spark i, .ip-card .ip-spark { animation: none !important; }
+}
