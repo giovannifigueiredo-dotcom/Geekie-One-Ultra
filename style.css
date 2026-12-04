@@ -3066,3 +3066,183 @@ body.reduce-motion .ip-card .ip-spark { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .ip-card:hover .ip-spark i, .ip-card .ip-spark { animation: none !important; }
 }
+
+/* ============================================================
+   v29.0.0 — ESTÚDIO DE NOTAS, PLANO POR ABA E TEMAS CÓSMICOS
+   ============================================================ */
+
+/* ---------- 42-A. Temas do Rebirth 12 a 14 ---------- */
+html[data-theme="orion"] {
+  --primary: #fbbf24; --primary-2: #38bdf8; --accent: #fde68a; --violet: #60a5fa; --primary-ink: #1c1203;
+  --chart-a: #fbbf24; --chart-b: #38bdf8; --chart-c: #fde68a; --wall-opacity: .88;
+  --wall-bg:
+    radial-gradient(1.6px 1.6px at 30% 38%, rgba(255, 255, 255, .95), transparent 100%),
+    radial-gradient(1.4px 1.4px at 50% 36%, rgba(255, 255, 255, .85), transparent 100%),
+    radial-gradient(1.5px 1.5px at 70% 40%, rgba(255, 255, 255, .9), transparent 100%),
+    linear-gradient(118deg, transparent 34%, rgba(251, 191, 36, .2) 46%, transparent 58%),
+    radial-gradient(52% 46% at 20% 8%, rgba(251, 191, 36, .36), transparent 70%),
+    radial-gradient(54% 48% at 84% 94%, rgba(56, 189, 248, .32), transparent 72%);
+}
+html[data-theme="wormhole"] {
+  --primary: #7dd3fc; --primary-2: #a78bfa; --accent: #f0abfc; --violet: #c084fc; --primary-ink: #06121f;
+  --chart-a: #7dd3fc; --chart-b: #a78bfa; --chart-c: #f0abfc; --wall-opacity: .9;
+  --wall-bg:
+    repeating-radial-gradient(circle at 50% 52%, rgba(125, 211, 252, .16) 0 2px, transparent 2px 38px),
+    radial-gradient(circle at 50% 52%, rgba(6, 18, 31, .85) 0 8%, rgba(167, 139, 250, .4) 14%, transparent 34%),
+    radial-gradient(48% 42% at 14% 8%, rgba(125, 211, 252, .32), transparent 70%),
+    radial-gradient(52% 46% at 88% 94%, rgba(240, 171, 252, .28), transparent 72%);
+}
+html[data-theme="proto"] {
+  --primary: #fde68a; --primary-2: #fca5a5; --accent: #fcd34d; --violet: #fb923c; --primary-ink: #201405;
+  --chart-a: #fde68a; --chart-b: #fca5a5; --chart-c: #fcd34d; --wall-opacity: .84;
+  --wall-bg:
+    radial-gradient(circle at 50% 56%, rgba(253, 230, 138, .55) 0 5%, rgba(252, 165, 165, .3) 16%, transparent 42%),
+    repeating-conic-gradient(from 0deg at 50% 56%, rgba(252, 211, 77, .12) 0 3deg, transparent 3deg 24deg),
+    radial-gradient(48% 42% at 16% 6%, rgba(251, 146, 60, .34), transparent 70%),
+    radial-gradient(52% 46% at 84% 92%, rgba(252, 165, 165, .28), transparent 72%);
+}
+
+/* ---------- 42-B. Plano recomendado por aba ---------- */
+.v29-plan {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin: 8px 0 0; padding: 9px 12px; border-radius: 11px;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--chart-b, var(--primary)) 12%, transparent), transparent 68%), var(--surface-2, rgba(255, 255, 255, .02));
+  border: 1px dashed color-mix(in srgb, var(--chart-c, var(--primary)) 32%, transparent);
+}
+.v29-plan[hidden] { display: none; }
+.v29-plan-icon {
+  flex: 0 0 auto; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 9px;
+  color: var(--chart-c, var(--primary));
+  background: color-mix(in srgb, var(--chart-a, var(--primary)) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--chart-a, var(--primary)) 28%, transparent);
+}
+.v29-plan-text { display: flex; flex-direction: column; gap: 1px; flex: 1 1 260px; min-width: 0; }
+.v29-plan-text b {
+  font-size: .54rem; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700;
+  color: color-mix(in srgb, var(--chart-c, var(--primary)) 82%, #fff);
+}
+.v29-plan-text span { font-size: .74rem; color: var(--muted); }
+.v29-plan-actions { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.v29-plan-actions .btn { padding: 5px 9px; font-size: .64rem; }
+@media (max-width: 860px) {
+  .v29-plan { padding: 8px 10px; }
+  .v29-plan-actions { width: 100%; }
+  .v29-plan-actions .btn:first-child { flex: 1; justify-content: center; }
+}
+
+/* ---------- 42-C. Gráficos com legenda e paleta tripla ---------- */
+.v29-chart-stats {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px;
+  margin: 0 0 6px; padding: 7px 10px; border-radius: 9px;
+  background: color-mix(in srgb, var(--v29-a, var(--primary)) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--v29-c, var(--primary)) 20%, transparent);
+}
+.v29-chart-stat { display: inline-flex; align-items: baseline; gap: 5px; font-size: .68rem; color: var(--muted); }
+.v29-chart-stat i { font-size: .54rem; color: color-mix(in srgb, var(--v29-b, var(--primary)) 80%, transparent); }
+.v29-chart-stat b {
+  font-family: var(--mono); font-size: .7rem; font-weight: 600; color: var(--text);
+  background: linear-gradient(90deg, var(--v29-a, var(--primary)), var(--v29-c, var(--v29-b, var(--primary))));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.v29-chart-stat small { font-size: .54rem; letter-spacing: .8px; text-transform: uppercase; }
+@media (max-width: 620px) { .v29-chart-stat small { display: none; } }
+
+/* ---------- 42-D. Estúdio de notas ---------- */
+.note-studio {
+  display: flex; flex-direction: column; gap: 9px;
+  padding: 10px; margin: 8px 0; border-radius: 12px;
+  background: color-mix(in srgb, var(--surface-3, rgba(255, 255, 255, .03)) 70%, transparent);
+  border: 1px solid var(--line);
+}
+.note-studio-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.note-studio-label {
+  display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto;
+  font-size: .56rem; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase;
+  color: color-mix(in srgb, var(--primary) 78%, #fff);
+}
+.note-presets { display: flex; flex-wrap: wrap; gap: 5px; }
+.note-presets .chip { padding: 4px 9px; font-size: .64rem; }
+.note-studio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; align-items: end; }
+.note-studio-grid .field.compact { display: flex; flex-direction: column; gap: 3px; }
+.note-studio-grid .field.compact > span { font-size: .6rem; color: var(--muted); letter-spacing: .4px; }
+.note-studio-grid .field.compact > span b { color: var(--primary); font-family: var(--mono); }
+.note-studio-grid select.input { font-size: .72rem; padding: 5px 7px; }
+.note-studio-grid input[type="range"] { width: 100%; accent-color: var(--primary); }
+.note-goal { display: flex; flex-direction: column; gap: 4px; }
+.note-goal-text { font-size: .66rem; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
+.note-goal-text i { color: var(--primary); }
+.note-goal-bar { height: 5px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--line) 60%, transparent); }
+.note-goal-bar span {
+  display: block; height: 100%; border-radius: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-2));
+  transition: width var(--t-med, .3s) var(--ease, ease);
+}
+.note-goal.done .note-goal-text { color: var(--primary); }
+.note-goal.done .note-goal-bar span { background: linear-gradient(90deg, var(--gold, #fbbf24), var(--primary)); }
+
+/* Previews personalizadas da nota */
+.note-preview {
+  margin-top: 10px; padding: 10px; border-radius: 11px;
+  background: color-mix(in srgb, var(--surface-3, rgba(255, 255, 255, .03)) 72%, transparent);
+  border: 1px solid var(--line);
+  display: flex; flex-direction: column; gap: 6px;
+}
+.note-preview-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  font-size: .58rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
+  color: color-mix(in srgb, var(--primary) 80%, #fff);
+}
+.note-preview-head .badge { font-size: .56rem; letter-spacing: .4px; text-transform: none; }
+.note-preview-body { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.note-preview-title { font-size: .78rem; font-weight: 600; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-preview-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.note-preview-stats span {
+  display: flex; flex-direction: column; gap: 1px; padding: 5px 6px; border-radius: 8px;
+  background: color-mix(in srgb, var(--primary) 7%, transparent);
+  border: 1px solid color-mix(in srgb, var(--primary) 16%, transparent);
+}
+.note-preview-stats b { font-family: var(--mono); font-size: .7rem; color: var(--text); }
+.note-preview-stats i { font-size: .5rem; font-style: normal; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+.note-preview-snippet { font-size: .68rem; color: var(--muted); line-height: 1.45; margin: 0; }
+.note-outline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; max-height: 160px; overflow-y: auto; }
+.note-outline-title { font-size: .52rem; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.note-outline-empty { font-size: .64rem; color: var(--muted); }
+.note-outline-item {
+  width: 100%; text-align: left; background: transparent; border: 0; cursor: pointer;
+  font-size: .66rem; color: var(--muted); padding: 3px 4px; border-radius: 5px;
+  display: flex; align-items: center; gap: 5px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.note-outline-item:hover, .note-outline-item:focus-visible { color: var(--text); background: color-mix(in srgb, var(--primary) 12%, transparent); }
+.note-outline-item i { font-size: .5rem; color: var(--primary); }
+
+/* Temas do bloco de notas */
+textarea.notes-area[data-note-theme] { transition: background var(--t-med, .3s), color var(--t-med, .3s), border-color var(--t-med, .3s); }
+textarea.notes-area[data-note-theme="paper"] { background: #f7f3e8; color: #2b2417; border-color: #ded3bb; }
+textarea.notes-area[data-note-theme="paper"]::placeholder { color: #94886f; }
+textarea.notes-area[data-note-theme="dark"] { background: #0b0f18; color: #e6edf7; border-color: #1e293b; }
+textarea.notes-area[data-note-theme="sepia"] { background: #f3e3c8; color: #3a2a17; border-color: #d8c3a0; }
+textarea.notes-area[data-note-theme="sepia"]::placeholder { color: #91795a; }
+textarea.notes-area[data-note-theme="grid"] {
+  background-color: #0e1420; color: #e2e8f0; border-color: #22314a;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(148, 163, 184, .14) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, rgba(148, 163, 184, .14) 0 1px, transparent 1px 24px);
+  background-position: 0 0;
+}
+textarea.notes-area[data-note-theme="dots"] {
+  background-color: #101722; color: #e2e8f0; border-color: #24344b;
+  background-image: radial-gradient(rgba(148, 163, 184, .35) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Modo foco da aba Notas */
+#page-notes.note-focus .notes-side { display: none; }
+#page-notes.note-focus .split { grid-template-columns: minmax(0, 1fr); }
+#page-notes.note-focus .notes-area { min-height: 58vh; }
+#noteFocusBtn.active, #noteFocusBtn[aria-pressed="true"] { color: var(--primary); border-color: color-mix(in srgb, var(--primary) 45%, transparent); }
+@media (max-width: 860px) {
+  .note-preview-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .note-studio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+body.reduce-motion .note-goal-bar span, body.reduce-motion textarea.notes-area[data-note-theme] { transition: none !important; }

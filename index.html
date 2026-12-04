@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Geekie Study Hub v28.0 — cockpit de estudos offline com foco, estatísticas ao vivo, metas, flashcards, quiz, progressão, Rebirth com foguete, favoritos, wallpapers por tema, previews animados de itens, radar por aba, central administrativa restrita e ferramentas.">
-<title>Geekie Study Hub v28.0.0</title>
+<title>Geekie Study Hub v29.0.0</title>
 <link rel="icon" id="pageIcon" href="https://i.postimg.cc/gcHHYqtC/fire-geekie.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&family=Orbitron:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=28.0.0">
+<link rel="stylesheet" href="style.css?v=29.0.0">
 </head>
 <body>
 
@@ -24,7 +24,7 @@
       </span>
       <div>
         <strong>Geekie Study Hub</strong>
-        <span class="login-version">v28.0.0 · offline first</span>
+        <span class="login-version">v29.0.0 · offline first</span>
       </div>
     </div>
     <h1 class="login-title" id="loginTitle">Acesse seu cockpit de estudos</h1>
@@ -99,10 +99,10 @@
     </label>
     <nav class="nav" id="navGroups" aria-label="Abas do hub"></nav>
     <div class="sidebar-foot">
-      <button class="nav-action nav-shortcut" type="button" id="navDevlogRecentBtn" title="Últimas 3 do Dev Log (Ctrl+Shift+D)" aria-label="Abrir as 3 últimas do Dev Log (Ctrl+Shift+D)"><i class="fa-solid fa-clock-rotate-left"></i><span class="nav-action-text">Últimas 3 do Dev Log</span> <kbd>Ctrl Shift D</kbd></button>
+      <button class="nav-action nav-shortcut" type="button" id="navDevlogRecentBtn" title="Últimas 3 do Dev Log · v29.0.0 (Ctrl+Shift+D)" aria-label="Abrir as 3 últimas do Dev Log (Ctrl+Shift+D)"><i class="fa-solid fa-clock-rotate-left"></i><span class="nav-action-text">Últimas 3 · v29</span> <kbd>Ctrl Shift D</kbd></button>
       <button class="nav-action" type="button" id="fabTutorialBtn" title="Rever tutorial" aria-label="Rever tutorial"><i class="fa-solid fa-circle-question"></i><span class="nav-action-text">Rever tutorial</span></button>
       <button class="nav-action" type="button" id="navPaletteBtn" title="Comandos (Ctrl+K)" aria-label="Abrir a paleta de comandos (Ctrl+K)"><i class="fa-solid fa-terminal"></i><span class="nav-action-text">Comandos</span> <kbd>Ctrl K</kbd></button>
-      <span class="sidebar-version" id="sidebarVersion">v28.0.0</span>
+      <span class="sidebar-version" id="sidebarVersion">v29.0.0</span>
     </div>
   </aside>
 
@@ -289,13 +289,60 @@
             <label class="search-field compact"><i class="fa-solid fa-magnifying-glass"></i>
               <input type="search" id="noteSearch" placeholder="Buscar…" aria-label="Buscar anotação"></label>
             <div class="notes-list" id="noteList"></div>
+            <div class="note-preview" id="notePreviewCard">
+              <div class="note-preview-head"><span><i class="fa-solid fa-eye"></i> Ficha da nota</span>
+                <span class="badge" id="noteReadingTime">0 min</span></div>
+              <div class="note-preview-body" id="notePreviewBody">Selecione ou crie uma nota para ver a ficha.</div>
+              <ol class="note-outline" id="noteOutline"></ol>
+            </div>
+            <p class="hint"><i class="fa-solid fa-lightbulb"></i> A ficha mostra palavras, tempo de leitura e o sumário da nota aberta.</p>
           </aside>
           <article class="card notes-main">
             <div class="toolbar">
               <input type="text" id="noteTitleInput" class="input" maxlength="70" placeholder="Título da anotação">
+              <button class="btn btn-icon" id="noteFocusBtn" type="button" title="Modo foco" aria-label="Modo foco" aria-pressed="false"><i class="fa-solid fa-magnifying-glass-plus"></i></button>
               <button class="btn btn-icon" id="notePinBtn" type="button" title="Fixar" aria-label="Fixar anotação"><i class="fa-solid fa-thumbtack"></i></button>
             </div>
             <input type="text" id="noteTagsInput" class="input" maxlength="120" placeholder="Tags separadas por vírgula (ex.: biologia, prova)">
+            <div class="note-studio" id="noteStudio">
+              <div class="note-studio-row">
+                <span class="note-studio-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Presets de estudo</span>
+                <div class="chips note-presets" id="notePresets">
+                  <button class="chip" type="button" data-note-preset="mindmap">Mapa mental</button>
+                  <button class="chip" type="button" data-note-preset="cornell">Cornell</button>
+                  <button class="chip" type="button" data-note-preset="summary">Resumo</button>
+                  <button class="chip" type="button" data-note-preset="feynman">Feynman</button>
+                  <button class="chip" type="button" data-note-preset="review">Revisão</button>
+                  <button class="chip" type="button" data-note-preset="flash">Flashcards</button>
+                </div>
+              </div>
+              <div class="note-studio-row note-studio-grid">
+                <label class="field compact"><span>Tema do bloco</span>
+                  <select id="noteThemeSel" class="input" aria-label="Tema do bloco de notas">
+                    <option value="paper">Papel</option>
+                    <option value="dark">Escuro</option>
+                    <option value="sepia">Sépia</option>
+                    <option value="grid">Grade</option>
+                    <option value="dots">Pontilhado</option>
+                  </select></label>
+                <label class="field compact"><span>Fonte</span>
+                  <select id="noteFontSel" class="input" aria-label="Fonte da nota">
+                    <option value="mono">Monoespaçada</option>
+                    <option value="sans">Sem serifa</option>
+                    <option value="serif">Com serifa</option>
+                    <option value="hand">Manuscrita</option>
+                    <option value="condensed">Condensada</option>
+                  </select></label>
+                <label class="field compact"><span>Tamanho <b id="noteFontSizeLabel">15</b>px</span>
+                  <input type="range" id="noteFontSize" min="12" max="24" step="1" value="15" aria-label="Tamanho da fonte da nota"></label>
+                <label class="field compact"><span>Meta diária (palavras)</span>
+                  <input type="number" id="noteGoalInput" class="input" min="0" max="5000" step="50" value="300"></label>
+              </div>
+              <div class="note-goal">
+                <span class="note-goal-text" id="noteGoalText"><i class="fa-solid fa-pen-fancy"></i> 0 de 300 palavras hoje</span>
+                <div class="progress note-goal-bar"><span id="noteGoalBar" style="width:0%"></span></div>
+              </div>
+            </div>
             <textarea id="noteContentInput" class="textarea notes-area" placeholder="Resumos, fórmulas, dúvidas…"></textarea>
             <div class="toolbar toolbar-between">
               <span class="status-text" id="noteStatus">Nenhuma anotação selecionada</span>
@@ -931,7 +978,7 @@
         <div class="grid grid-2 grid-top">
           <article class="card">
             <div class="card-head"><h3><i class="fa-solid fa-pen-nib"></i> Título da página</h3></div>
-            <div class="title-preview" id="titlePreview">Geekie Study Hub v28.0.0</div>
+            <div class="title-preview" id="titlePreview">Geekie Study Hub v29.0.0</div>
             <label class="field"><span>Texto</span><input type="text" id="titleTextInput" class="input" maxlength="60"></label>
             <div class="toolbar">
               <select id="titleFontSelect" aria-label="Fonte"></select>
@@ -1030,9 +1077,9 @@
           <div class="card-head"><h3><i class="fa-solid fa-clock-rotate-left"></i> Dev Log</h3>
             <div class="row">
               <button class="btn btn-secondary btn-sm" id="devlogRecentBtn" type="button" data-fx="lift"><i class="fa-solid fa-layer-group"></i> Últimas 3 <kbd>Ctrl Shift D</kbd></button>
-              <span class="badge" id="devlogBuild">v28.0.0</span>
+              <span class="badge" id="devlogBuild">v29.0.0</span>
             </div></div>
-          <p class="hint">Registro de alterações do hub. A v28.0.0 levou o Rebirth a onze ciclos (Via Láctea, Multiverso e Hiperespaço), com tema, título e pet exclusivos em cada um, e reformulou os previews de item, os gráficos por tema e a interface da Loja. Todas as 29 abas ganharam uma faixa de resumo com três indicadores ao vivo e uma terceira ação contextual, além dos cinco códigos novos. A v27 trouxe Eclipse, Andrômeda e Big Bang; a v26, a aba Rebirth com foguete. O atalho <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> abre as três últimas; <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> vai direto ao Rebirth. O README guarda o restante.</p>
+          <p class="hint">Registro de alterações do hub. A v29.0.0 transformou as Notas em um estúdio de escrita: seis presets de estudo (mapa mental, Cornell, resumo, Feynman, plano de revisão e cartões), fontes e tamanhos próprios, cinco temas de bloco, ficha da nota com sumário, meta diária de palavras e modo foco. O Rebirth foi a quatorze ciclos com Órion, Buraco de Minhoca e Proto-Universo, cada um com tema, título e pet exclusivos, e entraram cinco códigos novos (42 no total). Todas as 29 abas ganharam uma barra de plano com a próxima ação recomendada, e os gráficos passaram a usar as três cores do tema. A v28 levou o Rebirth a onze ciclos; a v27 trouxe Eclipse, Andrômeda e Big Bang. O atalho <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> abre as três últimas; <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> vai direto ao Rebirth. O README guarda o restante.</p>
           <div class="toolbar">
             <div class="chips" id="devlogFilters">
               <button class="chip active" type="button" data-filter="all">Tudo</button>
@@ -1102,7 +1149,7 @@
       <span class="devlog-recent-icon" aria-hidden="true"><i class="fa-solid fa-clock-rotate-left"></i></span>
       <div>
         <h3 id="devlogRecentTitle">Últimas atualizações</h3>
-        <p>As três entradas mais recentes · copie o resumo ou baixe o Dev Log.</p>
+        <p>As três entradas mais recentes · v29.0.0 no topo · copie o resumo ou baixe o Dev Log.</p>
       </div>
       <button class="btn btn-icon btn-ghost" id="devlogRecentClose" type="button" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
     </header>
@@ -1196,13 +1243,13 @@
 
 <div class="overlay" id="whatsNewOverlay" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="whatsNewTitle">
-    <div class="card-head"><h3 id="whatsNewTitle"><i class="fa-solid fa-wand-magic-sparkles"></i> Novidades da v28.0.0</h3>
+    <div class="card-head"><h3 id="whatsNewTitle"><i class="fa-solid fa-wand-magic-sparkles"></i> Novidades da v29.0.0</h3>
       <button class="btn btn-icon btn-ghost" id="whatsNewClose" type="button" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button></div>
     <ul class="whatsnew-list" id="whatsNewList"></ul>
     <button class="btn btn-primary btn-block" id="whatsNewStart" type="button">Começar a explorar</button>
   </div>
 </div>
 
-<script src="script.js?v=28.0.0"></script>
+<script src="script.js?v=29.0.0"></script>
 </body>
 </html>

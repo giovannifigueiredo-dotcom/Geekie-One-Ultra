@@ -2,7 +2,7 @@
 
 Hub de estudos em **3 arquivos** (HTML, CSS e JS), sem build e sem dependências locais — só os ícones e as fontes vêm de CDN.
 
-Versão atual: **v28.0.0**
+Versão atual: **v29.0.0**
 
 ```
 index.html
@@ -49,6 +49,57 @@ python3 -m http.server 3000
 ```
 
 Login: crie uma conta local, entre com ela ou clique em **Entrar como convidado**. Nada é enviado para servidor.
+
+---
+
+## O que mudou na v29.0.0
+
+### 1. Notas viram um estúdio de escrita
+
+- **Seis presets de estudo** montam a estrutura da nota com um clique: mapa mental, Cornell, resumo progressivo, explicação Feynman, plano de revisão (24h / 7 dias / 30 dias) e cartões de flashcard. O preset preenche título e tags quando ainda estão vazios.
+- **Fontes personalizadas:** monoespaçada, sem serifa, com serifa, manuscrita e condensada, com tamanho de **12 a 24 px** — a preferência vale só para o bloco de notas, não muda a fonte do hub.
+- **Cinco temas de bloco:** papel, escuro, sépia, grade e pontilhado, cada um com contraste próprio para leitura longa.
+- **Ficha da nota** na coluna lateral: palavras, caracteres, tempo estimado de leitura, número de tags, trecho inicial e as tags da nota aberta.
+- **Sumário automático:** lista títulos, tópicos e itens numerados da nota e leva ao trecho com um clique.
+- **Meta diária de escrita:** define de 0 a 5.000 palavras, acompanha o total escrito hoje em barra de progresso e avisa quando a meta é batida. O total fica guardado por dia em `noteWords`.
+- **Modo foco:** esconde a lista lateral e deixa só o texto; `Esc` volta ao normal.
+- **Duas conquistas novas:** meta diária de escrita batida e três presets de estúdio usados (a trilha passa a **21 conquistas**).
+
+### 2. Rebirth vai a quatorze ciclos
+
+| Ciclo | XP exigido | Tema | Título | Pet |
+| --- | --- | --- | --- | --- |
+| **12 · Órion** | 260.000 | Cinturão de Órion | Guardião de Órion | ✴️ Fóton |
+| **13 · Buraco de Minhoca** | 340.000 | Buraco de Minhoca | Dobrador Espacial | 🌌 Vórtice |
+| **14 · Proto-Universo** | 450.000 | Proto-Universo | Semente Primordial | 🔮 Gênesis |
+
+- O multiplicador permanente passa a chegar a **x5,2** (14 × +30%) em XP e moedas.
+- Fóton, Vórtice e Gênesis rendem **126, 145 e 165 moedas por tick** antes do multiplicador.
+- Cada ciclo continua entregando **tema, título e pet exclusivos**, liberados só depois do renascimento correspondente; o progresso salvo segue válido.
+- Os cards, o histórico, a pílula da topbar e a coleção cósmica passam a falar em **14 renascimentos**.
+
+### 3. Previews mais completos e gráficos com paleta tripla
+
+- **Tema:** novas linhas com o **padrão do wallpaper** (estelar, orbital, veludo, corte de luz, pétalas ou radial) e a ficha do tema (em uso, arquivado ou à venda).
+- **Pet:** linha de **última alimentação** (há quantos minutos) e **XP total** com o nível.
+- **Título:** linha de **raridade** (cósmica exclusiva ou comum por XP).
+- **Rebirth:** linha com o **multiplicador após aquele ciclo** (x1,3 a x5,2).
+- Os **25 temas** usam paleta de três cores nos gráficos, no donut e nos cards da Loja.
+- O gráfico de foco ganhou uma **legenda acima das barras** com total, média, melhor dia e nome da paleta ativa do tema.
+
+### 4. Plano recomendado em todas as 29 abas
+
+- Cada aba recebeu uma **barra de plano** com a próxima ação calculada a partir do seu progresso real: metas atrasadas, revisões devidas, meta diária de escrita, próximo ciclo de Rebirth, códigos ativos, pet equipado e assim por diante.
+- O botão **Fazer agora** leva à aba certa e foca o campo principal; o **×** dispensa o plano apenas por hoje (lista guardada em `v29Dismissed`).
+- O plano é recalculado ao trocar de aba e quando a topbar é repintada.
+- Dois comandos novos: **`plano`** (recomendação da aba atual) e **`estudio`** (resumo do estúdio de notas). O terminal passa a **40 comandos**.
+
+### 5. Cinco códigos, Dev Log e README
+
+- Entram `ORION29`, `MINHOCA29`, `PROTO29`, `ESTUDIO29` e `SUPREMO29`; o catálogo vai a **42 códigos públicos**.
+- Nenhum código libera tema, título ou pet de Rebirth.
+- O Dev Log recebeu **5 entradas v29.0.0**; o atalho `Ctrl+Shift+D` abre direto nas novidades da v29 e o cartão de novidades mostra os itens da versão.
+- Este README foi atualizado com o estúdio de notas, os quatorze ciclos, os previews, o plano por aba e a tabela de códigos.
 
 ---
 
@@ -391,7 +442,7 @@ Cada aba recebeu uma barra de **Ações rápidas** no fim da página, com atalho
 | **Loja** | Seção de boosts com status ativo e botão de estender |
 | **Títulos** | Níveis Ascendido e Lenda Eterna (12 títulos) |
 | **Pets** | Nível por XP (alimentar e sessões), +15% de renda por nível e 2 pets novos |
-| **Trilha** | 5 marcos e 6 conquistas novas (15 marcos, 19 conquistas) |
+| **Trilha** | 5 marcos e 6 conquistas novas, mais as duas do estúdio de notas (15 marcos, 21 conquistas) |
 | **Clicker** | 6 melhorias, críticos, núcleo dourado, talentos, marcos e mais trocas |
 | **Recompensas** | Três códigos v23: `BAU23`, `SEMANA23` e `IMORTAL23` |
 | **Notas** | Estatísticas de escrita (notas, palavras, tags e fixadas) |
@@ -456,14 +507,14 @@ Todas as 29 abas têm **Ações rápidas** (v24), um **radar contextual** (v25) 
 | **Diário** | Entrada por dia com rascunho automático, humor, busca, resumo de humor e exportação markdown |
 | **Chat IA** | Tutor local com modos, matéria, resposta progressiva, ações por mensagem e filtro da conversa |
 | **Comandos** | Terminal com 35 comandos, autocomplete, histórico e ajuda |
-| **Loja** | **Vinte e dois temas** com wallpaper e paleta de três cores, mini gráfico, favoritos, dois boosts consumíveis, preview completo e **cartão flutuante animado** |
+| **Loja** | **Vinte e cinco temas** com wallpaper e paleta de três cores, mini gráfico, favoritos, dois boosts consumíveis, preview completo e **cartão flutuante animado** |
 | **Títulos** | Doze títulos por XP + **onze títulos de Rebirth**, filtro Rebirth, favoritos e **preview com origem, requisito e progresso** |
 | **Pets** | Sete pets comuns + **onze pets de Rebirth**, adoção, energia, alimentação, nível, renda passiva com multiplicador, favoritos e **preview completo** |
 | **Trilha** | Doze níveis, quinze marcos resgatáveis e dezenove conquistas, com **preview de progresso e recompensas** |
 | **Rebirth** | Onze ciclos, botão com confirmação, animação de foguete, multiplicador permanente, reset só de XP/moedas, coleção cósmica, conteúdo exclusivo e histórico |
 | **Clicker** | Núcleo 3.0 com doze melhorias, combo, críticos, núcleo dourado, talentos, cinco trocas, marcos, prestígio e renda offline |
 | **Recompensas** | **Trinta e sete** códigos com status, expiração, histórico, cópia por cartão, **preview de prêmios**, energia de núcleo e códigos personalizados fora do catálogo público |
-| **Notas** | Busca, tags, autosave, fixar, duplicar, contagem de palavras, estatísticas e exportação `.md` |
+| **Notas** | Busca, tags, autosave, fixar, duplicar, contagem de palavras, estatísticas e exportação `.md`, mais o **estúdio v29**: seis presets de estudo, cinco fontes com tamanho ajustável, cinco temas de bloco, ficha da nota com sumário, meta diária de escrita e modo foco |
 | **Sons ambiente** | Seis camadas (chuva, ruído, ondas, lareira, vento, café), cinco presets, volume geral e timer |
 | **Som de teclado** | Sete estilos, volume e campo de teste |
 | **Calculadora** | Teclado completo, memória M+/MR/MC, histórico persistido, √, x², π, ± e cópia |
@@ -522,7 +573,7 @@ Cada subida de nível rende **15 + nível × 10 moedas**; a cada três níveis, 
 
 ## Comandos
 
-Digite `ajuda` para listar, ou `ajuda <comando>` para detalhar. São **38 comandos**.
+Digite `ajuda` para listar, ou `ajuda <comando>` para detalhar. São **40 comandos**.
 
 | Comando | O que faz |
 | --- | --- |
@@ -552,9 +603,11 @@ Digite `ajuda` para listar, ou `ajuda <comando>` para detalhar. São **38 comand
 | `rebirth` | Abre o Rebirth e mostra ciclo, XP e multiplicador |
 | `favoritos` | Abre a Loja no filtro de favoritos |
 | `wallpaper` | Mostra o wallpaper e a paleta do tema equipado |
-| `resumo` | Mostra o resumo v28 da aba atual |
+| `resumo` | Mostra o resumo da aba atual |
 | `reliquias` | Lista tema, título e pet de cada ciclo de Rebirth |
-| `v28` | Resume as novidades da versão atual |
+| `plano` | Mostra o plano recomendado para a aba atual |
+| `estudio` | Resume o estúdio de notas (meta, tema, fonte e presets) |
+| `v28` | Resume as novidades da v28 |
 | `zen` / `animacoes on\|off` | Modo Zen e preferência de movimento |
 | `data` / `sobre` | Data/hora e informações da versão |
 | `perfil` / `conquistas` | Resumo do perfil e conquistas |
@@ -602,8 +655,13 @@ Digite `ajuda` para listar, ou `ajuda <comando>` para detalhar. São **38 comand
 | `HIPER28` | +1.250 moedas, +1.000 XP e 30.000 ⚡ | 31/12/2029 |
 | `COSMOS28` | +1.600 moedas, +1.400 XP e tema Pôr do Sol | 30/06/2030 |
 | `ETERNO28` | +2.000 moedas, +2.000 XP e 3 escudos | 30/06/2030 |
+| `ORION29` | +2.200 moedas, +2.100 XP e 40.000 ⚡ | 31/12/2030 |
+| `MINHOCA29` | +2.400 moedas, +2.300 XP e 2 escudos | 31/12/2030 |
+| `PROTO29` | +2.600 moedas, +2.500 XP e 55.000 ⚡ | 30/06/2031 |
+| `ESTUDIO29` | +2.800 moedas, +2.700 XP, tema Galáxia e 1 escudo | 30/06/2031 |
+| `SUPREMO29` | +3.500 moedas, +3.500 XP e 3 escudos | 31/12/2031 |
 
-São **37 códigos públicos**. Um resgate por conta, sem diferenciar maiúsculas, com expiração validada na data local. Códigos personalizados criados na central **não aparecem nesta tabela nem no catálogo público**; só podem ser resgatados por quem souber o texto e são removíveis na seção **Códigos**.
+São **42 códigos públicos**. Um resgate por conta, sem diferenciar maiúsculas, com expiração validada na data local. Códigos personalizados criados na central **não aparecem nesta tabela nem no catálogo público**; só podem ser resgatados por quem souber o texto e são removíveis na seção **Códigos**.
 
 ## Atalhos
 
@@ -630,7 +688,8 @@ São **37 códigos públicos**. Um resgate por conta, sem diferenciar maiúscula
 - Progresso em `localStorage`, chave **`geekieHubState_v22`** — a mesma das versões anteriores, para ninguém perder progresso.
 - Campos novos da v23: `boosts`, `dailyChest`, `weeklyStats`, `weeklyClaims`, `subjectLog`, `petXp`, `chestsOpened`, `boostsBought`, `boostsUsed` e, dentro de `clicker`, `talents`, `milestones`, `goldUntil`, `goldNext`, `goldSeen` e `crits`.
 - Campos novos da v24: `portalZoom`, `adminCodeHash`, `adminLog`, `customCodes` e `adminRailCollapsed`. O hash do código root é mesclado sem revelar o texto; a sessão administrativa usa `sessionStorage` (chave `geekieAdminArmed_v24`) e cai ao fechar a aba.
-- Campos novos da v26: `rebirths`, `rebirthLog`, `rebirthBest` e `favs` (com `themes`, `pets`, `titles`). A migração normaliza os tipos, limita `rebirths` a 0–5 e preserva o progresso anterior na mesma chave.
+- Campos novos da v26: `rebirths`, `rebirthLog`, `rebirthBest` e `favs` (com `themes`, `pets`, `titles`). A migração normaliza os tipos e preserva o progresso anterior na mesma chave.
+- Campos novos da v29: `notePrefs` (tema do bloco, fonte, tamanho e meta diária), `noteWords` (palavras escritas por dia), `notePresets`, `noteBlockThemes` e `v29Dismissed` (planos dispensados por dia). `rebirths` é limitado a 0–14.
 - A v25 não criou campos novos: os previews, o radar e as ações em lote usam os mesmos dados da v24, na mesma chave, sem migração destrutiva.
 - **Migração automática**: o estado antigo é mesclado com os padrões; `geekieHubState_v20` e `geekieHubState_v194` continuam aceitos.
 - O clicker guarda `lifetime`, `prestige`, `autoExchange`, `buyAmount`, `lastSeen`, `comboBest`, `exchanges`, `talents`, `milestones` e os campos do núcleo dourado.
@@ -679,8 +738,26 @@ São **37 códigos públicos**. Um resgate por conta, sem diferenciar maiúscula
 | **39-G–39-H** | Estilos de wallpaper, favoritos, cards, Rebirth, foguete, responsivo e movimento reduzido |
 | **39-I** | **Coleção cósmica v27**, badge do multiplicador em todas as abas, comandos `ciclo`/`colecao` e init v27 |
 | **40-A–40-D** | **v28**: métricas reais por aba, faixa de resumo com terceira ação, gráfico de foco com meta/média/valores, donut com total, comandos `resumo`/`reliquias`/`v28` e init v28 |
+| **41-A** | **Estúdio de notas v29**: presets de estudo, fontes, tamanhos, temas de bloco, ficha, sumário, meta diária, modo foco, contagem de palavras escritas e wrappers de `renderNotes`/`saveNote` |
+| **41-B** | **Plano por aba v29**: recomendação calculada nas 29 abas, dispensar por dia e ações |
+| **41-C–41-D** | **Gráficos v29** (legenda de total/média/melhor dia/paleta), comandos `plano`/`estudio` e init v29 |
 
 ## Últimas atualizações
+
+### v29.0.0 — Notas viram estúdio de escrita
+Seis presets de estudo, cinco fontes, tamanho de 12 a 24 px, cinco temas de bloco, ficha da nota com sumário, meta diária de palavras e modo foco — tudo salvo na mesma chave, sem mudar a aparência do hub.
+
+### v29.0.0 — Rebirth em quatorze ciclos
+Órion (260.000 XP), Buraco de Minhoca (340.000 XP) e Proto-Universo (450.000 XP) entram na escada com tema, título e pet exclusivos. O multiplicador permanente chega a x5,2.
+
+### v29.0.0 — Plano recomendado nas 29 abas
+Cada aba mostra a próxima ação calculada do seu progresso, com botão para executar e opção de dispensar por hoje; comandos `plano` e `estudio` incluídos.
+
+### v29.0.0 — Previews e gráficos mais completos
+Padrão do wallpaper, última alimentação do pet, XP total, raridade do título e multiplicador do ciclo; legenda de total, média, melhor dia e paleta no gráfico.
+
+### v29.0.0 — Cinco códigos novos
+`ORION29`, `MINHOCA29`, `PROTO29`, `ESTUDIO29` e `SUPREMO29`; catálogo com 42 códigos públicos, sem liberar conteúdo de Rebirth.
 
 ### v28.0.0 — Rebirth em onze ciclos
 Via Láctea (105.000 XP), Multiverso (145.000 XP) e Hiperespaço (200.000 XP) entram na escada, cada um com tema, título e pet exclusivos. O multiplicador permanente chega a x4,3.
@@ -811,7 +888,10 @@ Spotlight, magnético, ripple, glow pulsante, borda gradiente, pulso no danger e
 - Os temas, títulos e pets de Rebirth não aparecem em códigos promocionais; a única forma de obtê-los é renascer no ciclo correspondente.
 - A faixa de resumo v28 lê o estado a cada 20 s e a cada repintura da topbar; números que dependem do relógio (como o timer do Pomodoro) podem levar até 20 s para refletir uma mudança feita fora do hub.
 - A linha de média e os valores das barras usam a mesma escala do gráfico (mínimo de 60 min); com semanas muito cheias, a meta e a média ficam próximas da base.
-- O multiplicador de Rebirth é linear (+30% por ciclo, até +330% com os onze ciclos) e se soma multiplicativamente ao foguinho, aos boosts e aos talentos — por isso os números podem crescer rápido no fim da coleção.
+- O multiplicador de Rebirth é linear (+30% por ciclo, até +390% com os quatorze ciclos) e se soma multiplicativamente ao foguinho, aos boosts e aos talentos — por isso os números podem crescer rápido no fim da coleção.
 - Wallpapers usam `background` em camadas e `color-mix`; navegadores muito antigos mostram apenas o gradiente base, sem quebrar o layout.
 - A animação do foguete respeita `prefers-reduced-motion` e a preferência interna de movimento; nesse modo ela dura menos de 1,5 s e mantém o reset e o feedback.
 - Favoritos ficam no `localStorage` (chave `geekieHubState_v22`); limpar os dados do navegador apaga a lista junto com o progresso.
+- A meta diária de escrita só conta palavras **salvas** (autosave de 700 ms no editor); colar um texto enorme e sair antes do autosave pode não somar o total.
+- Os temas de bloco, a fonte e o tamanho das Notas são preferências locais do editor: valem para todas as notas daquela conta, não por nota.
+- O modo foco usa `Esc` para sair e não persiste entre recarregamentos, para não esconder a lista sem aviso.

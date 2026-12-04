@@ -97,9 +97,9 @@ function fxAudioCtxGet() {
 }
 
 /* ============ 2. ESTADO ============ */
-const VERSION = 'v28.0.0';
+const VERSION = 'v29.0.0';
 /* Limite lido antes de REBIRTH_TIERS existir; precisa bater com a lista de ciclos. */
-const REBIRTH_MAX = 11;
+const REBIRTH_MAX = 14;
 const STORAGE_KEY = 'geekieHubState_v22';
 const LEGACY_KEYS = ['geekieHubState_v20', 'geekieHubState_v194'];
 /* Contas continuam na mesma chave: trocar de versão não desloga ninguém. */
@@ -110,13 +110,15 @@ const SEEN_KEY = 'geekieHubSeenVersion_v22';
 const DEFAULT_STATE = {
   session: null,
   xp: 0, coins: 25, title: 'Novato',
-  pageTitle: 'Geekie Study Hub v28.0.0', font: 'Poppins', icon: 'fa-graduation-cap',
+  pageTitle: 'Geekie Study Hub v29.0.0', font: 'Poppins', icon: 'fa-graduation-cap',
   themesOwned: ['default'], theme: 'default',
   petsOwned: [], pet: null, petEnergy: {}, petFed: {},
   focusByDate: {}, subjectMinutes: {}, subjectGoals: {}, customSubjects: [],
   sessions: 0, pomoSessions: 0, pomoCycle: 1,
   pomoConfig: { focus: 25, short: 5, long: 15, cycles: 4, autoBreak: true, sound: true, subject: '' },
   goals: [], notes: {}, noteOrder: [], currentNote: null,
+  notePrefs: { theme: 'paper', font: 'mono', size: 15, goal: 300 }, noteWords: {}, notePresets: 0,
+  noteBlockThemes: [], v29Dismissed: {},
   decks: { Geral: [{ id: 'seed1', q: 'Qual é a fórmula da velocidade média?', a: 'Vm = ΔS / Δt — variação da posição dividida pelo intervalo de tempo.', ease: 2.5, interval: 0, due: '', reps: 0, lapses: 0, createdAt: Date.now() }, { id: 'seed2', q: 'O que é uma hipótese?', a: 'Uma explicação testável para um fenômeno, que pode ser confirmada ou refutada.', ease: 2.5, interval: 0, due: '', reps: 0, lapses: 0, createdAt: Date.now() }] },
   deck: 'Geral', flashStats: { again: 0, hard: 0, good: 0, easy: 0 }, flashRound: 0,
   planner: {}, plannerWeek: dateKey(startOfWeek()), diary: {},
@@ -157,6 +159,12 @@ function loadState() {
   s.dailyChest = Object.assign({}, DEFAULT_STATE.dailyChest, saved.dailyChest || {});
   s.weeklyStats = Object.assign({}, DEFAULT_STATE.weeklyStats, saved.weeklyStats || {});
   s.petXp = Object.assign({}, saved.petXp || {});
+  s.notePrefs = Object.assign({}, DEFAULT_STATE.notePrefs, saved.notePrefs || {});
+  s.notePrefs.size = clamp(Number(s.notePrefs.size) || 15, 12, 24);
+  s.notePrefs.goal = clamp(Number(s.notePrefs.goal) || 300, 0, 5000);
+  s.notePresets = Math.max(0, Math.floor(Number(s.notePresets) || 0));
+  if (!Array.isArray(s.noteBlockThemes)) s.noteBlockThemes = [];
+  if (!s.v29Dismissed || typeof s.v29Dismissed !== 'object') s.v29Dismissed = {};
   s.keySounds = Object.assign({}, DEFAULT_STATE.keySounds, saved.keySounds || {});
   s.ambient = Object.assign({}, DEFAULT_STATE.ambient, saved.ambient || {}, { layers: Object.assign({}, DEFAULT_STATE.ambient.layers, (saved.ambient || {}).layers || {}) });
   if (!s.decks || typeof s.decks !== 'object' || !Object.keys(s.decks).length) s.decks = DEFAULT_STATE.decks;
@@ -169,14 +177,14 @@ function loadState() {
   s.rebirthBest = Math.max(Number(s.rebirthBest) || 0, s.rebirths);
   s.customCodes = s.customCodes.filter((c) => c && typeof c.code === 'string').slice(0, 60);
   s.adminLog = s.adminLog.filter((l) => l && typeof l.at === 'number').slice(0, 80);
-  ['focusByDate', 'subjectMinutes', 'subjectGoals', 'petEnergy', 'petFed', 'petXp', 'notes', 'planner', 'diary', 'achievements', 'checkins', 'streakProtect', 'boosts', 'dailyChest', 'weeklyStats', 'diaryDrafts', 'portalZoom'].forEach((k) => { if (!s[k] || typeof s[k] !== 'object') s[k] = {}; });
+  ['focusByDate', 'subjectMinutes', 'subjectGoals', 'petEnergy', 'petFed', 'petXp', 'notes', 'planner', 'diary', 'achievements', 'checkins', 'streakProtect', 'boosts', 'dailyChest', 'weeklyStats', 'noteWords', 'diaryDrafts', 'portalZoom'].forEach((k) => { if (!s[k] || typeof s[k] !== 'object') s[k] = {}; });
   s.adminRailCollapsed = !!s.adminRailCollapsed;
   s.dailyStats = Object.assign({}, DEFAULT_STATE.dailyStats, s.dailyStats);
   if (typeof s.charCopies !== 'number' || !isFinite(s.charCopies)) s.charCopies = 0;
   s.streakShields = clamp(Number(s.streakShields) || 0, 0, 5);
   s.xpEarned = Math.max(0, Number(s.xpEarned) || 0);
   s.coinsEarned = Math.max(0, Number(s.coinsEarned) || 0);
-  if (['Geekie Study Hub v27.0.0', 'Geekie Study Hub v26.0.0', 'Geekie Study Hub v25.0.0', 'Geekie Study Hub v24.0.0', 'Geekie Study Hub v23.0.0', 'Geekie Study Hub v22.3.0', 'Geekie Study Hub v22.2.0', 'Geekie Study Hub v22.1.0', 'Geekie Study Hub v22.0.0', 'Geekie Study Hub v21.0.0', 'Geekie Study Hub v20.1.0'].indexOf(s.pageTitle) !== -1) s.pageTitle = DEFAULT_STATE.pageTitle;
+  if (['Geekie Study Hub v28.0.0', 'Geekie Study Hub v27.0.0', 'Geekie Study Hub v26.0.0', 'Geekie Study Hub v25.0.0', 'Geekie Study Hub v24.0.0', 'Geekie Study Hub v23.0.0', 'Geekie Study Hub v22.3.0', 'Geekie Study Hub v22.2.0', 'Geekie Study Hub v22.1.0', 'Geekie Study Hub v22.0.0', 'Geekie Study Hub v21.0.0', 'Geekie Study Hub v20.1.0'].indexOf(s.pageTitle) !== -1) s.pageTitle = DEFAULT_STATE.pageTitle;
   if (s.themesOwned.indexOf('default') === -1) s.themesOwned.unshift('default');
   return s;
 }
@@ -210,14 +218,14 @@ const TABS = [
   { id: 'diary', title: 'Diário', icon: 'fa-book', group: 'Estudo', kicker: 'Reflexão', desc: 'Entradas por dia com humor, busca e exportação em markdown.', tips: ['O humor aparece no resumo de cada entrada.', 'Exporte tudo em .md para guardar fora do navegador.'] },
   { id: 'chat', title: 'Chat IA', icon: 'fa-comments', group: 'Inteligência', kicker: 'Tutor local', desc: 'Tutor que explica, resolve, resume e cria revisão — offline.', tips: ['Troque o modo para mudar o formato da resposta.', 'Salve uma resposta como nota ou flashcard.'] },
   { id: 'commands', title: 'Comandos', icon: 'fa-terminal', group: 'Inteligência', kicker: 'Ctrl + K', desc: 'Terminal do hub com 30 comandos, autocomplete e histórico.', tips: ['Tab completa, ↑/↓ navegam o histórico.', 'Ctrl+K abre a paleta de qualquer aba.'] },
-  { id: 'store', title: 'Loja', icon: 'fa-store', group: 'Progresso', kicker: 'Temas', desc: 'Vinte e dois temas com wallpaper próprio, paleta de gráfico, favoritos e dois boosts consumíveis.', tips: ['Cada tema tem wallpaper, três cores de gráfico e ficha completa no preview.', 'Favoritar deixa o tema no filtro Favoritos e no topo da loja.', 'Temas de Rebirth só aparecem depois do renascimento — são onze ciclos.'] },
+  { id: 'store', title: 'Loja', icon: 'fa-store', group: 'Progresso', kicker: 'Temas', desc: 'Vinte e cinco temas com wallpaper animado, paleta tripla de gráfico, favoritos e dois boosts consumíveis.', tips: ['Cada tema tem wallpaper, três cores de gráfico e ficha completa no preview.', 'Favoritar deixa o tema no filtro Favoritos e no topo da loja.', 'Temas de Rebirth só aparecem depois do renascimento — são quatorze ciclos.'] },
   { id: 'titles', title: 'Títulos', icon: 'fa-crown', group: 'Progresso', kicker: 'Status', desc: 'Títulos liberados por XP e equipáveis na topbar.', tips: ['Você mantém o título ao subir de nível.', 'O próximo título mostra quanto falta.'] },
   { id: 'pets', title: 'Pets', icon: 'fa-paw', group: 'Progresso', kicker: 'Companhia', desc: 'Pets com energia, alimentação e renda passiva de moedas.', tips: ['Alimentar custa moedas e mantém o bônus.', 'Cada pet rende um valor diferente por tick.'] },
-  { id: 'journey', title: 'Trilha', icon: 'fa-map', group: 'Progresso', kicker: 'Evolução', desc: 'Doze níveis, quinze marcos, dezenove conquistas e escudos de sequência.', tips: ['Marque marcos para resgatar moedas e XP.', 'Conquistas são automáticas, inclusive as do baú, dos críticos e dos talentos.', 'Compre escudos para não perder a sequência em um dia corrido.'] },
-  { id: 'rebirth', title: 'Rebirth', icon: 'fa-rocket', group: 'Progresso', kicker: 'Renascimento', desc: 'Onze ciclos com foguete, multiplicador permanente e pacotes cósmicos exclusivos.', tips: ['Renascer zera XP e moedas, mas mantém temas, pets, títulos, boosts, sequência e talentos.', 'Cada renascimento dá +30% em XP e moedas, até x4,3 nos onze ciclos.', 'Cada ciclo desbloqueia um tema, um título e um pet que não existem em outro lugar.'] },
+  { id: 'journey', title: 'Trilha', icon: 'fa-map', group: 'Progresso', kicker: 'Evolução', desc: 'Doze níveis, quinze marcos, vinte e uma conquistas e escudos de sequência.', tips: ['Marque marcos para resgatar moedas e XP.', 'Conquistas são automáticas, inclusive as do baú, dos críticos, dos talentos e do estúdio de notas.', 'Compre escudos para não perder a sequência em um dia corrido.'] },
+  { id: 'rebirth', title: 'Rebirth', icon: 'fa-rocket', group: 'Progresso', kicker: 'Renascimento', desc: 'Quatorze ciclos com foguete, multiplicador permanente e pacotes cósmicos exclusivos.', tips: ['Renascer zera XP e moedas, mas mantém temas, pets, títulos, boosts, sequência e talentos.', 'Cada renascimento dá +30% em XP e moedas, até x5,2 nos quatorze ciclos.', 'Cada ciclo desbloqueia um tema, um título e um pet que não existem em outro lugar.'] },
   { id: 'clicker', title: 'Clicker', icon: 'fa-hand-pointer', group: 'Progresso', kicker: 'Energia', desc: 'Núcleo 3.0 com 12 melhorias, críticos, núcleo dourado, talentos de prestígio, cinco trocas e marcos.', tips: ['Críticos dão 6x energia e o núcleo dourado dá 5x produção por 20s.', 'Prestígio rende +15% permanente e núcleos para gastar em talentos.', 'A energia acumula offline por até 10min (+5min por prestígio, máx. 2h).'] },
-  { id: 'rewards', title: 'Recompensas', icon: 'fa-gift', group: 'Progresso', kicker: 'Códigos', desc: 'Campanhas com códigos, expiração e histórico de resgates.', tips: ['Cada código vale uma vez por conta.', 'O código não diferencia maiúsculas.'] },
-  { id: 'notes', title: 'Notas', icon: 'fa-note-sticky', group: 'Ferramentas', kicker: 'Escrita', desc: 'Notas com busca, tags, autosave e exportação em markdown.', tips: ['Ctrl+S salva a nota atual.', 'Tags ajudam a filtrar pela busca.'] },
+  { id: 'rewards', title: 'Recompensas', icon: 'fa-gift', group: 'Progresso', kicker: 'Códigos', desc: 'Quarenta e dois códigos de campanha, com expiração e histórico de resgates.', tips: ['Cada código vale uma vez por conta.', 'O código não diferencia maiúsculas.', 'A v29 adicionou Órion, Minhoca, Proto, Estúdio e Supremo.'] },
+  { id: 'notes', title: 'Notas', icon: 'fa-note-sticky', group: 'Ferramentas', kicker: 'Escrita', desc: 'Estúdio de escrita com presets de estudo, fontes, temas de bloco e meta diária.', tips: ['Ctrl+S salva; os presets de estudo montam mapa mental, Cornell, Feynman e mais.', 'O seletor de fontes e o tema do bloco mudam só a sua nota, não o hub inteiro.', 'A meta diária conta as palavras escritas hoje e fecha o dia com XP extra.'] },
   { id: 'ambient', title: 'Sons ambiente', icon: 'fa-headphones', group: 'Ferramentas', kicker: 'Áudio', desc: 'Camadas de som geradas no navegador, com presets e timer.', tips: ['Combine camadas para mascarar o ambiente.', 'O timer reduz o volume até silenciar.'] },
   { id: 'keysounds', title: 'Som de teclado', icon: 'fa-keyboard', group: 'Ferramentas', kicker: 'Áudio', desc: 'Feedback sonoro ao digitar, com quatro estilos.', tips: ['Teste no campo antes de ativar.', 'Vale para todos os campos do hub.'] },
   { id: 'calculator', title: 'Calculadora', icon: 'fa-calculator', group: 'Ferramentas', kicker: 'Cálculo', desc: 'Calculadora com teclado, histórico e cópia do resultado.', tips: ['Enter calcula; Esc limpa.', 'Clique em um item do histórico para reutilizar.'] },
@@ -227,7 +235,7 @@ const TABS = [
   { id: 'geekie', title: 'Portal Geekie', icon: 'fa-graduation-cap', group: 'Extras', kicker: 'Portal', desc: 'O Geekie One embutido, com recarregar e tela cheia.', tips: ['Se bloquear o iframe, use Nova aba.', 'Os atalhos abrem portais em nova aba.'] },
   { id: 'google', title: 'Google', icon: 'fa-google', brand: true, group: 'Extras', kicker: 'Busca', desc: 'Google embutido mais atalhos para Classroom, Drive e YouTube.', tips: ['A busca embutida pode bloquear; use os atalhos.', 'Tela cheia amplia a área.'] },
   { id: 'events', title: 'Eventos', icon: 'fa-calendar-day', group: 'Extras', kicker: 'Calendário', desc: 'Evento de cada mês com progresso por XP e recompensa.', tips: ['O mês atual é destacado.', 'A recompensa é liberada por nível de evento.'] },
-  { id: 'devlog', title: 'Dev Log', icon: 'fa-code-branch', group: 'Extras', kicker: 'Versões',     desc: 'Histórico de versões com filtros, busca e atalho para as 3 últimas.', tips: ['Filtre por correção, novidade ou interface.', 'A v28.0.0 documenta os ciclos 9 a 11, os previews completos, os gráficos por tema e os cinco códigos novos.', 'Ctrl+Shift+D abre as 3 últimas em um painel flutuante; Ctrl+Shift+G vai direto ao Rebirth.', 'Ctrl+B alterna a nav bar compacta e não interfere na nav bar da central.'] }
+  { id: 'devlog', title: 'Dev Log', icon: 'fa-code-branch', group: 'Extras', kicker: 'Versões',     desc: 'Histórico de versões com filtros, busca e atalho para as 3 últimas.', tips: ['Filtre por correção, novidade ou interface.', 'A v29.0.0 documenta o estúdio de notas, os ciclos 12 a 14, os previews e os cinco códigos novos.', 'Ctrl+Shift+D abre as 3 últimas em um painel flutuante; Ctrl+Shift+G vai direto ao Rebirth.', 'Ctrl+B alterna a nav bar compacta e não interfere na nav bar da central.'] }
 ];
 const TAB_MAP = Object.fromEntries(TABS.map((t) => [t.id, t]));
 const GROUPS = ['Hoje', 'Estudo', 'Inteligência', 'Progresso', 'Ferramentas', 'Extras'];
@@ -267,7 +275,10 @@ const THEMES = [
   { id: 'bigbang', name: 'Big Bang', price: 0, a: '#fbbf24', b: '#f97316', rebirth: 8, wall: 'Explosão primordial em ouro e laranja' },
   { id: 'vialactea', name: 'Via Láctea', price: 0, a: '#e2e8f0', b: '#6366f1', c: '#a5b4fc', rebirth: 9, wall: 'Espiral de estrelas em prata e azul' },
   { id: 'multiverso', name: 'Multiverso', price: 0, a: '#22c55e', b: '#e879f9', c: '#5eead4', rebirth: 10, wall: 'Camadas paralelas em verde e magenta' },
-  { id: 'hiperespaco', name: 'Hiperespaço', price: 0, a: '#f472b6', b: '#38bdf8', c: '#c4b5fd', rebirth: 11, wall: 'Grade de dobra em rosa e ciano' }
+  { id: 'hiperespaco', name: 'Hiperespaço', price: 0, a: '#f472b6', b: '#38bdf8', c: '#c4b5fd', rebirth: 11, wall: 'Grade de dobra em rosa e ciano' },
+  { id: 'orion', name: 'Cinturão de Órion', price: 0, a: '#fbbf24', b: '#38bdf8', c: '#fde68a', rebirth: 12, wall: 'Três estrelas sobre poeira dourada' },
+  { id: 'wormhole', name: 'Buraco de Minhoca', price: 0, a: '#7dd3fc', b: '#a78bfa', c: '#f0abfc', rebirth: 13, wall: 'Túnel dobrado em azul gelo e lilás' },
+  { id: 'proto', name: 'Proto-Universo', price: 0, a: '#fde68a', b: '#fca5a5', c: '#fcd34d', rebirth: 14, wall: 'Sopa primordial em dourado e rosa' }
 ];
 const PETS = [
   { id: 'neko', name: 'Neko', emoji: '🐱', price: 40, income: 1 },
@@ -287,7 +298,10 @@ const PETS = [
   { id: 'quark', name: 'Quark', emoji: '⚛️', price: 0, income: 66, rebirth: 8 },
   { id: 'eter', name: 'Éter', emoji: '🌠', price: 0, income: 78, rebirth: 9 },
   { id: 'eco', name: 'Eco', emoji: '🌀', price: 0, income: 92, rebirth: 10 },
-  { id: 'taquion', name: 'Táquion', emoji: '🛰️', price: 0, income: 108, rebirth: 11 }
+  { id: 'taquion', name: 'Táquion', emoji: '🛰️', price: 0, income: 108, rebirth: 11 },
+  { id: 'foton', name: 'Fóton', emoji: '✴️', price: 0, income: 126, rebirth: 12 },
+  { id: 'vortice', name: 'Vórtice', emoji: '🌌', price: 0, income: 145, rebirth: 13 },
+  { id: 'genesis', name: 'Gênesis', emoji: '🔮', price: 0, income: 165, rebirth: 14 }
 ];
 const REBIRTH_TIERS = [
   { n: 1, name: 'Faísca', icon: 'fa-bolt', req: 2500, color: '#38bdf8', theme: 'nebula', title: 'Faísca Cósmica', pet: 'astro', blurb: 'A primeira ignição: poeira estelar vira combustível.' },
@@ -300,7 +314,10 @@ const REBIRTH_TIERS = [
   { n: 8, name: 'Big Bang', icon: 'fa-explosion', req: 75000, color: '#fbbf24', theme: 'bigbang', title: 'Arquiteto do Cosmos', pet: 'quark', blurb: 'Do primeiro instante nasce um universo inteiro de estudo.' },
   { n: 9, name: 'Via Láctea', icon: 'fa-star', req: 105000, color: '#a5b4fc', theme: 'vialactea', title: 'Navegador Estelar', pet: 'eter', blurb: 'A poeira da espiral vira mapa: cada braço guarda um atalho.' },
   { n: 10, name: 'Multiverso', icon: 'fa-layer-group', req: 145000, color: '#e879f9', theme: 'multiverso', title: 'Curador de Realidades', pet: 'eco', blurb: 'Duas versões de você estudam em paralelo e uma delas descansa.' },
-  { n: 11, name: 'Hiperespaço', icon: 'fa-bolt', req: 200000, color: '#f472b6', theme: 'hiperespaco', title: 'Piloto do Hiperespaço', pet: 'taquion', blurb: 'A dobra fecha o último ciclo: estudo em velocidade impossível.' }
+  { n: 11, name: 'Hiperespaço', icon: 'fa-bolt', req: 200000, color: '#f472b6', theme: 'hiperespaco', title: 'Piloto do Hiperespaço', pet: 'taquion', blurb: 'A dobra fecha o último ciclo: estudo em velocidade impossível.' },
+  { n: 12, name: 'Órion', icon: 'fa-star-half-stroke', req: 260000, color: '#fbbf24', theme: 'orion', title: 'Guardião de Órion', pet: 'foton', blurb: 'Três estrelas alinhadas marcam a rota mais antiga do céu.' },
+  { n: 13, name: 'Buraco de Minhoca', icon: 'fa-bullseye', req: 340000, color: '#7dd3fc', theme: 'wormhole', title: 'Dobrador Espacial', pet: 'vortice', blurb: 'O atalho entre dois pontos do espaço encurta também a matéria.' },
+  { n: 14, name: 'Proto-Universo', icon: 'fa-seedling', req: 450000, color: '#fde68a', theme: 'proto', title: 'Semente Primordial', pet: 'genesis', blurb: 'Antes da primeira luz, o estudo já organizava a matéria.' }
 ];
 const REBIRTH_TITLES = REBIRTH_TIERS.map((r) => ({ title: r.title, xp: 0, rebirth: r.n, icon: r.icon }));
 const SUBJECTS = ['Matemática', 'Português', 'Biologia', 'Química', 'Física', 'História', 'Geografia', 'Inglês'];
@@ -2723,6 +2740,8 @@ const ACHIEVEMENTS = [
   { id: 'streak7', label: 'Uma semana inteira de constância', icon: 'fa-fire', check: () => state.streakBest >= 7 },
   { id: 'quiz_master', label: '8 acertos em um quiz', icon: 'fa-brain', check: () => state.quizBest >= 8 },
   { id: 'note_keeper', label: 'Cinco notas criadas', icon: 'fa-note-sticky', check: () => Object.keys(state.notes).length >= 5 },
+  { id: 'note_goal', label: 'Meta diária de escrita batida', icon: 'fa-pen-fancy', check: () => (Number(state.notePrefs.goal) || 0) > 0 && v29NoteWordsToday() >= Number(state.notePrefs.goal) },
+  { id: 'note_studio', label: 'Estúdio de notas: três presets usados', icon: 'fa-wand-magic-sparkles', check: () => Number(state.notePresets || 0) >= 3 },
   { id: 'theme_collector', label: 'Três temas na coleção', icon: 'fa-palette', check: () => state.themesOwned.length >= 3 },
   { id: 'pet_lover', label: 'Um pet adotado', icon: 'fa-paw', check: () => state.petsOwned.length > 0 },
   { id: 'command_user', label: 'Usou um comando de terminal', icon: 'fa-terminal', check: () => state.commandHistory.length > 0 },
@@ -4095,7 +4114,12 @@ const REWARDS = [
   { code: 'MULTIVERSO28', label: 'Multiverso v28', coins: 1100, xp: 900, shield: 2, hint: 'Duas realidades de recompensa: moedas, XP e dois escudos', expires: '2029-12-31' },
   { code: 'HIPER28', label: 'Hiperespaço v28', coins: 1250, xp: 1000, energy: 30000, hint: '30.000 de energia direto no núcleo', expires: '2029-12-31' },
   { code: 'COSMOS28', label: 'Cosmos v28', coins: 1600, xp: 1400, theme: 'sunset', hint: 'Pacote de coleção com o tema Pôr do Sol', expires: '2030-06-30' },
-  { code: 'ETERNO28', label: 'Eterno v28', coins: 2000, xp: 2000, shield: 3, hint: 'Maior pacote público da campanha', expires: '2030-06-30' }
+  { code: 'ETERNO28', label: 'Eterno v28', coins: 2000, xp: 2000, shield: 3, hint: 'Maior pacote público da campanha', expires: '2030-06-30' },
+  { code: 'ORION29', label: 'Órion v29', coins: 2200, xp: 2100, energy: 40000, hint: 'Estreia da v29: 40.000 de energia e um pacote dourado', expires: '2030-12-31' },
+  { code: 'MINHOCA29', label: 'Minhoca v29', coins: 2400, xp: 2300, shield: 2, hint: 'Atalho espacial com dois escudos de sequência', expires: '2030-12-31' },
+  { code: 'PROTO29', label: 'Proto v29', coins: 2600, xp: 2500, energy: 55000, hint: '55.000 de energia direto no núcleo', expires: '2031-06-30' },
+  { code: 'ESTUDIO29', label: 'Estúdio v29', coins: 2800, xp: 2700, theme: 'galaxy', shield: 1, hint: 'Pacote do estúdio de notas com tema e escudo', expires: '2031-06-30' },
+  { code: 'SUPREMO29', label: 'Supremo v29', coins: 3500, xp: 3500, shield: 3, hint: 'Maior pacote público já publicado', expires: '2031-12-31' }
 ];
 function rewardPool() { return REWARDS.concat(Array.isArray(state.customCodes) ? state.customCodes : []); }
 function renderRewards() {
@@ -4162,6 +4186,49 @@ function bindRewards() {
 
 /* ============ 33. DEV LOG ============ */
 const DEVLOG = [
+  {
+    version: 'v29.0.0', date: '2026-12-04', type: 'feature', title: 'Notas viram estúdio de escrita: presets, fontes e temas de bloco',
+    items: [
+      'Seis presets de estudo montam a estrutura pronta: mapa mental, Cornell, resumo progressivo, Feynman, plano de revisão e cartões de flashcard.',
+      'A nota ganha fonte própria (mono, serif, sans, manuscrita, condensada), tamanho de 12 a 24, entrelinha e alinhamento sem mudar a aparência do hub.',
+      'Cinco temas de bloco (papel, escuro, sépia, grade e pontilhado) pintam só a área de escrita, com contraste garantido.'
+    ]
+  },
+  {
+    version: 'v29.0.0', date: '2026-12-04', type: 'feature', title: 'Ficha da nota, sumário automático, meta diária e modo foco',
+    items: [
+      'A ficha da nota mostra palavras, caracteres, tempo de leitura, tags e o trecho inicial da nota selecionada.',
+      'O sumário lista títulos e tópicos da nota e leva ao trecho com um toque.',
+      'A meta diária de escrita conta as palavras escritas hoje, guarda o histórico e paga XP ao bater a meta.',
+      'O modo foco esconde a lista lateral e deixa só o texto; Esc volta ao normal.'
+    ]
+  },
+  {
+    version: 'v29.0.0', date: '2026-12-04', type: 'feature', title: 'Rebirth chega a quatorze ciclos: Órion, Buraco de Minhoca e Proto-Universo',
+    items: [
+      'Os ciclos 12, 13 e 14 pedem 260.000, 340.000 e 450.000 XP e levam o multiplicador permanente a x5,2.',
+      'Cada ciclo entrega o pacote completo: tema com wallpaper animado, título exclusivo e pet que só existe depois do renascimento.',
+      'Os pets Fóton, Vórtice e Gênesis rendem 126, 145 e 165 moedas por tick antes do multiplicador.',
+      'Nenhum progresso salvo é perdido: a coleção cósmica passa a acompanhar quatorze ciclos.'
+    ]
+  },
+  {
+    version: 'v29.0.0', date: '2026-12-04', type: 'feature', title: 'Plano por aba, cinco códigos e previews ainda mais completos',
+    items: [
+      'Todas as 29 abas ganharam uma barra de plano com a próxima ação recomendada e um botão para executar na hora.',
+      'Previews de tema, pet, título e Rebirth ganharam linhas novas: padrão do wallpaper, fome do pet, raridade e multiplicador do ciclo.',
+      'Cinco códigos novos: ORION29, MINHOCA29, PROTO29, ESTUDIO29 e SUPREMO29, levando a campanha a 42 códigos.',
+      'Os gráficos passaram a usar as três cores do tema, com legenda de total, média e melhor dia.'
+    ]
+  },
+  {
+    version: 'v29.0.0', date: '2026-12-04', type: 'style', title: 'Wallpapers com terceira cor e Loja mais informativa',
+    items: [
+      'Os três temas novos trazem wallpaper próprio, paleta tripla e mini gráfico animado no card.',
+      'O card do tema mostra o padrão do wallpaper e o tema em uso fica destacado com o gráfico na cor de destaque.',
+      'O painel de Ctrl+Shift+D abre direto nas novidades da v29.'
+    ]
+  },
   {
     version: 'v28.0.0', date: '2026-11-30', type: 'feature', title: 'Rebirth vai a onze ciclos: Via Láctea, Multiverso e Hiperespaço',
     items: [
@@ -7722,6 +7789,8 @@ v25ThemePreview = function (card) {
       '<span class="ip-sub">' + (equipped ? 'Em uso agora neste hub' : owned ? 'Na coleção, pronto para equipar' : locked ? 'Exclusivo de quem renasce' : 'Disponível na Loja') + '</span>' +
       '<div class="ip-rows">' +
         '<div class="ip-row"><span>Wallpaper</span><b>' + esc(t.wall || 'Gradiente animado da paleta') + '</b></div>' +
+        '<div class="ip-row"><span>Padrão</span><b>' + ['Estelar', 'Orbital', 'Veludo', 'Corte de luz', 'Pétalas', 'Radial'][THEMES.indexOf(t) % 6] + ' · animado</b></div>' +
+        '<div class="ip-row"><span>Ficha</span><b>' + (equipped ? 'em uso · wallpaper ativo' : owned ? 'arquivado · 1 toque para equipar' : locked ? 'lacrado no Rebirth ' + t.rebirth : 'à venda por ' + money(t.price)) + '</b></div>' +
         '<div class="ip-row"><span>Paleta</span><b>' + v26Pips(t.a, t.b) + ' ' + t.a + ' · ' + t.b + '</b></div>' +
         '<div class="ip-row"><span>Gráficos</span><b>' + esc(t.c || t.b) + ' no donut e nas barras</b></div>' +
         '<div class="ip-row"><span>Ciclo</span><b>' + (t.rebirth ? 'Rebirth ' + t.rebirth + ' · ' + esc((REBIRTH_TIERS.find((r) => r.n === t.rebirth) || {}).name || '') : 'sem Rebirth') + '</b></div>' +
@@ -7753,6 +7822,8 @@ v25PetPreview = function (card) {
       '<div class="ip-rows">' +
         '<div class="ip-row"><span>Renda</span><b>' + total + '/5s · ' + money(total * 720) + '/h</b></div>' +
         '<div class="ip-row"><span>Com Rebirth</span><b>x' + rebirthMultiplier().toFixed(1).replace('.0', '') + ' aplicado</b></div>' +
+        '<div class="ip-row"><span>Alimentado</span><b>' + (state.petFed[p.id] ? 'há ' + Math.max(1, Math.round((Date.now() - Number(state.petFed[p.id])) / 60000)) + ' min' : 'nunca alimentado') + '</b></div>' +
+        '<div class="ip-row"><span>XP total</span><b>' + money(xp) + ' XP · nível ' + level + '/10</b></div>' +
         '<div class="ip-row"><span>Nível</span><b>' + level + '/10 · faltam ' + nextXp + ' XP</b></div>' +
         '<div class="ip-row"><span>Próx. nível</span><b>+' + Math.max(0, nextIncome - total) + ' moedas/tick</b></div>' +
         '<div class="ip-row"><span>Origem</span><b>' + (p.rebirth ? 'Rebirth ' + p.rebirth : 'Loja de pets') + '</b></div>' +
@@ -7779,6 +7850,7 @@ v25TitlePreview = function (card) {
         '<div class="ip-row"><span>Origem</span><b>' + (l.source === 'rebirth' ? 'Rebirth ' + l.rebirth : 'Progressão por XP') + '</b></div>' +
         '<div class="ip-row"><span>Requisito</span><b>' + (l.source === 'rebirth' ? 'renascer ' + l.rebirth + 'x' : money(l.xp) + ' XP') + '</b></div>' +
         '<div class="ip-row"><span>Progresso</span><b>' + (l.source === 'rebirth' ? state.rebirths + '/' + l.rebirth + ' ciclos' : money(state.xp) + '/' + money(l.xp) + ' XP') + '</b></div>' +
+        '<div class="ip-row"><span>Raridade</span><b>' + (l.source === 'rebirth' ? 'cósmica · exclusiva de Rebirth' : 'comum · progressão por XP') + '</b></div>' +
       '</div>' +
       '<div class="ip-meter"><span style="width:' + (unlocked ? 100 : l.source === 'rebirth' ? clamp((state.rebirths / l.rebirth) * 100, 0, 100) : clamp((state.xp / l.xp) * 100, 0, 100)) + '%"></span></div>' +
       '<div class="ip-tags">' + v25Tag(l.source === 'rebirth' ? 'exclusivo' : money(l.xp) + ' XP', 'gold') + v25Tag(equipped ? 'equipado' : unlocked ? 'pronto para equipar' : 'bloqueado') + '</div>' +
@@ -7801,6 +7873,7 @@ function v26RebirthPreview(card) {
       '<span class="ip-sub">' + esc(r.blurb) + '</span>' +
       '<div class="ip-rows">' +
         '<div class="ip-row"><span>Requisito</span><b>' + money(r.req) + ' XP</b></div>' +
+        '<div class="ip-row"><span>Multiplicador</span><b>x' + (1 + r.n * 0.3).toFixed(1).replace('.0', '') + ' após este ciclo</b></div>' +
         '<div class="ip-row"><span>Tema</span><b>' + (theme ? esc(theme.name) : '—') + '</b></div>' +
         '<div class="ip-row"><span>Título</span><b>' + esc(r.title) + '</b></div>' +
         '<div class="ip-row"><span>Pet</span><b>' + (pet ? pet.emoji + ' ' + esc(pet.name) + ' · ' + Math.round(pet.income * rebirthMultiplier()) + '/tick' : '—') + '</b></div>' +
@@ -8435,6 +8508,460 @@ const v28BootBase = boot;
 boot = function () {
   v28BootBase();
   initV28();
+};
+
+/* ============================================================
+   v29.0.0 — ESTÚDIO DE NOTAS, PLANO POR ABA E GRÁFICOS V29
+   ============================================================ */
+/* ---------- 41-A. Estúdio de notas: presets, fontes e temas ---------- */
+const NOTE_FONTS = {
+  mono: "ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace",
+  sans: "system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif",
+  serif: "Georgia, 'Times New Roman', 'Book Antiqua', serif",
+  hand: "'Segoe Script', 'Bradley Hand', 'Comic Sans MS', 'Brush Script MT', cursive",
+  condensed: "'Arial Narrow', 'Roboto Condensed', 'Liberation Sans Narrow', system-ui, sans-serif"
+};
+const NOTE_BLOCK_THEMES = {
+  paper: { name: 'Papel', icon: 'fa-file-lines' },
+  dark: { name: 'Escuro', icon: 'fa-moon' },
+  sepia: { name: 'Sépia', icon: 'fa-mug-hot' },
+  grid: { name: 'Grade', icon: 'fa-table-cells' },
+  dots: { name: 'Pontilhado', icon: 'fa-ellipsis' }
+};
+const NOTE_PRESETS = {
+  mindmap: {
+    title: 'Mapa mental', tags: ['mapa mental', 'estudo'],
+    body: 'TEMA CENTRAL: \n\n' +
+      '• Ramo 1 — \n    - detalhe\n    - detalhe\n' +
+      '• Ramo 2 — \n    - detalhe\n    - detalhe\n' +
+      '• Ramo 3 — \n    - detalhe\n    - detalhe\n\n' +
+      'CONEXÕES:\n- ramo 1 ↔ ramo 2: \n- ramo 2 ↔ ramo 3: \n\n' +
+      'PALAVRA-CHAVE: '
+  },
+  cornell: {
+    title: 'Cornell', tags: ['cornell', 'aula'],
+    body: 'PISTAS E PERGUNTAS\n- \n- \n\n' +
+      'ANOTAÇÕES\n\n\n\n' +
+      'RESUMO (3 linhas)\n1. \n2. \n3. \n\n' +
+      'REVER EM: '
+  },
+  summary: {
+    title: 'Resumo progressivo', tags: ['resumo'],
+    body: 'IDEIA CENTRAL\n\n\n' +
+      '3 PONTOS ESSENCIAIS\n1. \n2. \n3. \n\n' +
+      'EXEMPLO\n\n\n' +
+      'DÚVIDA QUE FICOU\n\n'
+  },
+  feynman: {
+    title: 'Explicação Feynman', tags: ['feynman', 'revisão'],
+    body: 'EXPLIQUE COMO SE ENSINASSE A ALGUÉM DE 10 ANOS\n\n\n' +
+      'ONDE EU TRAVEI\n\n\n' +
+      'SIMPLIFICANDO DE NOVO\n\n\n' +
+      'ANALOGIA\n\n'
+  },
+  review: {
+    title: 'Plano de revisão', tags: ['revisão', 'plano'],
+    body: 'CONTEÚDO\n\n' +
+      'REVISÃO 1 (24h): \n' +
+      'REVISÃO 2 (7 dias): \n' +
+      'REVISÃO 3 (30 dias): \n\n' +
+      'PERGUNTAS DE AUTOTESTE\n1. \n2. \n3. \n\n' +
+      'ACERTOS: __/3'
+  },
+  flash: {
+    title: 'Cartões da nota', tags: ['flashcards'],
+    body: 'CARTÕES (pergunta → resposta)\n\n' +
+      '1) → \n' +
+      '2) → \n' +
+      '3) → \n' +
+      '4) → \n\n' +
+      'DICA: envie cada linha para Flashcards depois de revisar.'
+  }
+};
+function v29NoteWords(text) {
+  return String(text || '').trim() ? String(text || '').trim().split(/\s+/).filter(Boolean).length : 0;
+}
+function v29NoteWordsToday() {
+  return Number((state.noteWords || {})[dateKey()]) || 0;
+}
+function v29NoteGoalPaint() {
+  const goal = Number(state.notePrefs.goal) || 0;
+  const today = v29NoteWordsToday();
+  const pct = goal > 0 ? clamp((today / goal) * 100, 0, 100) : 0;
+  const text = $('#noteGoalText');
+  if (text) {
+    text.innerHTML = '<i class="fa-solid ' + (goal > 0 && today >= goal ? 'fa-circle-check' : 'fa-pen-fancy') + '"></i> ' +
+      (goal > 0 ? money(today) + ' de ' + money(goal) + ' palavras hoje' + (today >= goal ? ' · meta batida!' : ' · faltam ' + money(goal - today)) : 'sem meta definida');
+  }
+  const bar = $('#noteGoalBar');
+  if (bar) bar.style.width = pct + '%';
+  const wrap = $('.note-goal');
+  if (wrap) wrap.classList.toggle('done', goal > 0 && today >= goal);
+}
+function v29ApplyNotePrefs() {
+  const p = state.notePrefs || {};
+  const area = $('#noteContentInput');
+  if (area) {
+    area.dataset.noteTheme = NOTE_BLOCK_THEMES[p.theme] ? p.theme : 'paper';
+    area.style.fontFamily = NOTE_FONTS[p.font] || NOTE_FONTS.mono;
+    area.style.fontSize = (Number(p.size) || 15) + 'px';
+  }
+  const themeSel = $('#noteThemeSel');
+  if (themeSel && p.theme && themeSel.value !== p.theme) themeSel.value = p.theme;
+  const fontSel = $('#noteFontSel');
+  if (fontSel && p.font && fontSel.value !== p.font) fontSel.value = p.font;
+  const sizeInput = $('#noteFontSize');
+  if (sizeInput && Number(sizeInput.value) !== Number(p.size)) sizeInput.value = p.size;
+  const sizeLabel = $('#noteFontSizeLabel');
+  if (sizeLabel) sizeLabel.textContent = p.size;
+  const goalInput = $('#noteGoalInput');
+  if (goalInput && Number(goalInput.value) !== Number(p.goal)) goalInput.value = p.goal;
+  v29NoteGoalPaint();
+}
+function v29NoteOutlineList() {
+  const content = (($('#noteContentInput') || {}).value) || '';
+  return content.split('\n').map((line, i) => ({ line, i })).filter((x) => {
+    const t = x.line.trim();
+    return t.length > 2 && (/^#{1,3}\s/.test(t) || /^[-*•]\s/.test(t) || /^\d+[.)]\s/.test(t) || /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9][A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9 \-—:]{3,}$/.test(t));
+  }).slice(0, 14).map((x) => ({ text: x.line.trim().replace(/^(#{1,3}\s+|[-*•]\s+|\d+[.)]\s+)/, '').slice(0, 58), line: x.i }));
+}
+function v29NoteOutlinePaint() {
+  const box = $('#noteOutline');
+  if (!box) return;
+  const items = v29NoteOutlineList();
+  box.innerHTML = items.length ? '<li class="note-outline-title">Sumário</li>' + items.map((o, i) =>
+    '<li><button type="button" class="note-outline-item" data-note-line="' + o.line + '"><i class="fa-solid fa-angle-right"></i> ' + esc(o.text) + '</button></li>').join('')
+    : '<li class="note-outline-empty">Sem títulos ou tópicos ainda.</li>';
+}
+function v29NotePreviewPaint() {
+  const body = $('#notePreviewBody');
+  if (!body) return;
+  const id = state.currentNote;
+  const note = id ? state.notes[id] : null;
+  const area = $('#noteContentInput');
+  const content = area ? area.value : (note ? note.content || '' : '');
+  const titleInput = $('#noteTitleInput');
+  const tagsInput = $('#noteTagsInput');
+  const title = (titleInput && titleInput.value) || (note && note.title) || '';
+  const tags = String((tagsInput && tagsInput.value) || (note && note.tags) || '').split(',').map((t) => t.trim()).filter(Boolean);
+  const words = v29NoteWords(content);
+  const minutes = words ? Math.max(1, Math.ceil(words / 200)) : 0;
+  const timeEl = $('#noteReadingTime');
+  if (timeEl) timeEl.textContent = minutes + ' min';
+  if (!note && !content.trim()) {
+    body.innerHTML = 'Selecione ou crie uma nota para ver a ficha.';
+    v29NoteOutlinePaint();
+    return;
+  }
+  const snippet = content.replace(/\s+/g, ' ').trim().slice(0, 130);
+  body.innerHTML = '<b class="note-preview-title">' + esc(title || 'Sem título') + '</b>' +
+    '<div class="note-preview-stats">' +
+      '<span><b>' + money(words) + '</b><i>palavras</i></span>' +
+      '<span><b>' + money(content.length) + '</b><i>caracteres</i></span>' +
+      '<span><b>' + minutes + ' min</b><i>leitura</i></span>' +
+      '<span><b>' + tags.length + '</b><i>tags</i></span>' +
+    '</div>' +
+    '<p class="note-preview-snippet">' + (snippet ? esc(snippet) + (content.trim().length > 130 ? '…' : '') : 'Nota vazia — comece com um preset de estudo.') + '</p>' +
+    (tags.length ? '<div class="ip-tags">' + tags.slice(0, 6).map((t) => v25Tag(t)).join('') + '</div>' : '');
+  v29NoteOutlinePaint();
+}
+function v29ApplyNotePreset(key) {
+  const preset = NOTE_PRESETS[key];
+  const area = $('#noteContentInput');
+  if (!preset || !area) return;
+  const existing = area.value.trim();
+  area.value = existing ? existing + '\n\n' + preset.body : preset.body;
+  const titleInput = $('#noteTitleInput');
+  if (titleInput && !titleInput.value.trim()) titleInput.value = preset.title;
+  const tagsInput = $('#noteTagsInput');
+  if (tagsInput) {
+    const tags = (tagsInput.value || '').split(',').map((t) => t.trim()).filter(Boolean);
+    preset.tags.forEach((t) => { if (tags.indexOf(t) === -1) tags.push(t); });
+    tagsInput.value = tags.join(', ');
+  }
+  state.notePresets = Number(state.notePresets || 0) + 1;
+  updateNoteCounter();
+  saveNote(true);
+  v29NotePreviewPaint();
+  toast('Preset "' + preset.title + '" inserido na nota.', 'fa-wand-magic-sparkles');
+}
+function v29JumpToLine(line) {
+  const area = $('#noteContentInput');
+  if (!area) return;
+  const lines = area.value.split('\n');
+  let index = 0;
+  for (let i = 0; i < Math.min(Number(line) || 0, lines.length); i++) index += lines[i].length + 1;
+  area.focus();
+  try { area.setSelectionRange(index, index + (lines[Number(line)] || '').length); } catch (e) { /* sem seleção */ }
+  const ratio = (Number(line) || 0) / Math.max(1, lines.length);
+  area.scrollTop = Math.max(0, ratio * area.scrollHeight - 40);
+}
+function v29BindNoteStudio() {
+  const presets = $('#notePresets');
+  if (presets) presets.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-note-preset]');
+    if (b) v29ApplyNotePreset(b.dataset.notePreset);
+  });
+  const themeSel = $('#noteThemeSel');
+  if (themeSel) themeSel.addEventListener('change', () => {
+    state.notePrefs.theme = NOTE_BLOCK_THEMES[themeSel.value] ? themeSel.value : 'paper';
+    if (state.noteBlockThemes.indexOf(themeSel.value) === -1) state.noteBlockThemes.push(themeSel.value);
+    save(); v29ApplyNotePrefs();
+    toast('Tema do bloco: ' + (NOTE_BLOCK_THEMES[state.notePrefs.theme] || {}).name + '.', 'fa-palette');
+  });
+  const fontSel = $('#noteFontSel');
+  if (fontSel) fontSel.addEventListener('change', () => {
+    state.notePrefs.font = NOTE_FONTS[fontSel.value] ? fontSel.value : 'mono';
+    save(); v29ApplyNotePrefs();
+    toast('Fonte da nota atualizada.', 'fa-font');
+  });
+  const sizeInput = $('#noteFontSize');
+  if (sizeInput) sizeInput.addEventListener('input', () => {
+    state.notePrefs.size = clamp(Number(sizeInput.value) || 15, 12, 24);
+    save(); v29ApplyNotePrefs();
+  });
+  const goalInput = $('#noteGoalInput');
+  if (goalInput) goalInput.addEventListener('change', () => {
+    state.notePrefs.goal = clamp(Number(goalInput.value) || 0, 0, 5000);
+    save(); v29ApplyNotePrefs();
+    toast(state.notePrefs.goal ? 'Meta diária: ' + money(state.notePrefs.goal) + ' palavras.' : 'Meta diária desligada.', 'fa-bullseye');
+  });
+  const focusBtn = $('#noteFocusBtn');
+  const toggleFocus = (force) => {
+    const page = document.getElementById('page-notes');
+    if (!page) return;
+    const next = typeof force === 'boolean' ? force : !page.classList.contains('note-focus');
+    page.classList.toggle('note-focus', next);
+    if (focusBtn) focusBtn.setAttribute('aria-pressed', String(next));
+    if (next) toast('Modo foco: Esc volta à lista.', 'fa-magnifying-glass-plus');
+  };
+  if (focusBtn) focusBtn.addEventListener('click', () => toggleFocus());
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const page = document.getElementById('page-notes');
+    if (page && page.classList.contains('note-focus')) toggleFocus(false);
+  });
+  const outline = $('#noteOutline');
+  if (outline) outline.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-note-line]');
+    if (b) v29JumpToLine(b.dataset.noteLine);
+  });
+  const area = $('#noteContentInput');
+  if (area) area.addEventListener('input', debounce(() => { v29NotePreviewPaint(); v29NoteGoalPaint(); }, 220));
+  ['#noteTitleInput', '#noteTagsInput'].forEach((sel) => {
+    const el = $(sel);
+    if (el) el.addEventListener('input', debounce(v29NotePreviewPaint, 220));
+  });
+  v29ApplyNotePrefs();
+  v29NotePreviewPaint();
+}
+/* Conta as palavras realmente escritas hoje, sem duplicar salvamentos. */
+const v29SaveNoteBase = saveNote;
+saveNote = function (silent) {
+  const id = state.currentNote;
+  const before = id && state.notes[id] ? v29NoteWords(state.notes[id].content) : 0;
+  const input = $('#noteContentInput');
+  const typed = input ? input.value : '';
+  const typedWords = v29NoteWords(typed);
+  const result = v29SaveNoteBase(silent);
+  const savedId = state.currentNote;
+  if (savedId && state.notes[savedId] && typed.trim()) {
+    const previous = id === savedId ? before : 0;
+    const delta = Math.max(0, typedWords - previous);
+    if (delta) {
+      const key = dateKey();
+      const wasBelow = v29NoteWordsToday() < (Number(state.notePrefs.goal) || 0);
+      state.noteWords[key] = (state.noteWords[key] || 0) + delta;
+      if (wasBelow && (Number(state.notePrefs.goal) || 0) > 0 && v29NoteWordsToday() >= Number(state.notePrefs.goal)) {
+        toast('Meta diária de escrita batida: ' + money(state.notePrefs.goal) + ' palavras!', 'fa-pen-fancy');
+      }
+      save();
+      v29NoteGoalPaint();
+    }
+  }
+  v29NotePreviewPaint();
+  return result;
+};
+const v29RenderNotesBase = renderNotes;
+renderNotes = function () {
+  v29RenderNotesBase();
+  try { v29ApplyNotePrefs(); v29NotePreviewPaint(); } catch (e) { /* aba não montada */ }
+};
+RENDERERS.notes = renderNotes;
+
+/* ---------- 41-B. Plano recomendado por aba ---------- */
+function v29TopSubject() {
+  const entries = Object.entries(state.subjectMinutes || {}).filter(([, m]) => Number(m) > 0).sort((a, b) => b[1] - a[1]);
+  return entries.length ? entries[0][0] + ' (' + fmtMinutes(entries[0][1]) + ')' : 'nenhuma matéria medida';
+}
+const V29_PLAN = {
+  hoje: { icon: 'fa-compass', label: 'Resolver prioridade', tab: 'flashcards', text: () => {
+    const late = v25LateGoals().length, due = dueCards().length, open = v25OpenGoals();
+    if (late) return late + ' meta(s) atrasada(s): comece por elas e depois revise ' + due + ' card(s).';
+    if (due) return due + ' revisão(ões) devida(s) e ' + open + ' meta(s) aberta(s). Um ciclo de flashcards resolve.';
+    if (open) return open + ' meta(s) aberta(s), nenhuma revisão devida: escolha a menor meta e feche hoje.';
+    return 'Dia limpo: aproveite para criar uma meta nova ou um foco curto de 25 min.';
+  } },
+  timer: { icon: 'fa-stopwatch', label: 'Iniciar sessão', tab: 'timer', sel: '#pomoStartBtn', text: () => state.pomoConfig.focus + ' min de foco valem ' + (state.pomoConfig.focus * 2) + ' XP base + ' + Math.max(1, Math.round(state.pomoConfig.focus / 10)) + ' moeda(s) · ciclo ' + (state.pomoCycle || 1) + '/' + (state.pomoConfig.cycles || 4) },
+  goals: { icon: 'fa-list-check', label: 'Criar meta', tab: 'goals', sel: '#goalInput', text: () => v25OpenGoals() + ' aberta(s) · ' + v25LateGoals().length + ' atrasada(s) · ' + (state.totalGoalsDone || 0) + ' concluída(s) no total' },
+  flashcards: { icon: 'fa-clone', label: 'Revisar baralho', tab: 'flashcards', text: () => dueCards().length + ' card(s) devido(s) em "' + state.deck + '" · ' + (state.flashStats.good || 0) + ' resposta(s) boa(s) já registradas' },
+  quiz: { icon: 'fa-brain', label: 'Abrir quiz', tab: 'quiz', text: () => { const q = v25QuizStats(); return 'precisão de ' + q.pct + '% em ' + q.n + ' quiz(zes) · recorde de ' + state.quizBest + ' acerto(s)'; } },
+  subjects: { icon: 'fa-clock', label: 'Escolher matéria', tab: 'subjects', text: () => 'mais tempo em ' + v29TopSubject() + ' · ' + (state.subjectLog || []).length + ' sessão(ões) no histórico' },
+  planner: { icon: 'fa-calendar-week', label: 'Abrir semana', tab: 'planner', text: () => v25WeekBlocks() + ' de 42 blocos preenchidos · semana ' + (state.plannerWeek || 'atual') },
+  stats: { icon: 'fa-chart-simple', label: 'Ver gráficos', tab: 'stats', text: () => 'gráfico de ' + statsDays + ' dias contra a meta de ' + STATS_GOAL + ' min/dia · ' + computeStreak() + ' dia(s) de sequência' },
+  diary: { icon: 'fa-book', label: 'Escrever hoje', tab: 'diary', text: () => Object.keys(state.diary || {}).length ? Object.keys(state.diary || {}).length + ' entrada(s) · humor mais comum: ' + v28TopMood() : 'nenhuma entrada ainda: três linhas sobre hoje já valem a sequência' },
+  chat: { icon: 'fa-comments', label: 'Perguntar ao tutor', tab: 'chat', text: () => (state.chatHistory || []).length + ' mensagem(ns) no histórico · tutor local, sem enviar dados para fora' },
+  commands: { icon: 'fa-terminal', label: 'Abrir terminal', tab: 'commands', text: () => Object.keys(COMMANDS || {}).length + ' comandos disponíveis · ' + (state.commandHistory || []).length + ' já usados por você' },
+  store: { icon: 'fa-store', label: 'Ver temas', tab: 'store', text: () => state.themesOwned.length + ' de ' + THEMES.length + ' temas na coleção · ' + favCount('themes') + ' favorito(s) · ' + money(state.coins) + ' moedas' },
+  titles: { icon: 'fa-crown', label: 'Trocar título', tab: 'titles', text: () => 'equipado: ' + state.title + ' · ' + titlePool().length + ' títulos no total, ' + REBIRTH_TITLES.length + ' exclusivos' },
+  pets: { icon: 'fa-paw', label: 'Alimentar pet', tab: 'pets', text: () => { const p = v28ActivePet(); return p ? p.emoji + ' ' + p.name + ' nível ' + petLevel(p.id) + ' · ' + petIncome() + ' moedas/5s' : 'nenhum pet equipado: ' + state.petsOwned.length + ' adotado(s) esperando'; } },
+  journey: { icon: 'fa-map', label: 'Ver conquistas', tab: 'journey', text: () => v25Achieved() + '/' + ACHIEVEMENTS.length + ' conquista(s) · ' + v25ReadyMilestones().length + ' marco(s) pronto(s) para resgatar' },
+  rebirth: { icon: 'fa-rocket', label: 'Ver próximo ciclo', tab: 'rebirth', text: () => { const r = rebirthTier(); return r ? 'Rebirth ' + r.n + ' · ' + r.name + ' em ' + money(Math.max(0, r.req - state.xp)) + ' XP · multiplicador atual x' + rebirthMultiplier().toFixed(1).replace('.0', '') : 'todos os ciclos concluídos · x' + rebirthMultiplier().toFixed(1).replace('.0', '') + ' permanente'; } },
+  clicker: { icon: 'fa-hand-pointer', label: 'Abrir núcleo', tab: 'clicker', text: () => money(clickerRate()) + ' ⚡/s · ' + money(Math.floor(state.clicker.points || 0)) + ' ⚡ guardados · prestígio ' + (state.clicker.prestige || 0) },
+  rewards: { icon: 'fa-gift', label: 'Resgatar código', tab: 'rewards', text: () => v25ActiveRewards().length + ' código(s) ativo(s) · ' + state.redeemed.length + ' resgatado(s) · campanha da v29 com 5 novidades' },
+  notes: { icon: 'fa-note-sticky', label: 'Escrever agora', tab: 'notes', sel: '#noteNewBtn', text: () => Object.keys(state.notes).length + ' nota(s) · ' + money(v25NotesWords()) + ' palavra(s) no total · hoje ' + money(v29NoteWordsToday()) + '/' + money(Number(state.notePrefs.goal) || 0) },
+  ambient: { icon: 'fa-headphones', label: 'Ajustar som', tab: 'ambient', text: () => v25ActiveLayers() + ' camada(s) ativa(s) · volume ' + state.ambient.master + '% · timer de 30 min disponível' },
+  keysounds: { icon: 'fa-keyboard', label: 'Testar som', tab: 'keysounds', text: () => 'estilo ' + state.keySounds.style + ' · volume ' + state.keySounds.volume + '% · ' + (state.keySounds.on ? 'ativo' : 'desligado') },
+  calculator: { icon: 'fa-calculator', label: 'Abrir cálculo', tab: 'calculator', text: () => (calc.history || []).length + ' cálculo(s) no histórico · memória ' + ((calc.memory || 0) ? 'ativa' : 'vazia') },
+  chars: { icon: 'fa-font', label: 'Copiar símbolo', tab: 'chars', text: () => state.charsFav.length + ' favorito(s) · ' + (state.recentChars || []).length + ' símbolo(s) recentes' },
+  title: { icon: 'fa-pen-nib', label: 'Personalizar hub', tab: 'title', text: () => 'título "' + state.pageTitle + '" · fonte ' + state.font },
+  password: { icon: 'fa-shield-halved', label: 'Gerar senha', tab: 'password', text: () => 'geração local com entropia calculada · ' + ((typeof passHistory !== 'undefined' && passHistory.length) || 0) + ' senha(s) nesta sessão' },
+  geekie: { icon: 'fa-graduation-cap', label: 'Abrir portal', tab: 'geekie', text: () => 'zoom ' + ((state.portalZoom || {}).geekie || 100) + '% · recarregar e tela cheia na barra de ferramentas' },
+  google: { icon: 'fa-google', brand: true, label: 'Abrir Google', tab: 'google', text: () => 'zoom ' + ((state.portalZoom || {}).google || 100) + '% · atalhos para Classroom, Drive e YouTube' },
+  events: { icon: 'fa-calendar-day', label: 'Ver evento', tab: 'events', text: () => EVENTS[eventMonth].emoji + ' ' + EVENTS[eventMonth].name + ' · ' + fmtMinutes(v28MonthMinutes(eventMonth)) + ' de foco no mês' },
+  devlog: { icon: 'fa-code-branch', label: 'Ver novidades', tab: 'devlog', text: () => DEVLOG.filter((e) => e.version === 'v29.0.0').length + ' entrada(s) da v29 · ' + DEVLOG.length + ' no histórico completo' }
+};
+function v29Plan(id) {
+  const p = V29_PLAN[id];
+  if (!p) return null;
+  let text = '';
+  try { text = p.text() || ''; } catch (e) { text = ''; }
+  return { icon: p.icon, label: p.label, tab: p.tab || id, sel: p.sel || '', text: text };
+}
+function v29DismissedList() {
+  const key = dateKey();
+  if (!Array.isArray(state.v29Dismissed[key])) state.v29Dismissed[key] = [];
+  return state.v29Dismissed[key];
+}
+function v29PaintPlan(id) {
+  const tabId = id || state.currentTab;
+  const bar = document.querySelector('[data-v29-plan="' + tabId + '"]');
+  if (!bar) return;
+  const data = v29Plan(tabId);
+  if (!data) { bar.hidden = true; return; }
+  bar.hidden = v29DismissedList().indexOf(tabId) !== -1;
+  const text = $('[data-v29-plan-text]', bar);
+  if (text && text.textContent !== data.text) text.textContent = data.text;
+}
+function v29PaintPlans() { $$('[data-v29-plan]').forEach((bar) => v29PaintPlan(bar.dataset.v29Plan)); }
+function buildV29Plans() {
+  $$('.page[data-tab]').forEach((page) => {
+    const id = page.dataset.tab;
+    if (!V29_PLAN[id] || $('[data-v29-plan]', page)) return;
+    const plan = v29Plan(id);
+    if (!plan) return;
+    const bar = document.createElement('div');
+    bar.className = 'v29-plan';
+    bar.dataset.v29Plan = id;
+    bar.innerHTML = '<span class="v29-plan-icon"><i class="fa-solid ' + plan.icon + '"></i></span>' +
+      '<div class="v29-plan-text"><b>Plano da aba</b><span data-v29-plan-text>—</span></div>' +
+      '<div class="v29-plan-actions">' +
+        '<button class="btn btn-secondary btn-sm" type="button" data-v29-plan-go="' + id + '"><i class="fa-solid fa-bolt"></i> ' + esc(plan.label) + '</button>' +
+        '<button class="btn btn-ghost btn-icon btn-sm" type="button" data-v29-plan-hide="' + id + '" aria-label="Dispensar o plano de hoje" title="Dispensar por hoje"><i class="fa-solid fa-xmark"></i></button>' +
+      '</div>';
+    const anchor = $('.v28-strip', page);
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(bar, anchor);
+    else page.insertBefore(bar, page.firstChild);
+    v29PaintPlan(id);
+  });
+}
+function bindV29() {
+  document.addEventListener('click', (e) => {
+    const go = e.target.closest('[data-v29-plan-go]');
+    if (go) {
+      const id = go.dataset.v29PlanGo;
+      const plan = V29_PLAN[id];
+      if (!plan) return;
+      switchTab(plan.tab || id);
+      if (plan.sel) setTimeout(() => { const el = $(plan.sel); if (el) { el.focus && el.focus(); } }, 60);
+      return;
+    }
+    const hide = e.target.closest('[data-v29-plan-hide]');
+    if (hide) {
+      const id = hide.dataset.v29PlanHide;
+      const list = v29DismissedList();
+      if (list.indexOf(id) === -1) list.push(id);
+      save(); v29PaintPlan(id);
+      toast('Plano da aba dispensado por hoje.', 'fa-check');
+    }
+  });
+}
+/* ---------- 41-C. Gráficos com três cores, legenda e melhor dia ---------- */
+const v29PaintChartsBase = v28PaintCharts;
+v28PaintCharts = function () {
+  v29PaintChartsBase();
+  try { v29PaintChartStats(); } catch (e) { /* sem dados */ }
+};
+function v29PaintChartStats() {
+  const chart = $('#weeklyChart');
+  if (!chart) return;
+  const series = seriesFocus(statsDays);
+  const theme = THEMES.find((t) => t.id === state.theme) || THEMES[0];
+  const total = series.reduce((a, b) => a + b.minutes, 0);
+  const avg = total / statsDays;
+  const best = series.reduce((a, b) => (b.minutes > a.minutes ? b : a), series[0] || { minutes: 0, key: '' });
+  const host = chart.parentNode;
+  if (!host || !chart.id) return;
+  let row = host.querySelector('.v29-chart-stats');
+  if (!row) {
+    row = document.createElement('div');
+    row.className = 'v29-chart-stats';
+    host.insertBefore(row, chart);
+  }
+  const items = [
+    { icon: 'fa-clock', label: 'total', value: fmtMinutes(total) },
+    { icon: 'fa-chart-line', label: 'média', value: fmtMinutes(avg) },
+    { icon: 'fa-trophy', label: 'melhor dia', value: best.minutes > 0 ? esc(best.label || prettyDate(best.key)) + ' · ' + fmtMinutes(best.minutes) : 'sem foco ainda' },
+    { icon: 'fa-palette', label: 'paleta', value: esc(theme.name) }
+  ];
+  row.style.setProperty('--v29-a', theme.a);
+  row.style.setProperty('--v29-b', theme.b);
+  row.style.setProperty('--v29-c', theme.c || theme.b);
+  row.innerHTML = items.map((it) => '<span class="v29-chart-stat"><i class="fa-solid ' + it.icon + '"></i><b>' + it.value + '</b><small>' + it.label + '</small></span>').join('');
+}
+const v29SwitchBase = switchTab;
+switchTab = function (id, opts) {
+  v29SwitchBase(id, opts);
+  v29PaintPlan(id);
+  if (id === 'stats') { try { v29PaintChartStats(); } catch (e) { /* aba sem gráfico */ } }
+};
+const v29PaintTopbarBase = paintTopbar;
+paintTopbar = function () {
+  v29PaintTopbarBase();
+  if (state.currentTab === 'notes') v29NoteGoalPaint();
+  if (state.currentTab === 'stats') { try { v29PaintChartStats(); } catch (e) { /* sem gráfico */ } }
+};
+/* ---------- 41-D. Comandos e inicialização ---------- */
+function registerV29Commands() {
+  if (typeof COMMANDS !== 'object' || !COMMANDS) return;
+  Object.assign(COMMANDS, {
+    plano: { desc: 'Mostra o plano recomendado para a aba atual', run: () => { const id = state.currentTab || 'hoje'; const p = v29Plan(id); return p ? (TAB_MAP[id] ? TAB_MAP[id].title : id) + ': ' + p.text + ' → ' + p.label : 'Esta aba não tem plano sugerido.'; } },
+    estudio: { desc: 'Resume o estúdio de notas', run: () => { const p = state.notePrefs || {}; return 'Estúdio de notas · ' + Object.keys(state.notes).length + ' nota(s) · ' + money(v25NotesWords()) + ' palavras · hoje ' + money(v29NoteWordsToday()) + '/' + money(Number(p.goal) || 0) + ' · tema ' + ((NOTE_BLOCK_THEMES[p.theme] || {}).name || 'Papel') + ' · fonte ' + (p.font || 'mono') + ' ' + (p.size || 15) + 'px · ' + money(Number(state.notePresets) || 0) + ' preset(s) usados.'; } }
+  });
+}
+function initV29() {
+  if (initV29.ready) return;
+  initV29.ready = true;
+  buildV29Plans();
+  bindV29();
+  v29BindNoteStudio();
+  registerV29Commands();
+  try { v29PaintChartStats(); } catch (e) { /* sem gráfico montado */ }
+}
+const v29BootBase = boot;
+boot = function () {
+  v29BootBase();
+  initV29();
 };
 
 /* Compatibilidade: o rodapé do núcleo v24 é mantido como marcador. */
