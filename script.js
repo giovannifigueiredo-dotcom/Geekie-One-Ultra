@@ -97,7 +97,7 @@ function fxAudioCtxGet() {
 }
 
 /* ============ 2. ESTADO ============ */
-const VERSION = 'v29.0.0';
+const VERSION = 'v30.0.0';
 /* Limite lido antes de REBIRTH_TIERS existir; precisa bater com a lista de ciclos. */
 const REBIRTH_MAX = 14;
 const STORAGE_KEY = 'geekieHubState_v22';
@@ -110,7 +110,7 @@ const SEEN_KEY = 'geekieHubSeenVersion_v22';
 const DEFAULT_STATE = {
   session: null,
   xp: 0, coins: 25, title: 'Novato',
-  pageTitle: 'Geekie Study Hub v29.0.0', font: 'Poppins', icon: 'fa-graduation-cap',
+  pageTitle: 'Geekie Study Hub v30.0.0', font: 'Poppins', icon: 'fa-graduation-cap',
   themesOwned: ['default'], theme: 'default',
   petsOwned: [], pet: null, petEnergy: {}, petFed: {},
   focusByDate: {}, subjectMinutes: {}, subjectGoals: {}, customSubjects: [],
@@ -119,6 +119,7 @@ const DEFAULT_STATE = {
   goals: [], notes: {}, noteOrder: [], currentNote: null,
   notePrefs: { theme: 'paper', font: 'mono', size: 15, goal: 300 }, noteWords: {}, notePresets: 0,
   noteBlockThemes: [], v29Dismissed: {},
+  arena: { best: 0, plays: 0, levelTotal: 0, rewards: 0, difficulty: 'normal', dailyDate: '' },
   decks: { Geral: [{ id: 'seed1', q: 'Qual é a fórmula da velocidade média?', a: 'Vm = ΔS / Δt — variação da posição dividida pelo intervalo de tempo.', ease: 2.5, interval: 0, due: '', reps: 0, lapses: 0, createdAt: Date.now() }, { id: 'seed2', q: 'O que é uma hipótese?', a: 'Uma explicação testável para um fenômeno, que pode ser confirmada ou refutada.', ease: 2.5, interval: 0, due: '', reps: 0, lapses: 0, createdAt: Date.now() }] },
   deck: 'Geral', flashStats: { again: 0, hard: 0, good: 0, easy: 0 }, flashRound: 0,
   planner: {}, plannerWeek: dateKey(startOfWeek()), diary: {},
@@ -184,7 +185,13 @@ function loadState() {
   s.streakShields = clamp(Number(s.streakShields) || 0, 0, 5);
   s.xpEarned = Math.max(0, Number(s.xpEarned) || 0);
   s.coinsEarned = Math.max(0, Number(s.coinsEarned) || 0);
-  if (['Geekie Study Hub v28.0.0', 'Geekie Study Hub v27.0.0', 'Geekie Study Hub v26.0.0', 'Geekie Study Hub v25.0.0', 'Geekie Study Hub v24.0.0', 'Geekie Study Hub v23.0.0', 'Geekie Study Hub v22.3.0', 'Geekie Study Hub v22.2.0', 'Geekie Study Hub v22.1.0', 'Geekie Study Hub v22.0.0', 'Geekie Study Hub v21.0.0', 'Geekie Study Hub v20.1.0'].indexOf(s.pageTitle) !== -1) s.pageTitle = DEFAULT_STATE.pageTitle;
+  s.arena = Object.assign({}, DEFAULT_STATE.arena, saved.arena || {});
+  s.arena.best = Math.max(0, Math.floor(Number(s.arena.best) || 0));
+  s.arena.levelTotal = Math.max(0, Math.floor(Number(s.arena.levelTotal) || 0));
+  s.arena.plays = Math.max(0, Math.floor(Number(s.arena.plays) || 0));
+  s.arena.rewards = Math.max(0, Math.floor(Number(s.arena.rewards) || 0));
+  if (['calm', 'normal', 'blitz'].indexOf(s.arena.difficulty) === -1) s.arena.difficulty = 'normal';
+  if (['Geekie Study Hub v29.0.0', 'Geekie Study Hub v28.0.0', 'Geekie Study Hub v27.0.0', 'Geekie Study Hub v26.0.0', 'Geekie Study Hub v25.0.0', 'Geekie Study Hub v24.0.0', 'Geekie Study Hub v23.0.0', 'Geekie Study Hub v22.3.0', 'Geekie Study Hub v22.2.0', 'Geekie Study Hub v22.1.0', 'Geekie Study Hub v22.0.0', 'Geekie Study Hub v21.0.0', 'Geekie Study Hub v20.1.0'].indexOf(s.pageTitle) !== -1) s.pageTitle = DEFAULT_STATE.pageTitle;
   if (s.themesOwned.indexOf('default') === -1) s.themesOwned.unshift('default');
   return s;
 }
@@ -208,6 +215,7 @@ function cancelSave() { clearTimeout(saveTimer); saveTimer = null; }
 /* ============ 3. LISTAS E METADADOS ============ */
 const TABS = [
   { id: 'hoje', title: 'Hoje', icon: 'fa-sun', group: 'Hoje', kicker: 'Visão geral', desc: 'Seu dashboard diário: foco, streak, metas e revisões pendentes.', tips: ['Use os atalhos rápidos para começar sem navegar.', 'O anel mostra o progresso da meta diária de foco.'] },
+  { id: 'arena', title: 'Arena', icon: 'fa-gamepad', group: 'Hoje', kicker: 'Desafio', desc: 'Jogo de memória com quatro pads, sequência que cresce, três vidas, três velocidades e recompensas reais em moedas e XP.', tips: ['Repita a sequência de luzes na ordem em que apareceram.', 'Cada nível concluído paga moedas e XP de verdade, com multiplicador.', 'Três erros encerram a partida — o desafio do dia paga uma recompensa extra.'] },
   { id: 'timer', title: 'Pomodoro', icon: 'fa-stopwatch', group: 'Estudo', kicker: 'Foco', desc: 'Ciclos de foco e pausa com anel, ciclo automático e matéria.', tips: ['Cada minuto de foco vale 2 XP e 1 moeda.', 'A pausa longa entra sozinha a cada 4 ciclos.'] },
   { id: 'goals', title: 'Metas', icon: 'fa-list-check', group: 'Estudo', kicker: 'Organização', desc: 'Metas com matéria, prioridade, prazo, filtros e progresso.', tips: ['Metas concluídas dão +8 XP e +2 moedas.', 'Metas atrasadas ficam destacadas em vermelho.'] },
   { id: 'flashcards', title: 'Flashcards', icon: 'fa-clone', group: 'Estudo', kicker: 'Memória', desc: 'Revisão com repetição espaçada, baralhos e atalhos de teclado.', tips: ['Espaço vira o card; 1 a 4 avaliam.', 'Cada avaliação agenda o próximo intervalo.'] },
@@ -217,11 +225,11 @@ const TABS = [
   { id: 'stats', title: 'Estatísticas', icon: 'fa-chart-simple', group: 'Estudo', kicker: 'Dados', desc: 'Gráficos de foco, mapa de constância, distribuição e CSV.', tips: ['Alterne entre 7 e 30 dias.', 'O mapa mostra as últimas 12 semanas.'] },
   { id: 'diary', title: 'Diário', icon: 'fa-book', group: 'Estudo', kicker: 'Reflexão', desc: 'Entradas por dia com humor, busca e exportação em markdown.', tips: ['O humor aparece no resumo de cada entrada.', 'Exporte tudo em .md para guardar fora do navegador.'] },
   { id: 'chat', title: 'Chat IA', icon: 'fa-comments', group: 'Inteligência', kicker: 'Tutor local', desc: 'Tutor que explica, resolve, resume e cria revisão — offline.', tips: ['Troque o modo para mudar o formato da resposta.', 'Salve uma resposta como nota ou flashcard.'] },
-  { id: 'commands', title: 'Comandos', icon: 'fa-terminal', group: 'Inteligência', kicker: 'Ctrl + K', desc: 'Terminal do hub com 30 comandos, autocomplete e histórico.', tips: ['Tab completa, ↑/↓ navegam o histórico.', 'Ctrl+K abre a paleta de qualquer aba.'] },
+  { id: 'commands', title: 'Comandos', icon: 'fa-terminal', group: 'Inteligência', kicker: 'Ctrl + K', desc: 'Terminal do hub com 47 comandos, autocomplete e histórico.', tips: ['Tab completa, ↑/↓ navegam o histórico.', 'Ctrl+K abre a paleta de qualquer aba.'] },
   { id: 'store', title: 'Loja', icon: 'fa-store', group: 'Progresso', kicker: 'Temas', desc: 'Vinte e cinco temas com wallpaper animado, paleta tripla de gráfico, favoritos e dois boosts consumíveis.', tips: ['Cada tema tem wallpaper, três cores de gráfico e ficha completa no preview.', 'Favoritar deixa o tema no filtro Favoritos e no topo da loja.', 'Temas de Rebirth só aparecem depois do renascimento — são quatorze ciclos.'] },
   { id: 'titles', title: 'Títulos', icon: 'fa-crown', group: 'Progresso', kicker: 'Status', desc: 'Títulos liberados por XP e equipáveis na topbar.', tips: ['Você mantém o título ao subir de nível.', 'O próximo título mostra quanto falta.'] },
   { id: 'pets', title: 'Pets', icon: 'fa-paw', group: 'Progresso', kicker: 'Companhia', desc: 'Pets com energia, alimentação e renda passiva de moedas.', tips: ['Alimentar custa moedas e mantém o bônus.', 'Cada pet rende um valor diferente por tick.'] },
-  { id: 'journey', title: 'Trilha', icon: 'fa-map', group: 'Progresso', kicker: 'Evolução', desc: 'Doze níveis, quinze marcos, vinte e uma conquistas e escudos de sequência.', tips: ['Marque marcos para resgatar moedas e XP.', 'Conquistas são automáticas, inclusive as do baú, dos críticos, dos talentos e do estúdio de notas.', 'Compre escudos para não perder a sequência em um dia corrido.'] },
+  { id: 'journey', title: 'Trilha', icon: 'fa-map', group: 'Progresso', kicker: 'Evolução', desc: 'Doze níveis, quinze marcos, vinte e três conquistas e escudos de sequência.', tips: ['Marque marcos para resgatar moedas e XP.', 'Conquistas são automáticas, inclusive as do baú, dos críticos, dos talentos e do estúdio de notas.', 'Compre escudos para não perder a sequência em um dia corrido.'] },
   { id: 'rebirth', title: 'Rebirth', icon: 'fa-rocket', group: 'Progresso', kicker: 'Renascimento', desc: 'Quatorze ciclos com foguete, multiplicador permanente e pacotes cósmicos exclusivos.', tips: ['Renascer zera XP e moedas, mas mantém temas, pets, títulos, boosts, sequência e talentos.', 'Cada renascimento dá +30% em XP e moedas, até x5,2 nos quatorze ciclos.', 'Cada ciclo desbloqueia um tema, um título e um pet que não existem em outro lugar.'] },
   { id: 'clicker', title: 'Clicker', icon: 'fa-hand-pointer', group: 'Progresso', kicker: 'Energia', desc: 'Núcleo 3.0 com 12 melhorias, críticos, núcleo dourado, talentos de prestígio, cinco trocas e marcos.', tips: ['Críticos dão 6x energia e o núcleo dourado dá 5x produção por 20s.', 'Prestígio rende +15% permanente e núcleos para gastar em talentos.', 'A energia acumula offline por até 10min (+5min por prestígio, máx. 2h).'] },
   { id: 'rewards', title: 'Recompensas', icon: 'fa-gift', group: 'Progresso', kicker: 'Códigos', desc: 'Quarenta e dois códigos de campanha, com expiração e histórico de resgates.', tips: ['Cada código vale uma vez por conta.', 'O código não diferencia maiúsculas.', 'A v29 adicionou Órion, Minhoca, Proto, Estúdio e Supremo.'] },
@@ -797,6 +805,7 @@ function renderHoje() {
       { id: 'quiz', icon: 'fa-brain', label: 'Quiz rápido', sub: '5 perguntas' },
       { id: 'notes', icon: 'fa-note-sticky', label: 'Nova nota', sub: 'escrever' },
       { id: 'diary', icon: 'fa-book', label: 'Diário', sub: 'registrar o dia' },
+      { id: 'arena', icon: 'fa-gamepad', label: 'Jogar Arena', sub: 'recorde nível ' + arenaState().best },
       { id: 'stats', icon: 'fa-chart-simple', label: 'Estatísticas', sub: 'ver evolução' }
     ];
     quick.innerHTML = tiles.map((t) => '<button class="quick-tile" type="button" data-goto="' + t.id + '"><i class="fa-solid ' + t.icon + '"></i>' + esc(t.label) + '<span>' + esc(t.sub) + '</span></button>').join('');
@@ -2756,7 +2765,9 @@ const ACHIEVEMENTS = [
   { id: 'crit_master', label: '50 críticos no núcleo', icon: 'fa-bolt', check: () => (state.clicker.crits || 0) >= 50 },
   { id: 'talent_owner', label: 'Comprou um talento de prestígio', icon: 'fa-diagram-project', check: () => Object.values(state.clicker.talents || {}).reduce((a, b) => a + b, 0) > 0 },
   { id: 'immortal', label: 'Foguinho Imortal (100 dias)', icon: 'fa-fire-flame-simple', check: () => state.streakBest >= 100 },
-  { id: 'boosted', label: 'Ativou um boost de XP ou moedas', icon: 'fa-flask', check: () => (state.boostsUsed || 0) > 0 }
+  { id: 'boosted', label: 'Ativou um boost de XP ou moedas', icon: 'fa-flask', check: () => (state.boostsUsed || 0) > 0 },
+  { id: 'arena_pulse', label: 'Arena: nível 5 concluído', icon: 'fa-gamepad', check: () => (Number((state.arena || {}).best) || 0) >= 5 },
+  { id: 'arena_daily', label: 'Arena: desafio do dia resgatado', icon: 'fa-trophy', check: () => !!(state.arena || {}).dailyDate }
 ];
 function totalFocus() { return Object.values(state.focusByDate).reduce((a, b) => a + b, 0); }
 function milestoneValue(type) {
@@ -4187,6 +4198,46 @@ function bindRewards() {
 /* ============ 33. DEV LOG ============ */
 const DEVLOG = [
   {
+    version: 'v30.0.0', date: '2026-12-07', type: 'feature', title: 'Arena sináptica: um jogo de verdade no hub',
+    items: [
+      'Nova aba Arena com jogo de memória de quatro pads: a sequência cresce a cada nível e você tem três vidas.',
+      'Cada nível concluído paga moedas e XP de verdade, com multiplicador de sequência, boost e Rebirth aplicados.',
+      'Três velocidades (Tranquilo, Normal e Relâmpago), teclado 1 a 4, som opcional e recorde salvo entre sessões.'
+    ]
+  },
+  {
+    version: 'v30.0.0', date: '2026-12-07', type: 'feature', title: 'Desafio do dia e ficha da arena',
+    items: [
+      'O desafio do dia sorteia um nível-alvo diferente a cada data e paga 45 moedas e 50 XP ao ser alcançado.',
+      'A ficha da arena mostra partidas, níveis concluídos, moedas ganhas e a medalha da sua melhor marca.',
+      'Duas conquistas novas na Trilha: nível 5 da Arena e desafio do dia resgatado.'
+    ]
+  },
+  {
+    version: 'v30.0.0', date: '2026-12-07', type: 'style', title: 'Quatro barras por aba viram uma só',
+    items: [
+      'O resumo v25, o plano v29, a faixa v28 e o botão v26 agora vivem em uma única barra no topo de cada aba.',
+      'A barra mostra a leitura da aba, o próximo passo, três métricas e as ações secundárias em um menu.',
+      'O plano de hoje continua dispensável por um dia e todas as 30 abas têm a mesma estrutura.'
+    ]
+  },
+  {
+    version: 'v30.0.0', date: '2026-12-07', type: 'fix', title: 'Layout mobile arrumado nas abas de escrita e de dados',
+    items: [
+      'No mobile o editor de notas vem antes da lista, com altura controlada e o estúdio em duas colunas legíveis.',
+      'A barra única se reorganiza em três linhas no celular, sem estourar a largura.',
+      'Os gráficos e a Arena mantêm proporção e área de toque em telas pequenas.'
+    ]
+  },
+  {
+    version: 'v30.0.0', date: '2026-12-07', type: 'feature', title: 'Temas novos conferidos e barra com o mesmo plano em todo lugar',
+    items: [
+      'Conferência visual dos temas Cinturão de Órion, Buraco de Minhoca e Proto-Universo em desktop e mobile.',
+      'O plano da aba virou o botão principal da barra única em todas as abas.',
+      'O comando arena entra no terminal e o plano da aba aponta a partida como próxima ação.'
+    ]
+  },
+  {
     version: 'v29.0.0', date: '2026-12-04', type: 'feature', title: 'Notas viram estúdio de escrita: presets, fontes e temas de bloco',
     items: [
       'Seis presets de estudo montam a estrutura pronta: mapa mental, Cornell, resumo progressivo, Feynman, plano de revisão e cartões de flashcard.',
@@ -5164,6 +5215,7 @@ const RENDERERS = {
   commands: renderCmdSuggestions, store: renderStore, titles: renderTitles, pets: renderPets, journey: renderJourney,
   clicker: renderClickerShop, rebirth: renderRebirth, rewards: renderRewards, notes: renderNotes, ambient: renderAmbient, keysounds: renderKeySounds,
   calculator: calcRender, chars: renderChars, title: renderPageTitle, password: renderPasswordHistory,
+  arena: renderArena,
   geekie: () => {}, google: () => {}, events: renderEvents, devlog: renderDevlog
 };
 function maybeWhatsNew() {
@@ -7310,6 +7362,11 @@ function v25NotesWords() {
 function v25ActiveLayers() { return Object.values(state.ambient.layers || {}).filter((v) => Number(v) > 0).length; }
 
 const V25_TABS = {
+  arena: {
+    label: 'Arena sináptica', icon: 'fa-gamepad',
+    insight() { return 'recorde nível ' + arenaState().best + ' · ' + arenaState().plays + ' partida(s) · desafio do dia pede nível ' + arenaDailyTarget(); },
+    action: { id: 'arena-play', label: 'Jogar agora', icon: 'fa-gamepad' }
+  },
   hoje: {
     label: 'Prioridade agora', icon: 'fa-compass',
     insight() {
@@ -8098,6 +8155,7 @@ function v26QuizScore() {
   return { n: h.length, score, total, pct: total ? Math.round((score / total) * 100) : 0 };
 }
 const V26_ACTIONS = {
+  arena: { label: 'Partida rápida', icon: 'fa-gamepad', run: () => { switchTab('arena'); arenaStart(); } },
   hoje: { label: 'Check-in', icon: 'fa-fire-flame-curved', run: () => doDailyCheckin() },
   timer: { label: 'Pausa 5 min', icon: 'fa-mug-hot', run: () => { if (pomo.running) return toast('Já existe um ciclo rodando.', 'fa-clock', true); if (typeof pomoSetMode === 'function') pomoSetMode('short'); renderTimer(); pomoStart(); } },
   goals: { label: 'Copiar metas', icon: 'fa-copy', run: () => v24Copy(v24GoalsMarkdown(), 'Metas copiadas.') },
@@ -8289,6 +8347,7 @@ function v28TopMood() {
   return keys.length ? keys[0] + ' (' + counts[keys[0]] + 'x)' : 'sem registros';
 }
 const V28_METRICS = {
+  arena: () => { const a = arenaState(); return [a.best + ' nível(is) de recorde', a.plays + ' partida(s) jogada(s)', a.levelTotal + ' nível(is) concluído(s)']; },
   hoje: () => [fmtMinutes(Number(state.focusByDate[dateKey()]) || 0) + ' de foco hoje', dueCards().length + ' revisão(ões) devida(s)', v25OpenGoals() + ' meta(s) aberta(s)'],
   timer: () => [(state.pomoSessions || 0) + ' ciclo(s) concluído(s)', 'ciclo ' + (state.pomoCycle || 1) + ' de ' + (state.pomoConfig.cycles || 4), state.pomoConfig.focus + 'min foco · ' + state.pomoConfig.short + 'min pausa'],
   goals: () => [v25OpenGoals() + ' aberta(s)', (state.totalGoalsDone || 0) + ' concluída(s) no total', v25LateGoals().length + ' atrasada(s)'],
@@ -8331,6 +8390,7 @@ const v28CopySummary = (id) => {
   v24Copy((TAB_MAP[id] ? TAB_MAP[id].title : id) + ' · ' + values.join(' · '), 'Resumo da aba copiado.');
 };
 const V28_ACTIONS = {
+  arena: { label: 'Copiar ficha', icon: 'fa-copy', run: () => arenaCopyFicha() },
   hoje: { label: 'Resumo do dia', icon: 'fa-copy', run: () => runV24Action('day-summary') },
   timer: { label: 'Foco de 50 min', icon: 'fa-hourglass-half', run: () => runV24Action('focus-50') },
   goals: { label: 'Exportar .md', icon: 'fa-file-arrow-down', run: () => runV24Action('goals-export') },
@@ -8795,11 +8855,12 @@ function v29TopSubject() {
   return entries.length ? entries[0][0] + ' (' + fmtMinutes(entries[0][1]) + ')' : 'nenhuma matéria medida';
 }
 const V29_PLAN = {
+  arena: { icon: 'fa-gamepad', label: 'Jogar agora', tab: 'arena', text: () => { const a = arenaState(); return 'recorde nível ' + a.best + ' em ' + a.plays + ' partida(s) · desafio do dia: nível ' + arenaDailyTarget() + (a.dailyDate === dateKey() ? ' (já resgatado)' : ' vale 45 moedas'); } },
   hoje: { icon: 'fa-compass', label: 'Resolver prioridade', tab: 'flashcards', text: () => {
     const late = v25LateGoals().length, due = dueCards().length, open = v25OpenGoals();
-    if (late) return late + ' meta(s) atrasada(s): comece por elas e depois revise ' + due + ' card(s).';
-    if (due) return due + ' revisão(ões) devida(s) e ' + open + ' meta(s) aberta(s). Um ciclo de flashcards resolve.';
-    if (open) return open + ' meta(s) aberta(s), nenhuma revisão devida: escolha a menor meta e feche hoje.';
+    if (late) return 'Comece pelas metas atrasadas e depois feche as revisões em um ciclo curto.';
+    if (due) return 'Um ciclo de flashcards limpa as revisões devidas de hoje.';
+    if (open) return 'Nenhuma revisão devida: escolha a menor meta aberta e feche hoje.';
     return 'Dia limpo: aproveite para criar uma meta nova ou um foco curto de 25 min.';
   } },
   timer: { icon: 'fa-stopwatch', label: 'Iniciar sessão', tab: 'timer', sel: '#pomoStartBtn', text: () => state.pomoConfig.focus + ' min de foco valem ' + (state.pomoConfig.focus * 2) + ' XP base + ' + Math.max(1, Math.round(state.pomoConfig.focus / 10)) + ' moeda(s) · ciclo ' + (state.pomoCycle || 1) + '/' + (state.pomoConfig.cycles || 4) },
@@ -8962,6 +9023,494 @@ const v29BootBase = boot;
 boot = function () {
   v29BootBase();
   initV29();
+};
+
+/* ============================================================
+   v30.0.0 — COCKPIT ÚNICO POR ABA E ARENA SINÁPTICA
+   ============================================================ */
+
+/* ---------- 43-A. Quatro camadas viram uma barra só ---------- */
+function v30Safe(fn, fallback) {
+  try { return fn(); } catch (e) { return fallback; }
+}
+function v30Dismissed() {
+  const key = dateKey();
+  if (!state.v29Dismissed || typeof state.v29Dismissed !== 'object') state.v29Dismissed = {};
+  if (!Array.isArray(state.v29Dismissed[key])) state.v29Dismissed[key] = [];
+  return state.v29Dismissed[key];
+}
+function v30Paint(id) {
+  const tabId = id || state.currentTab || 'hoje';
+  const page = document.getElementById('page-' + tabId);
+  if (!page) return;
+  const bar = $('[data-v30-bar]', page);
+  if (!bar) return;
+  bar.hidden = v30Dismissed().indexOf(tabId) !== -1;
+  const meta = V25_TABS[tabId];
+  const insight = $('[data-v30-insight]', bar);
+  if (insight) {
+    const next = meta ? String(v30Safe(meta.insight, '—')) : '—';
+    if (insight.textContent !== next) insight.textContent = next;
+  }
+  const plan = v29Plan(tabId);
+  const planEl = $('[data-v30-plan]', bar);
+  if (planEl) {
+    const next = plan ? 'Plano: ' + plan.text : '';
+    if (planEl.textContent !== next) planEl.textContent = next;
+    planEl.hidden = !plan;
+  }
+  const goBtn = $('[data-v30-go]', bar);
+  if (goBtn) goBtn.hidden = !plan;
+  const goLabel = $('[data-v30-go-label]', bar);
+  if (goLabel && plan && goLabel.textContent !== plan.label) goLabel.textContent = plan.label;
+  const values = v28MetricValues(tabId);
+  $$('[data-v30-metric]', bar).forEach((el, i) => {
+    const next = values[i] || '—';
+    if (el.textContent !== next) el.textContent = next;
+  });
+  const mult = $('[data-v30-mult]', bar);
+  if (mult) {
+    const next = 'x' + rebirthMultiplier().toFixed(1).replace('.0', '');
+    if (mult.textContent !== next) mult.textContent = next;
+  }
+}
+function v30PaintCurrent() { v30Paint(state.currentTab || 'hoje'); }
+function v30BuildBars() {
+  $$('.page[data-tab]').forEach((page) => {
+    const id = page.dataset.tab;
+    const meta = V25_TABS[id];
+    if (!meta || $('[data-v30-bar]', page)) return;
+    $$('.v25-insight, .v28-strip, .v29-plan', page).forEach((el) => {
+      el.classList.add('v30-merged');
+      el.setAttribute('aria-hidden', 'true');
+    });
+    const v26 = V26_ACTIONS[id];
+    const v28 = V28_ACTIONS[id];
+    const bar = document.createElement('div');
+    bar.className = 'v30-bar';
+    bar.dataset.v30Bar = id;
+    bar.innerHTML = '<span class="v30-pulse" aria-hidden="true"><i class="fa-solid ' + meta.icon + '"></i></span>' +
+      '<div class="v30-copy"><b>' + esc(meta.label) + '</b>' +
+        '<span class="v30-insight" data-v30-insight>—</span>' +
+        '<span class="v30-plan-line" data-v30-plan>—</span></div>' +
+      '<div class="v30-metrics">' + [0, 1, 2].map(() => '<span class="v30-metric" data-v30-metric>—</span>').join('') + '</div>' +
+      '<div class="v30-actions">' +
+        '<span class="badge v30-mult" data-v30-mult title="Multiplicador de Rebirth ativo nesta aba">x1</span>' +
+        '<button class="btn btn-primary btn-sm v30-go" type="button" data-v30-go><i class="fa-solid fa-bolt"></i> <span data-v30-go-label>Ir</span></button>' +
+        '<button class="btn btn-secondary btn-icon btn-sm v30-more" type="button" data-v30-more aria-expanded="false" aria-label="Mais ações desta aba" title="Mais ações"><i class="fa-solid fa-ellipsis"></i></button>' +
+        '<div class="v30-menu" data-v30-menu hidden>' +
+          (v26 ? '<button class="v30-menu-item" type="button" data-v30-do="v26"><i class="fa-solid ' + v26.icon + '"></i> ' + esc(v26.label) + '</button>' : '') +
+          (v28 ? '<button class="v30-menu-item" type="button" data-v30-do="v28"><i class="fa-solid ' + v28.icon + '"></i> ' + esc(v28.label) + '</button>' : '') +
+          '<button class="v30-menu-item" type="button" data-v30-do="copy"><i class="fa-solid fa-clipboard"></i> Copiar resumo</button>' +
+          '<button class="v30-menu-item danger" type="button" data-v30-do="hide"><i class="fa-solid fa-xmark"></i> Dispensar por hoje</button>' +
+        '</div>' +
+      '</div>';
+    page.insertBefore(bar, page.firstChild);
+    v30Paint(id);
+  });
+}
+function v30CloseMenus(except) {
+  $$('[data-v30-menu]').forEach((m) => { if (m !== except) m.hidden = true; });
+  $$('[data-v30-more]').forEach((b) => { if (!except || b.parentNode !== except.parentNode) b.setAttribute('aria-expanded', 'false'); });
+}
+function v30Run(id, kind, btn) {
+  const page = document.getElementById('page-' + id);
+  if (kind === 'v26') {
+    const b = page && $('[data-v26-action="' + id + '"]', page);
+    if (b) b.click(); else toast('Esta ação não está disponível agora.', 'fa-circle-info', true);
+    return;
+  }
+  if (kind === 'v28') {
+    const b = page && $('[data-v28-action="' + id + '"]', page);
+    if (b) b.click(); else toast('Esta ação não está disponível agora.', 'fa-circle-info', true);
+    return;
+  }
+  if (kind === 'copy') {
+    const values = v28MetricValues(id);
+    v24Copy((TAB_MAP[id] ? TAB_MAP[id].title : id) + ' · ' + values.join(' · '), 'Resumo da aba copiado.');
+    return;
+  }
+  if (kind === 'hide') {
+    const list = v30Dismissed();
+    if (list.indexOf(id) === -1) list.push(id);
+    save(); v30Paint(id);
+    toast('Barra dispensada por hoje.', 'fa-check');
+  }
+}
+function v30Go(id) {
+  const plan = V29_PLAN[id];
+  if (!plan) return;
+  switchTab(plan.tab || id);
+  if (plan.sel) setTimeout(() => { const el = $(plan.sel); if (el && el.focus) el.focus(); }, 60);
+}
+function bindV30() {
+  document.addEventListener('click', (e) => {
+    const more = e.target.closest('[data-v30-more]');
+    if (more) {
+      const bar = more.closest('[data-v30-bar]');
+      const menu = bar && $('[data-v30-menu]', bar);
+      if (!menu) return;
+      const willOpen = menu.hidden;
+      v30CloseMenus(menu);
+      menu.hidden = !willOpen;
+      more.setAttribute('aria-expanded', String(willOpen));
+      return;
+    }
+    const item = e.target.closest('[data-v30-do]');
+    if (item) {
+      const bar = item.closest('[data-v30-bar]');
+      if (!bar) return;
+      v30CloseMenus();
+      v30Run(bar.dataset.v30Bar, item.dataset.v30Do, item);
+      return;
+    }
+    const go = e.target.closest('[data-v30-go]');
+    if (go) {
+      const bar = go.closest('[data-v30-bar]');
+      if (bar) v30Go(bar.dataset.v30Bar);
+      return;
+    }
+    if (!e.target.closest('[data-v30-bar]')) v30CloseMenus();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') v30CloseMenus(); });
+}
+
+/* ---------- 43-B. Arena sináptica ---------- */
+const ARENA_PADS = [
+  { icon: 'fa-star', name: 'Estrela', freq: 523.25 },
+  { icon: 'fa-bolt', name: 'Pulso', freq: 659.25 },
+  { icon: 'fa-moon', name: 'Eclipse', freq: 783.99 },
+  { icon: 'fa-sun', name: 'Solar', freq: 1046.5 }
+];
+const ARENA_DIFF = {
+  calm: { name: 'Tranquilo', on: 620, off: 200, gap: 420 },
+  normal: { name: 'Normal', on: 440, off: 130, gap: 300 },
+  blitz: { name: 'Relâmpago', on: 300, off: 85, gap: 200 }
+};
+const arena = { seq: [], input: 0, level: 1, lives: 3, playing: false, busy: false, paused: false, timers: [], coins: 0, xp: 0, newRecord: false };
+function arenaState() {
+  if (!state.arena || typeof state.arena !== 'object') state.arena = Object.assign({}, DEFAULT_STATE.arena);
+  return state.arena;
+}
+function arenaDailyTarget() {
+  const key = dateKey();
+  let seed = 0;
+  for (let i = 0; i < key.length; i++) seed = (seed * 31 + key.charCodeAt(i) + i) % 9973;
+  return 4 + (seed % 4);
+}
+function arenaHelpText() {
+  return 'Nível ' + arena.level + ' · ' + arena.seq.length + ' sinal(is) · ' + arena.lives + ' vida(s)';
+}
+function arenaClearTimers() {
+  arena.timers.forEach((t) => clearTimeout(t));
+  arena.timers = [];
+}
+function arenaPadEl(i) {
+  const page = document.getElementById('page-arena');
+  return page ? page.querySelector('[data-pad="' + i + '"]') : null;
+}
+function arenaFlash(i, cls) {
+  const el = arenaPadEl(i);
+  if (!el) return;
+  el.classList.add(cls);
+  setTimeout(() => el.classList.remove(cls), cls === 'is-error' ? 520 : 240);
+}
+function arenaBeep(i, kind) {
+  if (!state.soundEnabled) return;
+  const ctx = fxAudioCtxGet();
+  if (!ctx) return;
+  try {
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = kind === 'error' ? 'sawtooth' : 'sine';
+    osc.frequency.value = kind === 'error' ? 132 : (ARENA_PADS[i] ? ARENA_PADS[i].freq : 440);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(kind === 'error' ? 0.14 : 0.1, now + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + (kind === 'error' ? 0.42 : 0.3));
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.45);
+  } catch (e) { /* áudio bloqueado até o primeiro toque */ }
+}
+function arenaSetStatus(stateName, label) {
+  const badge = $('#arenaStatus');
+  if (!badge) return;
+  badge.textContent = label;
+  badge.dataset.state = stateName;
+}
+function arenaHud() {
+  const s = arenaState();
+  const set = (sel, value) => { const el = $(sel); if (el && el.textContent !== String(value)) el.textContent = value; };
+  set('#arenaLevel', arena.playing ? arena.level : s.best);
+  set('#arenaBest', s.best);
+  set('#arenaLives', arena.playing ? String(arena.lives) : '3');
+  set('#arenaEarn', money(arena.playing ? arena.coins : 0));
+  const livesEl = $('#arenaLives');
+  if (livesEl) livesEl.dataset.low = String(arena.playing && arena.lives <= 1);
+  const stop = $('#arenaStopBtn');
+  if (stop) stop.hidden = !arena.playing;
+  const start = $('#arenaStartBtn');
+  if (start) start.innerHTML = arena.playing
+    ? '<i class="fa-solid fa-rotate-right"></i> Reiniciar partida'
+    : '<i class="fa-solid fa-play"></i> Começar partida';
+  const page = document.getElementById('page-arena');
+  if (page) {
+    page.querySelectorAll('[data-arena-diff]').forEach((b) => b.classList.toggle('active', b.dataset.arenaDiff === s.difficulty));
+    page.querySelectorAll('[data-pad]').forEach((b) => b.disabled = !arena.playing || arena.busy);
+    page.classList.toggle('arena-live', arena.playing);
+  }
+}
+function arenaPlayback() {
+  arenaClearTimers();
+  arena.busy = true;
+  arena.input = 0;
+  arenaSetStatus('memorize', 'Memorize');
+  const diff = ARENA_DIFF[arenaState().difficulty] || ARENA_DIFF.normal;
+  let t = 420;
+  arena.seq.forEach((pad) => {
+    arena.timers.push(setTimeout(() => { arenaFlash(pad, 'is-lit'); arenaBeep(pad); }, t));
+    t += diff.on + diff.off;
+  });
+  arena.timers.push(setTimeout(() => {
+    arena.timers = [];
+    arena.busy = false;
+    arena.paused = false;
+    arenaSetStatus('turn', 'Sua vez');
+    arenaHud();
+  }, t + diff.gap));
+  arenaHud();
+}
+function arenaNextRound() {
+  arena.seq.push(Math.floor(Math.random() * ARENA_PADS.length));
+  arenaPlayback();
+}
+function arenaStart() {
+  arenaClearTimers();
+  const s = arenaState();
+  arena.seq = [];
+  arena.input = 0;
+  arena.level = 1;
+  arena.lives = 3;
+  arena.coins = 0;
+  arena.xp = 0;
+  arena.newRecord = false;
+  arena.playing = true;
+  arena.busy = true;
+  arena.paused = false;
+  s.plays += 1;
+  save();
+  arenaNextRound();
+  arenaSetStatus('memorize', 'Memorize');
+  toast('Arena: memorize a sequência e repita com toque ou teclas 1 a 4.', 'fa-gamepad');
+}
+function arenaLevelClear() {
+  const s = arenaState();
+  const coins = 2 + Math.floor(arena.level / 2);
+  const xp = 3 + arena.level;
+  arena.coins += coins;
+  arena.xp += xp;
+  addCoins(coins);
+  addXp(xp, true);
+  s.levelTotal += 1;
+  if (arena.level > s.best) { s.best = arena.level; arena.newRecord = true; }
+  save();
+  arenaSetStatus('clear', 'Nível ' + arena.level + ' · +' + coins + ' moedas');
+  arena.level += 1;
+  arena.busy = true;
+  arenaHud();
+  if (state.currentTab === 'arena') renderArena();
+  arenaClearTimers();
+  arena.timers.push(setTimeout(() => { arena.timers = []; arenaNextRound(); }, 760));
+}
+function arenaInput(i) {
+  if (!arena.playing || arena.busy) return;
+  if (i === arena.seq[arena.input]) {
+    arenaFlash(i, 'is-lit');
+    arenaBeep(i);
+    arena.input += 1;
+    if (arena.input >= arena.seq.length) {
+      arena.busy = true;
+      arenaLevelClear();
+    }
+    return;
+  }
+  arenaFlash(i, 'is-error');
+  arenaBeep(i, 'error');
+  arena.lives -= 1;
+  arenaHud();
+  arena.busy = true;
+  if (arena.lives <= 0) {
+    arenaSetStatus('over', 'Fim da partida');
+    arenaClearTimers();
+    arena.timers.push(setTimeout(() => { arena.timers = []; arenaFinish(); }, 620));
+  } else {
+    arenaSetStatus('again', 'Errou · repita');
+    arenaClearTimers();
+    arena.timers.push(setTimeout(() => { arena.timers = []; arenaPlayback(); }, 780));
+  }
+}
+function arenaFinish() {
+  arenaClearTimers();
+  const s = arenaState();
+  arena.playing = false;
+  arena.busy = false;
+  s.rewards += arena.coins;
+  if (arena.newRecord) {
+    addCoins(30);
+    addXp(60, true);
+    toast('Novo recorde da Arena: nível ' + s.best + '! +30 moedas e +60 XP.', 'fa-trophy');
+  } else {
+    toast('Partida encerrada no nível ' + Math.max(0, arena.level - 1) + '. Recorde: ' + s.best + '.', 'fa-gamepad');
+  }
+  arena.newRecord = false;
+  save();
+  if (state.currentTab === 'arena') renderArena();
+  renderJourney();
+}
+function arenaStop() {
+  arenaClearTimers();
+  arena.playing = false;
+  arena.busy = false;
+  arenaSetStatus('idle', 'pronto');
+  arenaHud();
+  renderArena();
+}
+function arenaLeave() {
+  if (!arena.playing) return;
+  arenaClearTimers();
+  arena.paused = true;
+  arena.busy = true;
+  arenaSetStatus('paused', 'pausado');
+  arenaHud();
+}
+function arenaEnter() {
+  if (arena.playing && arena.paused) arenaPlayback();
+  else if (!arena.playing) arenaSetStatus('idle', 'pronto');
+  arenaHud();
+  renderArena();
+}
+function arenaClaimDaily() {
+  const s = arenaState();
+  const target = arenaDailyTarget();
+  if (s.dailyDate === dateKey()) { toast('Desafio de hoje já resgatado. Volte amanhã.', 'fa-calendar-day'); return; }
+  if (s.best < target) { toast('Chegue ao nível ' + target + ' para resgatar o desafio de hoje.', 'fa-trophy', true); return; }
+  s.dailyDate = dateKey();
+  addCoins(45);
+  addXp(50, true);
+  save();
+  toast('Desafio do dia resgatado: +45 moedas e +50 XP!', 'fa-trophy');
+  renderArena();
+  renderJourney();
+}
+function arenaMedal(best) {
+  if (best >= 12) return { icon: 'fa-crown', name: 'Mente de titânio' };
+  if (best >= 8) return { icon: 'fa-award', name: 'Sinapse de aço' };
+  if (best >= 5) return { icon: 'fa-medal', name: 'Pulso firme' };
+  if (best >= 2) return { icon: 'fa-bolt', name: 'Faísca' };
+  return { icon: 'fa-seedling', name: 'Aquecendo' };
+}
+function arenaFichaText() {
+  const s = arenaState();
+  const medal = arenaMedal(s.best);
+  return 'Arena sináptica · recorde nível ' + s.best + ' · ' + s.plays + ' partida(s) · ' + s.levelTotal + ' nível(is) concluído(s) · ' + money(s.rewards) + ' moedas ganhas · medalha ' + medal.name;
+}
+function arenaCopyFicha() { v24Copy(arenaFichaText(), 'Ficha da arena copiada.'); }
+function renderArena() {
+  const page = document.getElementById('page-arena');
+  if (!page) return;
+  const s = arenaState();
+  const target = arenaDailyTarget();
+  const ficha = $('#arenaFicha');
+  if (ficha) {
+    const medal = arenaMedal(s.best);
+    const rows = [
+      { icon: 'fa-trophy', label: 'Recorde', value: 'nível ' + s.best },
+      { icon: 'fa-gamepad', label: 'Partidas', value: money(s.plays) },
+      { icon: 'fa-layer-group', label: 'Níveis concluídos', value: money(s.levelTotal) },
+      { icon: 'fa-coins', label: 'Moedas ganhas', value: money(s.rewards) },
+      { icon: medal.icon, label: 'Medalha', value: medal.name }
+    ];
+    ficha.innerHTML = rows.map((r) => '<div class="arena-ficha-row"><span><i class="fa-solid ' + r.icon + '"></i> ' + esc(r.label) + '</span><b>' + esc(r.value) + '</b></div>').join('');
+  }
+  const dailyText = $('#arenaDailyText');
+  if (dailyText) dailyText.innerHTML = 'Chegue ao <b>nível ' + target + '</b> hoje e resgate <b>+45 moedas</b> e <b>+50 XP</b>. Seu recorde atual é o nível ' + s.best + '.';
+  const dailyBar = $('#arenaDailyBar');
+  if (dailyBar) dailyBar.style.width = clamp((s.best / target) * 100, 0, 100) + '%';
+  const dailyBtn = $('#arenaDailyBtn');
+  if (dailyBtn) {
+    const claimed = s.dailyDate === dateKey();
+    dailyBtn.disabled = claimed || s.best < target;
+    dailyBtn.innerHTML = claimed
+      ? '<i class="fa-solid fa-check"></i> Resgatado hoje'
+      : (s.best >= target ? '<i class="fa-solid fa-gift"></i> Resgatar desafio' : '<i class="fa-solid fa-lock"></i> Falta o nível ' + target);
+  }
+  const dailyBadge = $('#arenaDailyBadge');
+  if (dailyBadge) dailyBadge.textContent = s.dailyDate === dateKey() ? 'concluído' : 'nível ' + target;
+  if (!arena.playing) arenaSetStatus('idle', 'pronto');
+  arenaHud();
+}
+function bindArena() {
+  const page = document.getElementById('page-arena');
+  if (!page || page.dataset.bound) return;
+  page.dataset.bound = '1';
+  page.addEventListener('click', (e) => {
+    const pad = e.target.closest('[data-pad]');
+    if (pad) { arenaInput(Number(pad.dataset.pad)); return; }
+    const diff = e.target.closest('[data-arena-diff]');
+    if (diff) {
+      arenaState().difficulty = diff.dataset.arenaDiff;
+      save();
+      arenaHud();
+      toast('Velocidade ' + (ARENA_DIFF[arenaState().difficulty] || ARENA_DIFF.normal).name + '.', 'fa-gauge-high');
+      return;
+    }
+    if (e.target.closest('#arenaStartBtn')) { arenaStart(); return; }
+    if (e.target.closest('#arenaStopBtn')) { arenaStop(); return; }
+    if (e.target.closest('#arenaCopyBtn')) { arenaCopyFicha(); return; }
+    if (e.target.closest('#arenaDailyBtn')) { arenaClaimDaily(); }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (state.currentTab !== 'arena') return;
+    const typing = ['INPUT', 'TEXTAREA', 'SELECT'].indexOf(document.activeElement && document.activeElement.tagName) !== -1;
+    if (typing) return;
+    if (/^[1-4]$/.test(e.key)) { e.preventDefault(); arenaInput(Number(e.key) - 1); }
+    if (e.key === 'Enter' && !arena.playing) { e.preventDefault(); arenaStart(); }
+  });
+}
+function registerV30Commands() {
+  if (typeof COMMANDS !== 'object' || !COMMANDS) return;
+  Object.assign(COMMANDS, {
+    arena: { desc: 'Abre e inicia a Arena sináptica', run: () => { switchTab('arena'); arenaStart(); return 'Arena iniciada · recorde nível ' + arenaState().best + ' · desafio do dia pede nível ' + arenaDailyTarget() + '.'; } },
+    barra: { desc: 'Dispensa a barra da aba atual por hoje', run: () => { const id = state.currentTab || 'hoje'; const list = v30Dismissed(); if (list.indexOf(id) === -1) list.push(id); save(); v30Paint(id); return 'Barra da aba ' + id + ' dispensada por hoje.'; } }
+  });
+}
+function initV30() {
+  if (initV30.ready) return;
+  initV30.ready = true;
+  v30BuildBars();
+  bindV30();
+  bindArena();
+  registerV30Commands();
+  renderArena();
+  v30PaintCurrent();
+}
+const v30SwitchBase = switchTab;
+switchTab = function (id, opts) {
+  const previous = state.currentTab;
+  v30SwitchBase(id, opts);
+  if (previous === 'arena' && id !== 'arena') arenaLeave();
+  if (id === 'arena') arenaEnter();
+  v30Paint(id);
+};
+const v30PaintTopbarBase = paintTopbar;
+paintTopbar = function () {
+  v30PaintTopbarBase();
+  v30PaintCurrent();
+};
+const v30BootBase = boot;
+boot = function () {
+  v30BootBase();
+  initV30();
 };
 
 /* Compatibilidade: o rodapé do núcleo v24 é mantido como marcador. */

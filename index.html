@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Geekie Study Hub v28.0 — cockpit de estudos offline com foco, estatísticas ao vivo, metas, flashcards, quiz, progressão, Rebirth com foguete, favoritos, wallpapers por tema, previews animados de itens, radar por aba, central administrativa restrita e ferramentas.">
-<title>Geekie Study Hub v29.0.0</title>
+<meta name="description" content="Geekie Study Hub v30.0.0 — cockpit de estudos offline com Arena sináptica jogável, barra única por aba, foco, estatísticas ao vivo, metas, flashcards, quiz, progressão, Rebirth com foguete, wallpapers por tema, estúdio de notas e ferramentas.">
+<title>Geekie Study Hub v30.0.0</title>
 <link rel="icon" id="pageIcon" href="https://i.postimg.cc/gcHHYqtC/fire-geekie.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&family=Orbitron:wght@400;700&family=Space+Grotesk:wght@400;600;700&family=Caveat:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=29.0.0">
+<link rel="stylesheet" href="style.css?v=30.0.0">
 </head>
 <body>
 
@@ -24,7 +24,7 @@
       </span>
       <div>
         <strong>Geekie Study Hub</strong>
-        <span class="login-version">v29.0.0 · offline first</span>
+        <span class="login-version">v30.0.0 · offline first</span>
       </div>
     </div>
     <h1 class="login-title" id="loginTitle">Acesse seu cockpit de estudos</h1>
@@ -55,9 +55,9 @@
       <span class="tutorial-icon"><i class="fa-solid fa-compass" id="tutorialStepIcon"></i></span>
       <div>
         <h2 id="tutTitle">Portal Geekie</h2>
-        <p id="tutorialStepMeta">Aba 1 de 29</p>
+        <p id="tutorialStepMeta">Aba 1 de 30</p>
       </div>
-      <span class="badge" id="tutorialProgress">1 / 29</span>
+      <span class="badge" id="tutorialProgress">1 / 30</span>
     </header>
     <div class="tutorial-bar"><span id="tutorialProgressFill"></span></div>
     <div class="tutorial-body">
@@ -99,10 +99,10 @@
     </label>
     <nav class="nav" id="navGroups" aria-label="Abas do hub"></nav>
     <div class="sidebar-foot">
-      <button class="nav-action nav-shortcut" type="button" id="navDevlogRecentBtn" title="Últimas 3 do Dev Log · v29.0.0 (Ctrl+Shift+D)" aria-label="Abrir as 3 últimas do Dev Log (Ctrl+Shift+D)"><i class="fa-solid fa-clock-rotate-left"></i><span class="nav-action-text">Últimas 3 · v29</span> <kbd>Ctrl Shift D</kbd></button>
+      <button class="nav-action nav-shortcut" type="button" id="navDevlogRecentBtn" title="Últimas 3 do Dev Log · v30.0.0 (Ctrl+Shift+D)" aria-label="Abrir as 3 últimas do Dev Log (Ctrl+Shift+D)"><i class="fa-solid fa-clock-rotate-left"></i><span class="nav-action-text">Últimas 3 · v30</span> <kbd>Ctrl Shift D</kbd></button>
       <button class="nav-action" type="button" id="fabTutorialBtn" title="Rever tutorial" aria-label="Rever tutorial"><i class="fa-solid fa-circle-question"></i><span class="nav-action-text">Rever tutorial</span></button>
       <button class="nav-action" type="button" id="navPaletteBtn" title="Comandos (Ctrl+K)" aria-label="Abrir a paleta de comandos (Ctrl+K)"><i class="fa-solid fa-terminal"></i><span class="nav-action-text">Comandos</span> <kbd>Ctrl K</kbd></button>
-      <span class="sidebar-version" id="sidebarVersion">v29.0.0</span>
+      <span class="sidebar-version" id="sidebarVersion">v30.0.0</span>
     </div>
   </aside>
 
@@ -213,6 +213,57 @@
             <div class="card-head"><h3><i class="fa-solid fa-bolt"></i> Atalhos rápidos</h3></div>
             <div class="quick-grid" id="hojeQuick"></div>
           </article>
+        </div>
+      </section>
+
+      <!-- ===== ARENA ===== -->
+      <section class="page" id="page-arena" data-tab="arena">
+        <article class="card arena-hero">
+          <div class="arena-hero-copy">
+            <span class="hero-kicker"><i class="fa-solid fa-gamepad"></i> Arena sináptica</span>
+            <h1>Memorize o pulso. Repita a sequência.</h1>
+            <p class="arena-lede">Quatro pads, uma sequência que cresce a cada nível e três vidas. Cada nível concluído paga moedas e XP de verdade, com todos os seus multiplicadores.</p>
+            <div class="row arena-start-row">
+              <button class="btn btn-primary btn-lg" id="arenaStartBtn" type="button" data-fx="shine"><i class="fa-solid fa-play"></i> Começar partida</button>
+              <button class="btn btn-secondary btn-lg" id="arenaStopBtn" type="button" hidden><i class="fa-solid fa-stop"></i> Encerrar</button>
+            </div>
+            <div class="chips" id="arenaDifficulty" aria-label="Velocidade da sequência">
+              <button class="chip" type="button" data-arena-diff="calm">Tranquilo</button>
+              <button class="chip active" type="button" data-arena-diff="normal">Normal</button>
+              <button class="chip" type="button" data-arena-diff="blitz">Relâmpago</button>
+            </div>
+          </div>
+          <div class="arena-hud">
+            <div class="arena-stat"><span>Nível</span><b id="arenaLevel">1</b></div>
+            <div class="arena-stat"><span>Recorde</span><b id="arenaBest">0</b></div>
+            <div class="arena-stat"><span>Vidas</span><b id="arenaLives">3</b></div>
+            <div class="arena-stat"><span>Ganho</span><b id="arenaEarn">0</b></div>
+          </div>
+        </article>
+        <div class="grid grid-2 grid-top">
+          <article class="card arena-board-card">
+            <div class="card-head"><h3><i class="fa-solid fa-border-all"></i> Tabuleiro</h3><span class="badge" id="arenaStatus" data-state="idle">pronto</span></div>
+            <div class="arena-board" id="arenaBoard" role="group" aria-label="Pads da arena">
+              <button class="arena-pad pad-0" type="button" data-pad="0" aria-label="Pad 1, Estrela"><i class="fa-solid fa-star"></i><span class="arena-pad-key">1</span></button>
+              <button class="arena-pad pad-1" type="button" data-pad="1" aria-label="Pad 2, Pulso"><i class="fa-solid fa-bolt"></i><span class="arena-pad-key">2</span></button>
+              <button class="arena-pad pad-2" type="button" data-pad="2" aria-label="Pad 3, Eclipse"><i class="fa-solid fa-moon"></i><span class="arena-pad-key">3</span></button>
+              <button class="arena-pad pad-3" type="button" data-pad="3" aria-label="Pad 4, Solar"><i class="fa-solid fa-sun"></i><span class="arena-pad-key">4</span></button>
+            </div>
+            <p class="hint"><i class="fa-solid fa-keyboard"></i> Toque nos pads ou use as teclas 1 a 4. Enter começa uma partida nova.</p>
+          </article>
+          <div class="v30-stack">
+            <article class="card arena-daily">
+              <div class="card-head"><h3><i class="fa-solid fa-trophy"></i> Desafio do dia</h3><span class="badge" id="arenaDailyBadge">—</span></div>
+              <p class="hint" id="arenaDailyText">Chegue ao nível 5 hoje para resgatar a recompensa.</p>
+              <div class="progress"><span id="arenaDailyBar" style="width:0%"></span></div>
+              <button class="btn btn-primary btn-sm btn-block" id="arenaDailyBtn" type="button"><i class="fa-solid fa-gift"></i> Resgatar desafio</button>
+            </article>
+            <article class="card arena-ficha-card">
+              <div class="card-head"><h3><i class="fa-solid fa-clipboard-list"></i> Ficha da arena</h3>
+                <button class="btn btn-ghost btn-icon btn-sm" id="arenaCopyBtn" type="button" aria-label="Copiar ficha" title="Copiar ficha"><i class="fa-solid fa-copy"></i></button></div>
+              <div class="arena-ficha" id="arenaFicha"></div>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -978,7 +1029,7 @@
         <div class="grid grid-2 grid-top">
           <article class="card">
             <div class="card-head"><h3><i class="fa-solid fa-pen-nib"></i> Título da página</h3></div>
-            <div class="title-preview" id="titlePreview">Geekie Study Hub v29.0.0</div>
+            <div class="title-preview" id="titlePreview">Geekie Study Hub v30.0.0</div>
             <label class="field"><span>Texto</span><input type="text" id="titleTextInput" class="input" maxlength="60"></label>
             <div class="toolbar">
               <select id="titleFontSelect" aria-label="Fonte"></select>
@@ -1077,9 +1128,9 @@
           <div class="card-head"><h3><i class="fa-solid fa-clock-rotate-left"></i> Dev Log</h3>
             <div class="row">
               <button class="btn btn-secondary btn-sm" id="devlogRecentBtn" type="button" data-fx="lift"><i class="fa-solid fa-layer-group"></i> Últimas 3 <kbd>Ctrl Shift D</kbd></button>
-              <span class="badge" id="devlogBuild">v29.0.0</span>
+              <span class="badge" id="devlogBuild">v30.0.0</span>
             </div></div>
-          <p class="hint">Registro de alterações do hub. A v29.0.0 transformou as Notas em um estúdio de escrita: seis presets de estudo (mapa mental, Cornell, resumo, Feynman, plano de revisão e cartões), fontes e tamanhos próprios, cinco temas de bloco, ficha da nota com sumário, meta diária de palavras e modo foco. O Rebirth foi a quatorze ciclos com Órion, Buraco de Minhoca e Proto-Universo, cada um com tema, título e pet exclusivos, e entraram cinco códigos novos (42 no total). Todas as 29 abas ganharam uma barra de plano com a próxima ação recomendada, e os gráficos passaram a usar as três cores do tema. A v28 levou o Rebirth a onze ciclos; a v27 trouxe Eclipse, Andrômeda e Big Bang. O atalho <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> abre as três últimas; <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> vai direto ao Rebirth. O README guarda o restante.</p>
+          <p class="hint">Registro de alterações do hub. A v30.0.0 trouxe a <b>Arena sináptica</b>: um jogo de memória com quatro pads, sequência crescente, três vidas, três velocidades, recorde salvo, desafio do dia com recompensa e ficha de desempenho — cada nível paga moedas e XP de verdade. As quatro barras empilhadas de cada aba (resumo v25, ações v26, faixa v28 e plano v29) viraram <b>uma barra única</b> no topo, com leitura, plano, métricas e ações no mesmo lugar, e o layout mobile foi reorganizado. A v29 transformou as Notas em estúdio de escrita e levou o Rebirth a quatorze ciclos. O atalho <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> abre as três últimas; <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> vai direto ao Rebirth. O README guarda o restante.</p>
           <div class="toolbar">
             <div class="chips" id="devlogFilters">
               <button class="chip active" type="button" data-filter="all">Tudo</button>
@@ -1149,7 +1200,7 @@
       <span class="devlog-recent-icon" aria-hidden="true"><i class="fa-solid fa-clock-rotate-left"></i></span>
       <div>
         <h3 id="devlogRecentTitle">Últimas atualizações</h3>
-        <p>As três entradas mais recentes · v29.0.0 no topo · copie o resumo ou baixe o Dev Log.</p>
+        <p>As três entradas mais recentes · v30.0.0 no topo · copie o resumo ou baixe o Dev Log.</p>
       </div>
       <button class="btn btn-icon btn-ghost" id="devlogRecentClose" type="button" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
     </header>
@@ -1243,13 +1294,13 @@
 
 <div class="overlay" id="whatsNewOverlay" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="whatsNewTitle">
-    <div class="card-head"><h3 id="whatsNewTitle"><i class="fa-solid fa-wand-magic-sparkles"></i> Novidades da v29.0.0</h3>
+    <div class="card-head"><h3 id="whatsNewTitle"><i class="fa-solid fa-wand-magic-sparkles"></i> Novidades da v30.0.0</h3>
       <button class="btn btn-icon btn-ghost" id="whatsNewClose" type="button" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button></div>
     <ul class="whatsnew-list" id="whatsNewList"></ul>
     <button class="btn btn-primary btn-block" id="whatsNewStart" type="button">Começar a explorar</button>
   </div>
 </div>
 
-<script src="script.js?v=29.0.0"></script>
+<script src="script.js?v=30.0.0"></script>
 </body>
 </html>

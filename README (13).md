@@ -2,7 +2,7 @@
 
 Hub de estudos em **3 arquivos** (HTML, CSS e JS), sem build e sem dependências locais — só os ícones e as fontes vêm de CDN.
 
-Versão atual: **v29.0.0**
+Versão atual: **v30.0.0**
 
 ```
 index.html
@@ -52,6 +52,47 @@ Login: crie uma conta local, entre com ela ou clique em **Entrar como convidado*
 
 ---
 
+## O que mudou na v30.0.0
+
+### 1. Arena sináptica: um jogo de verdade no hub
+
+- A aba **Arena** traz um jogo de memória de quatro pads: o jogo mostra uma sequência de luzes (com som opcional) e você repete na mesma ordem.
+- A sequência cresce a cada nível e você tem **três vidas** — um erro repete a mesma rodada, três erros encerram a partida.
+- **Cada nível concluído paga moedas e XP de verdade**: 2 + metade do nível em moedas e 3 + nível em XP, passando por multiplicador de sequência, boost e Rebirth.
+- Três velocidades (**Tranquilo**, **Normal** e **Relâmpago**), teclas **1 a 4** no desktop, toque no celular e `Enter` para começar outra partida.
+- Recorde, partidas, níveis concluídos, moedas ganhas e medalha ficam salvos em `arena`, com **recorde novo pagando +30 moedas e +60 XP**.
+
+### 2. Desafio do dia e ficha da arena
+
+- O **desafio do dia** sorteia um nível-alvo diferente a cada data (nível 4 a 7) e paga **45 moedas e 50 XP** ao ser alcançado, uma vez por dia.
+- A **ficha da arena** funciona como os previews das outras abas: recorde, partidas, níveis concluídos, moedas ganhas e medalha (de *Aquecendo* a *Mente de titânio*), com botão de copiar.
+- **Duas conquistas novas** na Trilha: nível 5 da Arena e desafio do dia resgatado (a trilha passa a **23 conquistas**).
+- A Arena aparece nos atalhos da aba Hoje e o comando **`arena`** abre e já começa uma partida.
+
+### 3. Quatro barras por aba viram uma só
+
+- O resumo v25, a segunda ação v26, a faixa de métricas v28 e o plano v29 estavam **empilhados em quatro camadas** dentro de cada aba. Agora tudo vive em **uma única barra no topo**.
+- A barra mostra a leitura da aba, o **plano recomendado**, **três métricas ao vivo**, o multiplicador de Rebirth e o botão da próxima ação.
+- As ações secundárias (a antiga segunda ação v26, a terceira ação v28, copiar resumo e dispensar por hoje) foram para o menu **⋯** ao lado do botão principal.
+- O comando **`barra`** dispensa a barra da aba atual por um dia, e o plano continua dispensável pelo **×**.
+- Todas as **30 abas** usam a mesma estrutura, inclusive a Arena.
+
+### 4. Layout mobile arrumado
+
+- Na aba **Notas** o editor passa a vir **antes** da lista de anotações no celular, com a lista limitada em altura e a ficha logo abaixo.
+- A barra única se reorganiza em três linhas (leitura, ações e métricas roláveis) sem estourar a largura.
+- Os presets de estudo viram uma faixa rolável, os campos do estúdio caem para duas colunas e depois para uma, e as pílulas da topbar passam a quebrar linha em vez de cortar.
+- O tabuleiro da Arena mantém proporção e área de toque, e o título da aba volta a aparecer na topbar do celular.
+
+### 5. Temas novos conferidos, Dev Log e README
+
+- Os temas **Cinturão de Órion**, **Buraco de Minhoca** e **Proto-Universo** foram conferidos em desktop e mobile: wallpaper, paleta tripla, cards, barra única e gráficos alinhados.
+- O Dev Log recebeu **5 entradas v30.0.0**; o atalho `Ctrl+Shift+D` abre direto nas novidades da v30 e o cartão de novidades mostra os itens da versão.
+- O terminal passa a **47 comandos** (`arena` e `barra` são os novos) e o tutorial cobre **30 abas**.
+- Este README foi atualizado com a Arena, a barra única, os ajustes mobile, os comandos e os campos novos de estado.
+
+---
+
 ## O que mudou na v29.0.0
 
 ### 1. Notas viram um estúdio de escrita
@@ -63,7 +104,7 @@ Login: crie uma conta local, entre com ela ou clique em **Entrar como convidado*
 - **Sumário automático:** lista títulos, tópicos e itens numerados da nota e leva ao trecho com um clique.
 - **Meta diária de escrita:** define de 0 a 5.000 palavras, acompanha o total escrito hoje em barra de progresso e avisa quando a meta é batida. O total fica guardado por dia em `noteWords`.
 - **Modo foco:** esconde a lista lateral e deixa só o texto; `Esc` volta ao normal.
-- **Duas conquistas novas:** meta diária de escrita batida e três presets de estúdio usados (a trilha passa a **21 conquistas**).
+- **Duas conquistas novas:** meta diária de escrita batida e três presets de estúdio usados (a trilha passa a **23 conquistas**).
 
 ### 2. Rebirth vai a quatorze ciclos
 
@@ -442,7 +483,7 @@ Cada aba recebeu uma barra de **Ações rápidas** no fim da página, com atalho
 | **Loja** | Seção de boosts com status ativo e botão de estender |
 | **Títulos** | Níveis Ascendido e Lenda Eterna (12 títulos) |
 | **Pets** | Nível por XP (alimentar e sessões), +15% de renda por nível e 2 pets novos |
-| **Trilha** | 5 marcos e 6 conquistas novas, mais as duas do estúdio de notas (15 marcos, 21 conquistas) |
+| **Trilha** | 5 marcos e 6 conquistas novas, mais as duas do estúdio de notas e as duas da Arena (15 marcos, 23 conquistas) |
 | **Clicker** | 6 melhorias, críticos, núcleo dourado, talentos, marcos e mais trocas |
 | **Recompensas** | Três códigos v23: `BAU23`, `SEMANA23` e `IMORTAL23` |
 | **Notas** | Estatísticas de escrita (notas, palavras, tags e fixadas) |
@@ -490,12 +531,13 @@ Cada aba recebeu uma barra de **Ações rápidas** no fim da página, com atalho
 
 ---
 
-## As 29 abas
+## As 30 abas
 
-Todas as 29 abas têm **Ações rápidas** (v24), um **radar contextual** (v25) com indicador ao vivo, **duas ações** (v26) que resolvem a próxima tarefa e, na v28, uma **faixa de resumo** com três indicadores ao vivo mais uma terceira ação contextual.
+Todas as 30 abas têm, no topo, uma **barra única** (v30) que reúne o radar contextual (v25), as duas ações (v26), a faixa de três indicadores (v28) e o plano recomendado (v29) — com o botão da próxima ação e o menu de ações secundárias.
 
 | Aba | O que faz |
 | --- | --- |
+| **Arena** | Jogo de memória de quatro pads com sequência crescente, três vidas, três velocidades, recorde salvo, desafio do dia, ficha de desempenho e recompensas reais em moedas e XP |
 | **Hoje** | Baú diário, missões do dia e da semana, painel Foguinho, meta de foco, metas, revisões, planner e atalhos |
 | **Pomodoro** | Ciclos com presets 25/5, 50/10, 60/10 e 90/15, pausa longa e ciclos configuráveis, matéria, som, prévia de XP e `Espaço` para iniciar/pausar |
 | **Metas** | Matéria, prioridade, prazo, busca, ordenação, filtros (incluindo atrasadas), resumo e limpeza de concluídas |
@@ -506,14 +548,14 @@ Todas as 29 abas têm **Ações rápidas** (v24), um **radar contextual** (v25) 
 | **Estatísticas** | Check-in, sequência, escudos, Foco hoje e Últimos 7 dias ao vivo, heatmap de 12 semanas, insights e CSV |
 | **Diário** | Entrada por dia com rascunho automático, humor, busca, resumo de humor e exportação markdown |
 | **Chat IA** | Tutor local com modos, matéria, resposta progressiva, ações por mensagem e filtro da conversa |
-| **Comandos** | Terminal com 35 comandos, autocomplete, histórico e ajuda |
+| **Comandos** | Terminal com 47 comandos, autocomplete, histórico e ajuda |
 | **Loja** | **Vinte e cinco temas** com wallpaper e paleta de três cores, mini gráfico, favoritos, dois boosts consumíveis, preview completo e **cartão flutuante animado** |
-| **Títulos** | Doze títulos por XP + **onze títulos de Rebirth**, filtro Rebirth, favoritos e **preview com origem, requisito e progresso** |
-| **Pets** | Sete pets comuns + **onze pets de Rebirth**, adoção, energia, alimentação, nível, renda passiva com multiplicador, favoritos e **preview completo** |
-| **Trilha** | Doze níveis, quinze marcos resgatáveis e dezenove conquistas, com **preview de progresso e recompensas** |
-| **Rebirth** | Onze ciclos, botão com confirmação, animação de foguete, multiplicador permanente, reset só de XP/moedas, coleção cósmica, conteúdo exclusivo e histórico |
+| **Títulos** | Doze títulos por XP + **quatorze títulos de Rebirth**, filtro Rebirth, favoritos e **preview com origem, requisito e progresso** |
+| **Pets** | Sete pets comuns + **quatorze pets de Rebirth**, adoção, energia, alimentação, nível, renda passiva com multiplicador, favoritos e **preview completo** |
+| **Trilha** | Doze níveis, quinze marcos resgatáveis e vinte e três conquistas, com **preview de progresso e recompensas** |
+| **Rebirth** | Quatorze ciclos, botão com confirmação, animação de foguete, multiplicador permanente, reset só de XP/moedas, coleção cósmica, conteúdo exclusivo e histórico |
 | **Clicker** | Núcleo 3.0 com doze melhorias, combo, críticos, núcleo dourado, talentos, cinco trocas, marcos, prestígio e renda offline |
-| **Recompensas** | **Trinta e sete** códigos com status, expiração, histórico, cópia por cartão, **preview de prêmios**, energia de núcleo e códigos personalizados fora do catálogo público |
+| **Recompensas** | **Quarenta e dois** códigos com status, expiração, histórico, cópia por cartão, **preview de prêmios**, energia de núcleo e códigos personalizados fora do catálogo público |
 | **Notas** | Busca, tags, autosave, fixar, duplicar, contagem de palavras, estatísticas e exportação `.md`, mais o **estúdio v29**: seis presets de estudo, cinco fontes com tamanho ajustável, cinco temas de bloco, ficha da nota com sumário, meta diária de escrita e modo foco |
 | **Sons ambiente** | Seis camadas (chuva, ruído, ondas, lareira, vento, café), cinco presets, volume geral e timer |
 | **Som de teclado** | Sete estilos, volume e campo de teste |
@@ -573,7 +615,7 @@ Cada subida de nível rende **15 + nível × 10 moedas**; a cada três níveis, 
 
 ## Comandos
 
-Digite `ajuda` para listar, ou `ajuda <comando>` para detalhar. São **40 comandos**.
+Digite `ajuda` para listar, ou `ajuda <comando>` para detalhar. São **47 comandos**.
 
 | Comando | O que faz |
 | --- | --- |
@@ -689,7 +731,9 @@ São **42 códigos públicos**. Um resgate por conta, sem diferenciar maiúscula
 - Campos novos da v23: `boosts`, `dailyChest`, `weeklyStats`, `weeklyClaims`, `subjectLog`, `petXp`, `chestsOpened`, `boostsBought`, `boostsUsed` e, dentro de `clicker`, `talents`, `milestones`, `goldUntil`, `goldNext`, `goldSeen` e `crits`.
 - Campos novos da v24: `portalZoom`, `adminCodeHash`, `adminLog`, `customCodes` e `adminRailCollapsed`. O hash do código root é mesclado sem revelar o texto; a sessão administrativa usa `sessionStorage` (chave `geekieAdminArmed_v24`) e cai ao fechar a aba.
 - Campos novos da v26: `rebirths`, `rebirthLog`, `rebirthBest` e `favs` (com `themes`, `pets`, `titles`). A migração normaliza os tipos e preserva o progresso anterior na mesma chave.
-- Campos novos da v29: `notePrefs` (tema do bloco, fonte, tamanho e meta diária), `noteWords` (palavras escritas por dia), `notePresets`, `noteBlockThemes` e `v29Dismissed` (planos dispensados por dia). `rebirths` é limitado a 0–14.
+- Campos novos da v29: `notePrefs` (tema do bloco, fonte, tamanho e meta diária), `noteWords` (palavras escritas por dia), `notePresets`, `noteBlockThemes` e `v29Dismissed` (barra/plano dispensados por dia). `rebirths` é limitado a 0–14.
+
+Campos novos da v30: `arena` guarda recorde, partidas, níveis concluídos, moedas ganhas, dificuldade e a data do último desafio do dia.
 - A v25 não criou campos novos: os previews, o radar e as ações em lote usam os mesmos dados da v24, na mesma chave, sem migração destrutiva.
 - **Migração automática**: o estado antigo é mesclado com os padrões; `geekieHubState_v20` e `geekieHubState_v194` continuam aceitos.
 - O clicker guarda `lifetime`, `prestige`, `autoExchange`, `buyAmount`, `lastSeen`, `comboBest`, `exchanges`, `talents`, `milestones` e os campos do núcleo dourado.
@@ -741,8 +785,25 @@ São **42 códigos públicos**. Um resgate por conta, sem diferenciar maiúscula
 | **41-A** | **Estúdio de notas v29**: presets de estudo, fontes, tamanhos, temas de bloco, ficha, sumário, meta diária, modo foco, contagem de palavras escritas e wrappers de `renderNotes`/`saveNote` |
 | **41-B** | **Plano por aba v29**: recomendação calculada nas 29 abas, dispensar por dia e ações |
 | **41-C–41-D** | **Gráficos v29** (legenda de total/média/melhor dia/paleta), comandos `plano`/`estudio` e init v29 |
+| **42-A** | **Barra única v30**: monta uma barra por aba, esconde as quatro camadas antigas, pinta leitura/plano/métricas/multiplicador, menu de ações secundárias e dispensar |
+| **42-B** | **Arena v30**: motor de sequência, dificuldades, vidas, som, teclado, recompensas, desafio do dia, ficha, conquistas, comandos `arena`/`barra` e wrappers de `switchTab`/`paintTopbar` |
 
 ## Últimas atualizações
+
+### v30.0.0 — Arena sináptica
+Nova aba com jogo de memória de quatro pads, sequência crescente, três vidas, três velocidades, recorde salvo, desafio do dia e recompensas reais em moedas e XP.
+
+### v30.0.0 — Quatro barras viram uma
+Resumo v25, ação v26, métricas v28 e plano v29 agora vivem em uma barra única no topo de cada aba, com o menu ⋯ para as ações secundárias.
+
+### v30.0.0 — Mobile reorganizado
+Editor de notas antes da lista, barra única em três linhas, presets roláveis, campos do estúdio em colunas e pílulas da topbar quebrando linha em vez de cortar.
+
+### v30.0.0 — Previews e progressão na Arena
+Ficha com recorde, partidas, níveis concluídos, moedas ganhas e medalha, mais duas conquistas na Trilha e o atalho na aba Hoje.
+
+### v30.0.0 — Temas novos conferidos
+Cinturão de Órion, Buraco de Minhoca e Proto-Universo revisados em desktop e mobile, com Dev Log de 5 entradas e terminal em 47 comandos.
 
 ### v29.0.0 — Notas viram estúdio de escrita
 Seis presets de estudo, cinco fontes, tamanho de 12 a 24 px, cinco temas de bloco, ficha da nota com sumário, meta diária de palavras e modo foco — tudo salvo na mesma chave, sem mudar a aparência do hub.
